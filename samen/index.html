@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De verzamelingen van Tom en Gerie</title>
+<meta name="description" content="Platen, Stephen King-boeken en vondsten">
+<meta name="theme-color" content="#1B2A1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Verzameling">
+<link rel="apple-touch-icon" href="../../verzameling/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../../verzameling/icon-192.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    color-scheme: light dark;
+    --papier: light-dark(#EFE7D2,#141d16); --papier-2: light-dark(#ddd1b3,#28362c); --inkt: light-dark(#1B2A1E,#f0e8d4); --inkt-zacht: light-dark(#5b5a45,#b9b49c);
+    --accent: light-dark(#8f3325,#eb9a86); --lijn: light-dark(#D3C6A4,#36463a); --kaart: light-dark(#FBF7EC,#1f2b22); --bos: #1B2A1E; --messing: #C6954A;
+    --schaduw: 0 1px 2px rgba(20,30,20,.14), 0 6px 14px rgba(20,30,20,.12); --schaduw-hoog: 0 2px 4px rgba(20,30,20,.16), 0 14px 28px rgba(20,30,20,.22);
+    --serif: Fraunces, "Iowan Old Style", Palatino, Georgia, serif; --sans: "Work Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--papier);
+    color: var(--inkt);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header.kop {
+    padding: calc(40px + env(safe-area-inset-top)) 24px 8px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .kop h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 46px);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .kop p { margin: 6px 0 0; color: var(--inkt-zacht); }
+
+  nav.tabs {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--papier) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--lijn);
+  }
+  .tabs-binnen {
+    max-width: 1280px; margin: 0 auto;
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  }
+  .tab-lijst { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    appearance: none; border: 1px solid var(--lijn); background: var(--kaart);
+    color: var(--inkt); font: inherit; font-size: 15px;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; gap: 8px; align-items: baseline;
+  }
+  .tab .aantal { color: var(--inkt-zacht); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tab[aria-selected="true"] { background: var(--inkt); color: var(--papier); border-color: var(--inkt); }
+  .tab[aria-selected="true"] .aantal { color: #cfc6b8; }
+  .tab:focus-visible, .zoek:focus-visible, .sorteer:focus-visible, .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .bediening { display: flex; gap: 8px; margin-left: auto; flex: 1 1 280px; justify-content: flex-end; }
+  .zoek {
+    flex: 1 1 200px; max-width: 340px;
+    font: inherit; font-size: 15px;
+    padding: 7px 12px; border-radius: 8px;
+    border: 1px solid var(--lijn); background: var(--kaart); color: var(--inkt);
+  }
+  .sorteer {
+    font: inherit; font-size: 15px;
+    padding: 7px 10px; border-radius: 8px;
+    border: 1px solid var(--lijn); background: var(--kaart); color: var(--inkt);
+  }
+
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 24px 64px; }
+  .status { color: var(--inkt-zacht); font-size: 14px; margin: 0 0 18px; }
+
+  .raster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 30px 22px;
+  }
+  @media (max-width: 520px) {
+    header.kop { padding-top: calc(28px + env(safe-area-inset-top)) !important; }
+    .tab-lijst { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+    .tab-lijst::-webkit-scrollbar { display: none; }
+    .tab { flex: none; }
+    .bediening { flex: 1 1 100%; margin-left: 0; min-width: 0; }
+    .zoek { flex: 1 1 0; width: 0; min-width: 0; max-width: none; }
+    .sorteer { flex: 0 0 auto; max-width: 48%; }
+    .raster { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+    header.kop { padding: 28px 16px 4px; }
+    .tabs-binnen, main { padding-left: 16px; padding-right: 16px; }
+  }
+
+  .item {
+    appearance: none; border: 0; background: none; padding: 0; margin: 0;
+    text-align: left; font: inherit; color: inherit; cursor: pointer;
+    display: block; width: 100%;
+  }
+  .hoes {
+    position: relative;
+    aspect-ratio: 1 / 1;
+  }
+  .vorm-boek .hoes { aspect-ratio: 2 / 3; }
+  .hoes .beeld {
+    position: absolute; inset: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--papier-2);
+    box-shadow: var(--schaduw);
+    transition: transform .25s ease, box-shadow .25s ease;
+    z-index: 2;
+  }
+  .vorm-boek .hoes .beeld { border-radius: 2px 4px 4px 2px; }
+  .vorm-boek .hoes .beeld::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7px;
+    background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,0));
+  }
+  .hoes img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Plaat die uit de hoes schuift */
+  .vorm-vierkant .hoes.plaat::before {
+    content: ""; position: absolute; top: 4%; bottom: 4%; right: 4%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--accent) 0 13%, #111 13.5% 15%, transparent 15.5%),
+      repeating-radial-gradient(circle, #151515 0 2px, #222 2px 3px);
+    transition: transform .3s ease;
+    z-index: 1;
+  }
+  .item:hover .hoes .beeld, .item:focus-visible .hoes .beeld { box-shadow: var(--schaduw-hoog); transform: translateY(-3px); }
+  .item:hover .vorm-vierkant .hoes.plaat::before,
+  .vorm-vierkant .item:hover .hoes.plaat::before,
+  .vorm-vierkant .item:focus-visible .hoes.plaat::before { transform: translateX(26%); }
+
+  .leeg-beeld {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 12px; color: #fff;
+    font-family: var(--serif); font-size: 17px; line-height: 1.15;
+  }
+  .leeg-beeld small { font-family: var(--sans); font-size: 12px; opacity: .8; margin-top: 4px; }
+
+  .onderschrift { margin-top: 10px; }
+  .titel {
+    font-weight: 600; font-size: 14.5px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .sub { color: var(--inkt-zacht); font-size: 13.5px; margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .niets { padding: 60px 0; text-align: center; color: var(--inkt-zacht); }
+
+  /* Detailvenster */
+  dialog.detail {
+    border: 0; padding: 0; border-radius: 10px;
+    width: min(880px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    background: var(--kaart); color: var(--inkt);
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  }
+  dialog.detail::backdrop { background: rgba(25,20,15,.55); }
+  .detail-binnen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  @media (max-width: 680px) { .detail-binnen { grid-template-columns: 1fr; } }
+  .detail-beeld { background: var(--papier-2); position: relative; }
+  .detail-beeld .hoes { aspect-ratio: auto; height: 100%; min-height: 280px; }
+  .detail-beeld img { width: 100%; height: 100%; object-fit: contain; display: block; max-height: 70vh; }
+  .detail-beeld .leeg-beeld { position: relative; min-height: 320px; font-size: 26px; padding: 24px; }
+  .detail-tekst { padding: 26px 28px 28px; overflow: auto; max-height: calc(100vh - 48px); }
+  .detail-tekst h2 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.15; margin: 0 0 4px; }
+  .detail-tekst .detail-sub { color: var(--inkt-zacht); margin: 0 0 18px; }
+  .velden { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; font-size: 15px; }
+  .velden dt { color: var(--inkt-zacht); }
+  .velden dd { margin: 0; overflow-wrap: anywhere; }
+  .velden a { color: var(--accent); }
+  .tracks-kop { font-family: var(--serif); font-size: 18px; font-weight: 600; margin: 24px 0 8px; }
+  .tracks { list-style: none; margin: 0; padding: 0; font-size: 15px; border-top: 1px solid var(--lijn); }
+  .tracks li { display: grid; grid-template-columns: 2.6em 1fr auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--lijn); }
+  .tracks li.kant { display: block; color: var(--inkt-zacht); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; padding-top: 12px; }
+  .tracks .pos { color: var(--inkt-zacht); font-variant-numeric: tabular-nums; }
+  .tracks .duur { color: var(--inkt-zacht); font-variant-numeric: tabular-nums; }
+  .luister { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+  .luister a {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 14px; border-radius: 999px; text-decoration: none;
+    font-size: 14px; font-weight: 600; color: #fff;
+  }
+  .luister a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .luister svg { width: 16px; height: 16px; fill: currentColor; }
+  .luister .spotify { background: #1db954; color: #0b2b16; }
+  .luister .apple { background: #fa2d48; }
+  .luister .youtube { background: #e62117; }
+  .bron { margin-top: 14px; font-size: 13px; }
+  .bron a { color: var(--accent); }
+  .sluit {
+    position: absolute; top: 10px; right: 10px; z-index: 3;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 0; background: rgba(255,253,248,.92); color: var(--inkt);
+    font-size: 22px; line-height: 1; cursor: pointer; box-shadow: var(--schaduw);
+  }
+
+  footer { max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; color: var(--inkt-zacht); font-size: 13px; }
+
+  /* ---------- Nieuwe vormgeving ---------- */
+  .kopband { background: var(--bos); color: #F5EEDC; }
+  header.kop { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px,4vw,48px); align-items: center; padding: calc(clamp(18px,3vw,36px) + env(safe-area-inset-top)) 24px clamp(18px,3vw,36px); }
+  .kop h1 { font-size: clamp(32px,5vw,52px); line-height: 1.05; } .kop p { color: #d6cdb2; }
+  #dag { appearance: none; border: 0; padding: 0; font: inherit; color: #fff; text-align: left; cursor: pointer; position: relative; display: block; width: 100%; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; background: #33463a; }
+  #dag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #dag span { position: absolute; inset: auto 0 0; padding: 48px 16px 14px; background: linear-gradient(transparent,#101a12ee); font-size: 14px; }
+  #dag b { display: block; font: 600 20px/1.2 var(--serif); }
+  nav.tabs { background: var(--bos); border-bottom: 0; border-top: 1px solid #35483a; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .tab { min-height: 44px; align-items: center; background: transparent; color: #F5EEDC; border-color: #4a6150; font-size: 16px; } .tab .aantal { color: #d6cdb2; }
+  .tab[aria-selected="true"] { background: var(--messing); color: #1B2A1E; border-color: var(--messing); font-weight: 600; } .tab[aria-selected="true"] .aantal { color: #1B2A1E; }
+  .zoek, .sorteer { min-height: 44px; font-size: 16px; }
+  .onderschrift { margin-top: 12px; } .titel { font: 600 16px/1.25 var(--serif); } .sub { font-size: 14px; }
+  .raster { align-items: start; } .item { min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; } .hoes { width: 100%; } .item .onderschrift { min-width: 0; }
+  @media (max-width: 520px) { .raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sorteer { max-width: 42%; } }
+  .status { font-size: 15px; } .item:focus-visible, #dag:focus-visible, .blader:focus-visible { outline: 3px solid var(--messing); outline-offset: 2px; }
+  .blader { position: absolute; bottom: 14px; z-index: 4; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #F5EEDCe6; color: #1B2A1E; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: var(--schaduw); }
+  #vorige { left: 14px; } #volgende { right: 14px; }
+  .sluit { width: 46px; height: 46px; background: #F5EEDCe6; color: #1B2A1E; }
+  .detail-beeld { background: #101a12; } .detail-links { position: relative; } .detail-links .detail-beeld { height: 100%; }
+  .detail-beeld .beeld { background: transparent; box-shadow: none; } .vorm-boek .detail-beeld .beeld::after { content: none; }
+  .detail-tekst h2 { font-size: clamp(25px,3vw,34px); } .velden { font-size: 16px; }
+  @media (max-width: 680px) {
+    dialog.detail { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; margin: 0; }
+    .detail-links { height: 52vh; } .detail-beeld .hoes { min-height: 0; } .detail-beeld img { max-height: none; } .detail-tekst { max-height: none; padding: 22px 18px calc(30px + env(safe-area-inset-bottom)); }
+    .sluit { position: fixed; top: calc(12px + env(safe-area-inset-top)); }
+  }
+  @media (max-width: 600px) { header.kop { grid-template-columns: 1fr; padding-left: 16px !important; padding-right: 16px !important; } #dag { aspect-ratio: 16/9; } }
+  @media (max-width: 420px) { .tab { padding: 7px 11px; font-size: 15px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  body.tv #dag, body.tv .blader { display: none; } body.tv header.kop { grid-template-columns: 1fr; }
+
+  /* ---------- TV-weergave (?tv=1) ---------- */
+  body.tv { font-size: 20px; }
+  body.tv header.kop { padding-top: 36px; max-width: none; padding-left: 56px; padding-right: 56px; }
+  body.tv .kop h1 { font-size: 52px; }
+  body.tv .tabs-binnen, body.tv main, body.tv footer { max-width: none; padding-left: 56px; padding-right: 56px; }
+  body.tv .bediening { display: none; }
+  body.tv .tab { font-size: 22px; padding: 10px 22px; }
+  body.tv .raster { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 40px 30px; }
+  body.tv .titel { font-size: 20px; }
+  body.tv .sub { font-size: 18px; }
+  body.tv .status { font-size: 18px; }
+  body.tv :focus { outline: none; }
+  body.tv .tab:focus { box-shadow: 0 0 0 4px var(--accent); }
+  body.tv .item:focus .hoes .beeld { box-shadow: 0 0 0 5px var(--accent), var(--schaduw-hoog); transform: scale(1.06); }
+  body.tv .item:focus .titel { color: var(--accent); }
+  body.tv .vorm-vierkant .item:focus .hoes.plaat::before { transform: translateX(26%) scale(1.06); }
+  body.tv dialog.detail { width: min(1500px, calc(100vw - 80px)); max-height: calc(100vh - 60px); }
+  body.tv .detail-tekst { padding: 40px 44px; max-height: calc(100vh - 60px); }
+  body.tv .detail-tekst h2 { font-size: 40px; }
+  body.tv .velden, body.tv .tracks { font-size: 21px; }
+  body.tv .tracks-kop { font-size: 26px; }
+  body.tv .luister a { font-size: 19px; padding: 12px 20px; }
+  body.tv .luister a:focus, body.tv .sluit:focus { box-shadow: 0 0 0 4px var(--inkt); }
+  body.tv .sluit { width: 52px; height: 52px; font-size: 30px; }
+  body.tv .tv-hint { display: block; }
+  body.tv .item { scroll-margin-top: 130px; scroll-margin-bottom: 40px; }
+  .tv-hint { display: none; color: var(--inkt-zacht); font-size: 16px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="kopband"><header class="kop">
+  <div><h1 id="sitetitel">De verzamelingen van Tom en Gerie</h1>
+  <p id="ondertitel">Platen, Stephen King en vondsten</p></div>
+  <button id="dag" type="button" hidden></button>
+</header></div>
+
+<nav class="tabs" aria-label="Verzamelingen">
+  <div class="tabs-binnen">
+    <div class="tab-lijst" role="tablist" id="tabs"></div>
+    <div class="bediening">
+      <input class="zoek" id="zoek" type="search" placeholder="Zoeken…" aria-label="Zoeken">
+      <select class="sorteer" id="sorteer" aria-label="Sorteren">
+        <option value="naam">A–Z</option>
+        <option value="nieuw">Laatst toegevoegd</option>
+      </select>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <p class="status" id="status">Laden…</p>
+  <div id="inhoud"></div>
+</main>
+
+<footer id="voet"></footer>
+
+<dialog class="detail" id="detail">
+  <button class="sluit" id="sluit" aria-label="Sluiten">×</button>
+  <div class="detail-binnen">
+    <div class="detail-links"><div class="detail-beeld" id="detail-beeld"></div><button class="blader" id="vorige" type="button" aria-label="Vorige">‹</button><button class="blader" id="volgende" type="button" aria-label="Volgende">›</button></div>
+    <div class="detail-tekst">
+      <h2 id="detail-titel"></h2>
+      <p class="detail-sub" id="detail-sub"></p>
+      <dl class="velden" id="detail-velden"></dl>
+      <div id="detail-tracks"></div>
+      <p class="tv-hint">Pijltjes: bladeren · Terug: sluiten</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const staat = { data: null, actief: null, zoek: "", sorteer: "naam" };
+  const kleuren = ["#7a3b2e", "#2f4f4f", "#5b4a7a", "#8a6a2f", "#3d5a3a", "#6a2f4f", "#2f4a6a", "#7a5a3b"];
+
+  // Gegevens en foto's komen van de bestaande site, die elke nacht wordt bijgewerkt.
+  const BASIS = "../../verzameling/";
+
+  // Jaar van de eerste (Engelstalige) uitgave bij de Stephen King-boeken
+const KING = [
+  [1974, 'Carrie'], [1975, 'Bezeten stad', "Salem's Lot"], [1977, 'De Shining', 'The Shining'], [1978, 'Satanskinderen', 'Night Shift', 'Trucks'], [1978, 'De beproeving', 'The Stand'],
+  [1979, 'De marathon', 'The Long Walk'], [1979, 'Dodelijk dilemma', 'The Dead Zone'], [1980, 'Ogen van vuur', 'Firestarter'], [1980, 'The Mist', 'The Mist - Duistere krachten', 'Dichte mist'], [1981, 'Cujo'], [1981, 'Danse Macabre'],
+  [1982, 'De Scherpschutter', 'The Gunslinger'], [1982, '4 Seizoenen', 'Vier seizoenen', 'Different Seasons', 'De ontsnapping / De leerling'], [1983, 'Christine'], [1983, 'Dodenwake', 'Pet Sematary'], [1983, 'Silver Bullet', 'Silver Bullet (Het uur van de weerwolf)', 'Het uur van de weerwolf'],
+  [1984, 'De Talisman', 'The Talisman', 'Andere werelden dan deze (De Talisman & Zwart Huis)'], [1984, 'De Vervloeking', 'Thinner'], [1984, 'De ogen van de draak', 'Ogen van de draak', 'The Eyes of the Dragon'],
+  [1985, 'Duistere Krachten', 'Skeleton Crew', 'Het Rak en andere verhalen'], [1985, '4x Stephen King', '4 x Stephen King', 'The Bachman Books'], [1986, 'Het', 'It'], [1987, 'Misery'], [1987, 'Het Teken van Drie', 'The Drawing of the Three'], [1987, 'De Gloed', 'The Tommyknockers'],
+  [1989, 'De Duistere Kant', 'The Dark Half'], [1990, 'Tweeduister', 'Secret Window / Tweeduister', 'Four Past Midnight'], [1990, 'Schemerwereld'], [1991, 'Het Verloren Rijk', 'The Waste Lands'], [1991, 'De Noodzaak', 'Needful Things'],
+  [1992, 'De Spelbreker', "Gerald's Game"], [1992, 'Dolores Claiborne'], [1993, 'Nachtmerries en Droomlandschappen', 'Nightmares & Dreamscapes'], [1994, 'Insomnia'], [1995, 'Rosie', 'Rose Madder'],
+  [1996, 'The Green Mile', 'The Green Mile (De Groene Mijl)', 'De Green Mile', 'De Groene Mijl'], [1996, 'Desperation'], [1996, 'De regelaars', 'The Regulators'], [1997, 'Tovenaarsglas', 'Tovenaarsglas (De Donkere Toren 4)', 'Wizard and Glass'],
+  [1998, 'Vel over been', 'Bag of Bones'], [1999, 'Het meisje dat hield van Tom Gordon', 'The Girl Who Loved Tom Gordon'], [1999, 'Harten in Atlantis', 'Hearts in Atlantis'], [1999, 'De storm van de eeuw', 'Storm of the Century'],
+  [2000, 'Over leven en schrijven', 'On Writing'], [2000, 'Achtbaan', 'Riding the Bullet'], [2001, 'Dromenvanger', 'Dreamcatcher'], [2001, 'Zwart Huis', 'Black House'], [2002, 'Het geheim van de Buick', 'From a Buick 8'], [2002, 'Alles is Eventueel', "Everything's Eventual"],
+  [2003, 'Wolven van de Calla', 'Wolven van de Calla (De Donkere Toren 5)', 'Wolves of the Calla'], [2004, 'Een lied van Susannah', 'De Donkere Toren VI: Een lied van Susannah', 'Song of Susannah'], [2004, 'De Donkere Toren', 'The Dark Tower'],
+  [2005, 'De Colorado Kid', 'The Colorado Kid'], [2006, 'Mobiel', 'Cell'], [2006, "Lisey's Verhaal", "Lisey's Story"], [2007, 'Blaze'], [2008, 'Duma', 'Duma Key'], [2008, 'Na zonsondergang', 'Just After Sunset'],
+  [2009, 'Under the Dome', 'Under the Dome (Gevangen)', 'Gevangen'], [2009, 'King Goes to the Movies', 'King Goes to the Movies: Vijf verfilmde verhalen', 'Stephen King Goes to the Movies'], [2010, 'Aardedonker zonder sterren', 'Full Dark, No Stars'], [2010, 'Eenmalige zonde', 'Blockade Billy'],
+  [2011, '22-11-1963', '11/22/63', '11.22.1963'], [2012, 'De wind door het sleutelgat', 'De Donkere Toren: De wind door het sleutelgat', 'The Wind Through the Keyhole'], [2013, 'Joyland'], [2013, 'Dr. Sleep', 'Doctor Sleep'],
+  [2014, 'Mr. Mercedes'], [2014, 'Revival'], [2015, 'De eerlijke vinder', 'Finders Keepers'], [2015, 'De Bazaar van Boze Dromen', 'The Bazaar of Bad Dreams'], [2016, 'Wisseling van de wacht', 'End of Watch'], [2017, 'Schone Slaapsters', 'Sleeping Beauties'], [2017, 'De Gwendy Trilogie', 'Gwendy-trilogie', "Gwendy's Button Box"],
+  [2018, 'De Buitenstaander', 'The Outsider'], [2018, 'Verlichting', 'Elevation'], [2019, 'Het Instituut', 'The Institute'], [2020, 'If It Bleeds'], [2021, 'Later'], [2021, 'Billy Summers'], [2022, 'Fairy Tale'], [2023, 'Holly'], [2024, 'Duistere zaken', 'You Like It Darker'], [2025, 'Vrees niet', 'Never Flinch'], [2025, 'Hans en Grietje', 'Hansel and Gretel'],
+];
+const kaal = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '');
+const KING_OP_TITEL = new Map();
+KING.forEach((k) => k.slice(1).forEach((t) => KING_OP_TITEL.set(kaal(t), k)));
+KING_OP_TITEL.set(kaal('Het pad naar De Donkere Toren: Alles over Stephen Kings Magnum Opus'), [2004, '']);
+
+  function kleurVoor(tekst) {
+    let h = 0;
+    for (const c of tekst) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return kleuren[h % kleuren.length];
+  }
+  function el(tag, attrs = {}, ...kinderen) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const k of kinderen) if (k) e.append(k);
+    return e;
+  }
+  function normaal(s) {
+    return (s || "").toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  function subregel(item) {
+    return item.sub || (item.velden && item.velden.length ? item.velden[0][1] : "") || item.groep || "";
+  }
+
+  function beeldVoor(item, groot) {
+    const hoes = el("div", { class: "hoes" });
+    const beeld = el("div", { class: "beeld" });
+    if (item.cover) {
+      const img = el("img", { src: BASIS + item.cover, alt: item.naam, loading: groot ? "eager" : "lazy", decoding: "async" });
+      img.addEventListener("error", () => { img.replaceWith(leegBeeld(item)); });
+      beeld.append(img);
+    } else {
+      beeld.append(leegBeeld(item));
+    }
+    hoes.append(beeld);
+    return hoes;
+  }
+  function leegBeeld(item) {
+    const d = el("div", { class: "leeg-beeld" });
+    d.style.background = `linear-gradient(160deg, ${kleurVoor(item.naam)}, #1f1b16)`;
+    d.append(document.createTextNode(item.naam));
+    const s = subregel(item);
+    if (s) d.append(el("small", { text: s }));
+    return d;
+  }
+
+  function tekenTabs() {
+    const lijst = $("tabs");
+    lijst.replaceChildren();
+    for (const c of staat.data.collecties) {
+      const knop = el("button", {
+        class: "tab", role: "tab", type: "button",
+        "aria-selected": String(c.id === staat.actief)
+      }, document.createTextNode(c.naam), el("span", { class: "aantal", text: c.items.length }));
+      knop.addEventListener("click", () => kies(c.id));
+      lijst.append(knop);
+    }
+  }
+
+  function kies(id) {
+    staat.actief = id;
+    const c = staat.data.collecties.find((x) => x.id === id);
+    if (c) history.replaceState(null, "", "#" + c.slug);
+    tekenTabs();
+    tekenRaster();
+    { const kop = document.querySelector(".kopband").offsetHeight; if (scrollY > kop || tv) window.scrollTo({ top: tv ? 0 : kop }); }
+    if (tv) { const t = document.querySelector('.tab[aria-selected="true"]'); if (t) t.focus({ preventScroll: true }); }
+  }
+
+  function tekenRaster() {
+    const c = staat.data.collecties.find((x) => x.id === staat.actief);
+    const inhoud = $("inhoud");
+    inhoud.replaceChildren();
+    if (!c) { $("status").textContent = "Geen verzamelingen gevonden."; return; }
+
+    const z = normaal(staat.zoek);
+    let items = c.items.filter((it) => !z || normaal(it.zoektekst || it.naam).includes(z));
+    if (staat.sorteer === "nieuw") items = [...items].sort((a, b) => (b.toegevoegd || "").localeCompare(a.toegevoegd || ""));
+    else items = [...items].sort((a, b) => a.naam.localeCompare(b.naam, "nl", { sensitivity: "base", numeric: true }));
+
+    $("status").textContent = z
+      ? `${items.length} van ${c.items.length} in ${c.naam}`
+      : `${c.items.length} ${c.items.length === 1 ? "item" : "items"} in ${c.naam}`;
+
+    if (!items.length) {
+      inhoud.append(el("div", { class: "niets", text: "Niets gevonden voor deze zoekopdracht." }));
+      return;
+    }
+    const raster = el("div", { class: "raster vorm-" + (c.vorm || "vierkant") });
+    const frag = document.createDocumentFragment();
+    for (const it of items) {
+      const knop = el("button", { class: "item", type: "button", "aria-label": it.naam });
+      const hoes = beeldVoor(it, false);
+      if ((c.vorm || "vierkant") === "vierkant" && c.plaat) hoes.classList.add("plaat");
+      knop.append(hoes, el("div", { class: "onderschrift" },
+        el("div", { class: "titel", text: it.naam }),
+        subregel(it) ? el("div", { class: "sub", text: subregel(it) }) : null));
+      knop.addEventListener("click", () => toon(it, c, items));
+      frag.append(knop);
+    }
+    staat.lijst = items;
+    raster.append(frag);
+    inhoud.append(raster);
+  }
+
+  function blader(d) {
+    const i = staat.lijst.indexOf(staat.open);
+    if (i < 0 || staat.lijst.length < 2) return;
+    toon(staat.lijst[(i + d + staat.lijst.length) % staat.lijst.length], staat.openIn);
+  }
+  function toon(item, c, lijst) {
+    if (lijst) staat.lijst = lijst;
+    staat.open = item; staat.openIn = c;
+    const beeld = $("detail-beeld");
+    beeld.replaceChildren(beeldVoor(item, true));
+    $("detail-titel").textContent = item.naam;
+    $("detail-sub").textContent = [c.naam, item.groep].filter(Boolean).join(" · ");
+    const dl = $("detail-velden");
+    dl.replaceChildren();
+    for (const [label, waarde] of item.velden || []) {
+      const dd = el("dd");
+      if (/^https?:\/\//.test(waarde)) dd.append(el("a", { href: waarde, target: "_blank", rel: "noopener", text: "Link" }));
+      else dd.textContent = waarde;
+      dl.append(el("dt", { text: label }), dd);
+    }
+    const oud = document.querySelector(".detail-tekst .luister");
+    if (oud) oud.remove();
+    if (c.plaat) {
+      const artiest = item.sub || "";
+      const zoek = encodeURIComponent([artiest, item.naam].filter(Boolean).join(" "));
+      const speel = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      const rij = el("div", { class: "luister" });
+      for (const [cls, naam, url] of [
+        ["spotify", "Spotify", "https://open.spotify.com/search/" + zoek],
+        ["apple", "Apple Music", "https://music.apple.com/nl/search?term=" + zoek],
+        ["youtube", "YouTube", "https://www.youtube.com/results?search_query=" + zoek + "+full+album"],
+      ]) {
+        const a = el("a", { class: cls, href: url, target: "_blank", rel: "noopener", "aria-label": "Luister op " + naam });
+        a.innerHTML = speel;
+        a.append(document.createTextNode(naam));
+        rij.append(a);
+      }
+      $("detail-velden").after(rij);
+    }
+    const tr = $("detail-tracks");
+    tr.replaceChildren();
+    if (item.tracks && item.tracks.length) {
+      tr.append(el("h3", { class: "tracks-kop", text: "Tracklist" }));
+      const ol = el("ol", { class: "tracks" });
+      for (const [pos, titel, duur] of item.tracks) {
+        if (!pos && !duur) { ol.append(el("li", { class: "kant", text: titel })); continue; }
+        ol.append(el("li", {}, el("span", { class: "pos", text: pos }), el("span", { text: titel }), el("span", { class: "duur", text: duur })));
+      }
+      tr.append(ol);
+      if (item.discogs) {
+        tr.append(el("p", { class: "bron" }, document.createTextNode("Tracklist via "),
+          el("a", { href: item.discogs, target: "_blank", rel: "noopener", text: "Discogs" })));
+      }
+    }
+    document.querySelector(".detail-tekst").scrollTop = 0; $("detail").scrollTop = 0;
+    if ($("detail").open) return;
+    staat.terugFocus = document.activeElement;
+    $("detail").showModal();
+    if (tv) {
+      history.pushState({ detail: true }, "");
+      const eerste = $("detail").querySelector(".luister a") || $("sluit");
+      eerste.focus({ preventScroll: true });
+      document.querySelector(".detail-tekst").scrollTop = 0;
+    }
+  }
+
+
+  // ---------- TV-weergave ----------
+  const tv = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get("tv");
+      if (q === "1") localStorage.setItem("tv", "1");
+      if (q === "0") localStorage.removeItem("tv");
+      return q === "1" || localStorage.getItem("tv") === "1";
+    } catch (e) { return new URLSearchParams(location.search).get("tv") === "1"; }
+  })();
+  if (tv) document.body.classList.add("tv");
+
+  function focusbaar() {
+    const binnen = $("detail").open ? $("detail") : document;
+    return [...binnen.querySelectorAll(".tab, .item, .luister a, .sluit, .velden a, .bron a")]
+      .filter((e) => e.offsetParent !== null && (!$("detail").open || $("detail").contains(e)));
+  }
+  function stap(richting) {
+    const huidig = document.activeElement;
+    const lijst = focusbaar();
+    if (!lijst.length) return false;
+    if (!lijst.includes(huidig)) { lijst[0].focus(); lijst[0].scrollIntoView({ block: "nearest" }); return true; }
+    const a = huidig.getBoundingClientRect();
+    const ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    let beste = null, bd = Infinity;
+    for (const e of lijst) {
+      if (e === huidig) continue;
+      const b = e.getBoundingClientRect();
+      const bx = b.left + b.width / 2, by = b.top + b.height / 2;
+      const dx = bx - ax, dy = by - ay;
+      const ok = richting === "ArrowRight" ? dx > 4 : richting === "ArrowLeft" ? dx < -4 : richting === "ArrowDown" ? dy > 4 : dy < -4;
+      if (!ok) continue;
+      const hoofd = richting === "ArrowRight" || richting === "ArrowLeft" ? Math.abs(dx) : Math.abs(dy);
+      const zij = richting === "ArrowRight" || richting === "ArrowLeft" ? Math.abs(dy) : Math.abs(dx);
+      const d = hoofd + zij * 2.5;
+      if (d < bd) { bd = d; beste = e; }
+    }
+    if (beste) {
+      beste.focus({ preventScroll: true });
+      beste.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      if (beste.classList.contains("tab")) beste.click();
+      return true;
+    }
+    return false;
+  }
+  if (tv) {
+    document.addEventListener("keydown", (e) => {
+      if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      if (document.activeElement && document.activeElement.tagName === "SELECT") return;
+      e.preventDefault();
+      if (!stap(e.key) && $("detail").open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        document.querySelector(".detail-tekst").scrollBy({ top: e.key === "ArrowDown" ? 220 : -220, behavior: "smooth" });
+      } else if (!$("detail").open && (e.key === "ArrowDown" || e.key === "ArrowUp") && !document.activeElement.classList.contains("item")) {
+        window.scrollBy({ top: e.key === "ArrowDown" ? 300 : -300, behavior: "smooth" });
+      }
+    }, true);
+    // Terugknop van de afstandsbediening sluit het detailvenster
+    window.addEventListener("popstate", () => { if ($("detail").open) $("detail").close(); });
+    $("detail").addEventListener("close", () => {
+      if (history.state && history.state.detail) history.back();
+      if (staat.terugFocus) staat.terugFocus.focus({ preventScroll: true });
+    });
+  }
+  $("vorige").addEventListener("click", () => blader(-1));
+  $("volgende").addEventListener("click", () => blader(1));
+  if (!tv) $("detail").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") blader(-1); if (e.key === "ArrowRight") blader(1); });
+  let veegX = 0, veegY = 0;
+  document.querySelector(".detail-links").addEventListener("touchstart", (e) => { veegX = e.touches[0].clientX; veegY = e.touches[0].clientY; }, { passive: true });
+  document.querySelector(".detail-links").addEventListener("touchend", (e) => { const t = e.changedTouches[0], dx = t.clientX - veegX; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - veegY)) blader(dx < 0 ? 1 : -1); });
+  function tekenDag() {
+    // Elke dag om de beurt een plaat, boek of vondst
+    const nu = new Date(), dag = Math.round(Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) / 864e5), cs = staat.data.collecties;
+    const c = cs[dag % cs.length], lijst = c.items.filter((i) => i.cover);
+    if (!lijst.length) return;
+    const it = lijst[(dag * 37) % lijst.length];
+    $("dag").replaceChildren(el("img", { src: BASIS + it.cover, alt: "" }), el("span", {}, document.createTextNode((c.plaat ? "Plaat" : c.vorm === "boek" ? "Boek" : "Vondst") + " van vandaag"), el("b", { text: c.plaat && it.sub ? it.sub + " - " + it.naam : it.naam })));
+    $("dag").hidden = false;
+    $("dag").addEventListener("click", () => toon(it, c, lijst));
+  }
+  $("sluit").addEventListener("click", () => $("detail").close());
+  $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
+  $("zoek").addEventListener("input", (e) => { staat.zoek = e.target.value; tekenRaster(); });
+  $("sorteer").addEventListener("change", (e) => { staat.sorteer = e.target.value; tekenRaster(); });
+
+  fetch(BASIS + "data.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((data) => {
+      staat.data = data;
+      if (data.titel) { $("sitetitel").textContent = data.titel; document.title = data.titel; }
+      if (data.ondertitel) $("ondertitel").textContent = data.ondertitel;
+      for (const c of data.collecties) {
+        for (const it of c.items) {
+          if (c.vorm === "boek") {
+            const k = KING_OP_TITEL.get(kaal(it.naam));
+            if (k) { it.velden = [...(it.velden || [])]; it.velden.splice(2, 0, ["Eerste uitgave", String(k[0])]); it.sub = [it.sub, k[0]].filter(Boolean).join(" · "); }
+          }
+          it.zoektekst = [it.naam, it.groep, ...(it.velden || []).map((v) => v[1]), ...(it.tracks || []).map((t) => t[1])].join(" ");
+        }
+      }
+      const vanHash = data.collecties.find((c) => "#" + c.slug === location.hash);
+      staat.actief = (vanHash || data.collecties[0] || {}).id;
+      tekenDag();
+      tekenTabs();
+      tekenRaster();
+      if (tv) { const eerste = document.querySelector(".item"); if (eerste) eerste.focus({ preventScroll: true }); }
+      if (data.bijgewerkt) {
+        const d = new Date(data.bijgewerkt);
+        $("voet").textContent = "Bijgewerkt op " + d.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+      }
+    })
+    .catch(() => { $("status").textContent = "De verzameling kon niet worden geladen."; });
+})();
+</script>
+</body>
+</html>
