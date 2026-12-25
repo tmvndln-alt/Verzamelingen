@@ -614,7 +614,7 @@ KING_OP_TITEL.set(kaal('Het pad naar De Donkere Toren: Alles over Stephen Kings 
         for (const it of c.items) {
           if (c.vorm === "boek") {
             const k = KING_OP_TITEL.get(kaal(it.naam));
-            if (k) { it.velden = [...(it.velden || [])]; it.velden.splice(2, 0, ["Eerste uitgave", String(k[0])]); it.sub = [it.sub, k[0]].filter(Boolean).join(" · "); }
+            if (k) { it.velden = [...(it.velden || [])]; it.velden.splice(2, 0, ["Eerste uitgave", String(k[0])]); const genre = (it.velden.find((v) => v[0] === "Genre") || [])[1]; it.sub = [/^\d{4}$/.test(it.sub) ? genre : it.sub, k[0]].filter(Boolean).join(" · "); }
           }
           it.zoektekst = [it.naam, it.groep, ...(it.velden || []).map((v) => v[1]), ...(it.tracks || []).map((t) => t[1])].join(" ");
         }
