@@ -688,6 +688,7 @@ main{max-width:1240px;padding:20px max(16px,4vw) 60px}
           <li>⚙ Project settings → onderaan "Your apps" → webapp toevoegen (`</>`-icoon) → kopieer het hele <span class="mono">firebaseConfig</span>-object</li>
           <li>Plak dat object hieronder en bewaar. Doe dit op elk apparaat met dezelfde config.</li>
         </ol>
+        <p class="settings-text">Je mag hieronder ook het blokje uit "Kopieer instellingen als tekst" van de Bibliotheek plakken. Dan is de Gemini-key meteen ingevuld.</p>
         <p class="settings-text">Zet de database nooit open voor iedereen. Je bestaande regels hoef je voor deze versie niet te wijzigen.</p>
         <div class="field full">
           <label>Firebase-configuratie</label>
@@ -921,7 +922,11 @@ function parseFirebaseConfig(raw) {
   if (start === -1 || end === -1) throw new Error('Geen geldig configuratie-object gevonden');
   const objectText = trimmed.slice(start, end + 1);
   // eslint-disable-next-line no-new-func
-  const parsed = new Function('return (' + objectText + ');')();
+  let parsed = new Function('return (' + objectText + ');')();
+  if (parsed && parsed.firebaseConfig) { // blokje uit de Bibliotheek
+    if (parsed.geminiKey) localStorage.setItem(GEMINI_KEY_STORAGE, parsed.geminiKey);
+    parsed = parsed.firebaseConfig;
+  }
   if (!parsed || !parsed.apiKey || !parsed.projectId) throw new Error('Configuratie mist verplichte velden');
   return parsed;
 }
