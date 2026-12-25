@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#1B2A1E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEaElEQVR4nO3b0U0bWRTH4WO0BSTPSBRAJRRBL6v0kiJcCQUg8bzbAfuwAjnGNjP2tWfu/36fFClSYnsefhzOnYFNrcT948P70tfA+d5eXjdLX0NV1WIXIeBsSwV+0w8V8ZhuGffVP0jE7Lp23Fd7cyFzyrXCbv6mQmaO1mHftXwzMTNX62aafHUImRZaTOuLJ7SYaaVFSxcFLWZau7Sps0a8kLmFc1aQ2RNazNzKOa3NClrM3Nrc5iYHLWaWMqe9pvehYWmTgjadWdrUBr8NWsysxZQWTwYtZtbmuybt0EQ5GrTpzFqdavNg0GJm7Y41auUgypegTWd6cahVE5oofwRtOtOb/WZNaKIImiifQVs36NVuuyY0UQRNlLsq6wb9+2jYhCaKoIkiaKJs7M8kMaGJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgifLX0hfQ2q+fP5a+hNX5+59/l76EmzGhBzDSF7mgBzFK1IImStwOve95u136Ehb1++np8++/fv6I36dN6MGkrx6CDnfoO1Ry1IIewEhRC3oQo0Qt6IGMcEAW9GD2o06b0oImKmpBDyh5nxb0oFKjjn9SOJLdp4IfTh0En7fbg6/pmQkd4PfT09EwT/1bVd4hUdCdmzph50zinqMWdMfmrgvH/n/SPi3oMM/b7eefua/b12PUgu7UlAPgoUjn7NNV/UUt6BDHJnKLSd0TQfNFz3c+BM0kvUQt6BCn7kO30Muvbgm6U1MOfHOfHB57XS8xV3n0HefSidz7o3ATumOt72Acirmn6Vwl6O5NjXqEmKusHBE+Ym21M1f1GXOVoKO0eijSa8xVVo7h9XxH4xBBD6z3OxqHCHpQSXvzLkEPKDXmKkFTOTFXCXo4aYfAfYIeSOIhcJ+gB5G8N+8S9ABGiblK0PFGirlK0MNJjrlqgJ/lGOEgNFV6zFUmNGEEPYgRpnOVoIcwSsxVVZv7x4f3pS8CWjGhiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogibK3dvL62bpi4AW3l5eNyY0UQRNFEET5a7q/91j6QuBS3w0bEITRdBE+Qza2kGvdts1oYkiaKL8EbS1g97sN2tCE+VL0KY0vTjUqglNlINBm9Ks3bFGj05oUbNWp9q0chDlZNCmNGvzXZPfTmhRsxZTWpy0coiapU1t0A5NlMlBm9IsZU57sya0qLm1uc3NXjlEza2c09pFcd4/Prxf8no45JKhedGh0LSmtUubuvguh6hppUVLTWO0gnCOlkOx6X1o05q5WjdztQBNa0651vC7+kQVNruu/V38piuCuMd0y1V0sZ1X3NmWOk+t5hAn8L6t5YbAfx45WzuZiJDcAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEaElEQVR4nO3b0U0bWRTH4WO0BSTPSBRAJRRBL6v0kiJcCQUg8bzbAfuwAjnGNjP2tWfu/36fFClSYnsefhzOnYFNrcT948P70tfA+d5eXjdLX0NV1WIXIeBsSwV+0w8V8ZhuGffVP0jE7Lp23Fd7cyFzyrXCbv6mQmaO1mHftXwzMTNX62aafHUImRZaTOuLJ7SYaaVFSxcFLWZau7Sps0a8kLmFc1aQ2RNazNzKOa3NClrM3Nrc5iYHLWaWMqe9pvehYWmTgjadWdrUBr8NWsysxZQWTwYtZtbmuybt0EQ5GrTpzFqdavNg0GJm7Y41auUgypegTWd6cahVE5oofwRtOtOb/WZNaKIImiifQVs36NVuuyY0UQRNlLsq6wb9+2jYhCaKoIkiaKJs7M8kMaGJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgifLX0hfQ2q+fP5a+hNX5+59/l76EmzGhBzDSF7mgBzFK1IImStwOve95u136Ehb1++np8++/fv6I36dN6MGkrx6CDnfoO1Ry1IIewEhRC3oQo0Qt6IGMcEAW9GD2o06b0oImKmpBDyh5nxb0oFKjjn9SOJLdp4IfTh0En7fbg6/pmQkd4PfT09EwT/1bVd4hUdCdmzph50zinqMWdMfmrgvH/n/SPi3oMM/b7eefua/b12PUgu7UlAPgoUjn7NNV/UUt6BDHJnKLSd0TQfNFz3c+BM0kvUQt6BCn7kO30Muvbgm6U1MOfHOfHB57XS8xV3n0HefSidz7o3ATumOt72Acirmn6Vwl6O5NjXqEmKusHBE+Ym21M1f1GXOVoKO0eijSa8xVVo7h9XxH4xBBD6z3OxqHCHpQSXvzLkEPKDXmKkFTOTFXCXo4aYfAfYIeSOIhcJ+gB5G8N+8S9ABGiblK0PFGirlK0MNJjrlqgJ/lGOEgNFV6zFUmNGEEPYgRpnOVoIcwSsxVVZv7x4f3pS8CWjGhiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogibK3dvL62bpi4AW3l5eNyY0UQRNFEET5a7q/91j6QuBS3w0bEITRdBE+Qza2kGvdts1oYkiaKL8EbS1g97sN2tCE+VL0KY0vTjUqglNlINBm9Ks3bFGj05oUbNWp9q0chDlZNCmNGvzXZPfTmhRsxZTWpy0coiapU1t0A5NlMlBm9IsZU57sya0qLm1uc3NXjlEza2c09pFcd4/Prxf8no45JKhedGh0LSmtUubuvguh6hppUVLTWO0gnCOlkOx6X1o05q5WjdztQBNa0651vC7+kQVNruu/V38piuCuMd0y1V0sZ1X3NmWOk+t5hAn8L6t5YbAfx45WzuZiJDcAAAAAElFTkSuQmCC">
+<title>Vondstenboek</title>
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Vondstenboek%22,%22short_name%22:%22Vondstenboek%22,%22display%22:%22standalone%22,%22start_url%22:%22.%22,%22background_color%22:%22%23EFE7D2%22,%22theme_color%22:%221B2A1E%22}">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#1B2A1E,#f0e8d4); --paper: light-dark(#EFE7D2,#141d16); --cream: light-dark(#FBF7EC,#1f2b22);
+  --brass: #C6954A; --brass-dark: light-dark(#6b5526,#d3bd8f); --rust: light-dark(#8f3325,#eb9a86);
+  --forest-mid: light-dark(#3A5745,#a9c4b0); --text-dark: light-dark(#241F17,#ece4d0); --line: light-dark(#D3C6A4,#36463a);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text-dark);
+  font-family: 'Work Sans', sans-serif;
+  padding-bottom: 60px;
+}
+.serif { font-family: 'Fraunces', serif; }
+.mono { font-family: 'IBM Plex Mono', monospace; }
+
+header {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+  margin: 0 0 4px;
+}
+h1 {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+.btn-row { display: flex; gap: 8px; position: relative; }
+.dropdown-wrap { position: relative; }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  min-width: 200px;
+  box-shadow: 0 10px 24px -8px rgba(27,42,30,0.35);
+  z-index: 60;
+  overflow: hidden;
+}
+.dropdown-menu.open { display: block; }
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-family: 'Work Sans', sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dropdown-menu button:last-child { border-bottom: none; }
+.dropdown-menu button:hover { background: var(--paper); }
+.dropdown-menu button:disabled { opacity: 0.4; cursor: default; }
+button {
+  font-family: 'Work Sans', sans-serif;
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary { background: var(--ink); color: var(--cream); }
+.btn-primary:hover { background: var(--forest-mid); }
+.btn-brass { background: var(--brass); color: var(--ink); }
+.btn-brass:hover { background: var(--brass-dark); color: var(--cream); }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--text-dark);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.chip.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.chip .count { color: var(--brass-dark); }
+.chip.active .count { color: var(--brass); }
+.btn-outline { background: transparent; border: 1px solid var(--line); color: var(--ink); padding: 6px 10px; font-size: 12px; }
+.btn-outline.danger { color: var(--rust); }
+button:disabled { opacity: 0.4; cursor: default; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+.search-wrap { max-width: 380px; margin-bottom: 24px; position: relative; }
+.search-wrap input {
+  width: 100%;
+  padding: 10px 12px 10px 34px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: 'Work Sans', sans-serif;
+}
+.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--brass-dark); font-size: 14px; }
+
+.empty-state { text-align: center; padding: 80px 20px; }
+.empty-state p.title { font-size: 20px; margin-bottom: 6px; color: var(--forest-mid); }
+.empty-state p.hint { font-size: 13px; color: var(--brass-dark); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(27,42,30,0.35); }
+.photo-wrap { position: relative; }
+.photo-wrap img, .photo-placeholder {
+  width: 100%;
+  height: 192px;
+  object-fit: cover;
+  display: block;
+  clip-path: polygon(0% 0%,100% 0%,100% 93%,95% 97%,90% 93%,85% 97%,80% 93%,75% 97%,70% 93%,65% 97%,60% 93%,55% 97%,50% 93%,45% 97%,40% 93%,35% 97%,30% 93%,25% 97%,20% 93%,15% 97%,10% 93%,5% 97%,0% 93%);
+}
+.photo-placeholder { background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--brass-dark); font-size: 12px; }
+.stamp {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  border: 1.5px solid var(--rust);
+  color: var(--rust);
+  background: rgba(255,255,255,0.88);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.card-body h3 { font-size: 17px; font-weight: 600; color: var(--ink); margin: 0; line-height: 1.2; }
+.tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brass-dark); }
+.value { font-size: 14px; color: var(--rust); margin: 2px 0 0; }
+.loc { font-size: 12px; color: var(--forest-mid); margin: 2px 0 0; }
+.card-actions { margin-top: 10px; display: flex; gap: 6px; }
+
+/* Modal */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(27,42,30,0.55);
+  z-index: 50;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 16px;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: var(--cream);
+  width: 100%;
+  max-width: 560px;
+  border-radius: 3px;
+  margin: 24px 0;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-head h2 { font-size: 20px; font-weight: 600; color: var(--ink); margin: 0; }
+.modal-head button { background: none; padding: 4px; font-size: 18px; color: var(--ink); }
+.modal-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+.error-box {
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  background: #F4E4DE;
+  color: var(--rust);
+  padding: 10px 12px;
+  border-radius: 3px;
+}
+.error-box.show { display: flex; }
+
+.photo-drop {
+  width: 100%;
+  height: 170px;
+  border: 2px dashed var(--line);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--brass-dark);
+  font-size: 14px;
+  cursor: pointer;
+  background: none;
+}
+.photo-preview-wrap { position: relative; }
+.photo-preview-wrap img { width: 100%; height: 208px; object-fit: cover; border-radius: 3px; display: block; }
+.photo-preview-wrap .change-btn {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(255,255,255,0.9); color: var(--ink);
+  font-size: 12px; padding: 5px 9px;
+}
+.photo-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+}
+.photo-thumb {
+  position: relative;
+  height: 88px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-thumb .cover-tag {
+  position: absolute; bottom: 3px; left: 3px;
+  font-size: 9px; background: rgba(255,255,255,0.9); color: var(--forest-mid);
+  padding: 1px 5px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace;
+}
+.photo-thumb .remove-btn {
+  position: absolute; top: 3px; right: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(0,0,0,0.55); color: #fff;
+  font-size: 13px; line-height: 1; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.photo-thumb-move {
+  position: absolute; bottom: 3px; right: 3px;
+  display: flex; gap: 3px;
+}
+.photo-thumb-move button {
+  width: 20px; height: 20px; border-radius: 3px;
+  background: rgba(0,0,0,0.55); color: #fff;
+  font-size: 10px; line-height: 1; padding: 0; border: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.photo-thumb-move span { width: 20px; height: 20px; display: inline-block; }
+.photo-thumb-add {
+  height: 88px;
+  border: 2px dashed var(--line);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brass-dark);
+  font-size: 22px;
+  background: none;
+}
+.photo-count-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  font-size: 10px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.full { grid-column: 1 / -1; }
+.field label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brass-dark);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.field input, .field textarea {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: 'Work Sans', sans-serif;
+  color: var(--text-dark);
+}
+.field input:focus, .field textarea:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+
+.modal-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-icon { background: transparent; border: 1px solid var(--line); color: var(--ink); padding: 10px 12px; font-size: 15px; }
+.btn-icon:hover { background: var(--cream); }
+.ai-btn { width: 100%; margin-top: 10px; justify-content: center; }
+.ai-hint { font-size: 12px; margin-top: 6px; color: var(--forest-mid); font-family: 'IBM Plex Mono', monospace; }
+.settings-modal .modal { max-width: 440px; }
+.detail-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+.detail-photo-grid img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+.detail-grid .full { grid-column: 1 / -1; }
+.detail-field-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brass-dark);
+  font-family: 'IBM Plex Mono', monospace;
+  margin: 0 0 2px;
+}
+.detail-field-value {
+  font-size: 14px;
+  color: var(--text-dark);
+  margin: 0;
+  white-space: pre-wrap;
+}
+.detail-stamp {
+  display: inline-block;
+  border: 1.5px solid var(--rust);
+  color: var(--rust);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.settings-text { font-size: 13px; line-height: 1.5; color: var(--text-dark); }
+.batch-modal .modal { max-width: 640px; }
+.batch-drop {
+  width: 100%;
+  height: 140px;
+  border: 2px dashed var(--line);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--brass-dark);
+  font-size: 14px;
+  cursor: pointer;
+  background: none;
+}
+.batch-list { display: flex; flex-direction: column; gap: 10px; }
+.batch-card {
+  display: flex;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 8px;
+}
+.batch-card img { width: 64px; height: 64px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+.batch-card-fields { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.batch-card-row { display: flex; gap: 6px; }
+.batch-card input {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 5px 7px;
+  font-size: 12.5px;
+  font-family: 'Work Sans', sans-serif;
+  color: var(--text-dark);
+  flex: 1;
+  min-width: 0;
+}
+.batch-card-remove {
+  background: none;
+  border: none;
+  color: var(--rust);
+  font-size: 16px;
+  padding: 0 4px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+.batch-card-err { font-size: 11px; color: var(--rust); }
+.batch-card.analyzing { opacity: 0.6; }
+.batch-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.settings-text a { color: var(--brass-dark); }
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(0,0,0,0.2); border-top-color: currentColor; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .spinner { animation: none; } }
+
+/* ===== Nieuwe vormgeving ===== */
+.kop{background:#1B2A1E;color:#F5EEDC;padding:0;border:0;padding-top:env(safe-area-inset-top)}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.kop .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px);align-items:center;padding-block:clamp(16px,3vw,32px)}
+.kop h1{font-size:clamp(32px,6vw,52px);line-height:1.05;color:inherit}
+.kop p{color:#d6cdb2;font-size:14px;margin:6px 0 0}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.knoppen button{min-height:44px}
+.knoppen .btn-icon,.knoppen .licht{color:#F5EEDC;border:1px solid #4a6150;background:transparent}
+.knoppen .dropdown-menu{right:auto;left:0}
+.dropdown-menu button{min-height:44px;font-size:15px;border-radius:0;color:var(--ink)}
+#dag{display:block;width:100%;padding:0;text-align:left;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#33463a}
+#dag img{width:100%;height:100%;object-fit:cover;display:block}
+#dag span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,#101a12ee);color:#fff;font-size:14px;line-height:1.3;font-weight:400}
+#dag b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 18px/1.15 Fraunces,serif}
+.tabs{position:sticky;top:0;z-index:20;background:#1B2A1E;border-top:1px solid #35483a}
+.tabs .w{display:flex;gap:4px}
+.tabs button{min-height:50px;padding:0 14px;font-size:16px;background:none;color:#e8dfc6;border-radius:0;border-bottom:3px solid transparent}
+.tabs button[aria-current=page]{border-color:#C6954A;color:#fff}
+.tabs #addTab{margin-left:auto}
+main{max-width:1240px;padding:20px max(16px,4vw) 60px}
+.zoek{display:grid;grid-template-columns:1fr auto;gap:10px}
+.zoek input,.zoek select{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);padding:0 12px;font:16px 'Work Sans',sans-serif;width:100%;min-width:0}
+.groepen{display:flex;gap:8px;overflow-x:auto;padding:14px 2px;scrollbar-width:none}
+.groepen button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:15px}
+.groepen button[aria-pressed=true]{background:#C6954A;color:#1B2A1E;border-color:#C6954A;font-weight:600}
+.groepen i{font-style:normal;opacity:.7}
+#grid{display:flex;gap:12px;align-items:flex-start}#grid>div{flex:1;min-width:0;display:grid;gap:12px}
+.k{display:block;width:100%;padding:0;text-align:left;background:var(--cream);border-radius:10px;overflow:hidden;position:relative;font-weight:400}
+.k img{display:block;width:100%;height:auto;background:var(--line)}
+.k .geen{display:grid;place-items:center;height:130px;padding:0;background:var(--line)}
+.k>span{display:block;padding:10px 12px 12px;font-size:14px;color:var(--brass-dark);line-height:1.35}
+.k b{display:block;font:600 16px/1.2 Fraunces,serif;color:var(--ink);margin-bottom:3px;overflow-wrap:break-word;hyphens:auto}
+.k em{position:absolute;top:8px;right:8px;font-style:normal;font-size:13px;background:#101a12cc;color:#fff;border-radius:10px;padding:1px 8px}
+.dec{margin-bottom:30px}.dec h2{font:600 30px/1.1 Fraunces,serif;margin:0 0 10px}.dec h2 small{font:400 15px 'Work Sans',sans-serif;color:var(--brass-dark);margin-left:8px}
+.rij{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding-bottom:8px;margin-right:calc(-1*max(16px,4vw))}
+.rij .k{flex:none;width:158px}.rij .k img{height:158px;object-fit:cover}
+#detailOverlay{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--text-dark)}
+#d-in{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#d-foto{background:#101a12;position:relative;height:56vh}
+#d-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#d-foto .rond{position:absolute;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;background:#F5EEDCe6;color:#1B2A1E;font-size:22px;line-height:1}
+#closeDetail{top:calc(14px + env(safe-area-inset-top));right:14px}#vorige{left:12px;bottom:14px}#volgende{right:12px;bottom:14px}
+#d-strip{position:absolute;bottom:14px;left:70px;right:70px;display:flex;justify-content:center;gap:6px}
+#d-strip button{padding:0;width:44px;height:48px;border-radius:6px;overflow:hidden;border:2px solid transparent}#d-strip button[aria-current=true]{border-color:#C6954A}
+#d-strip img{width:100%;height:100%;object-fit:cover}
+#d-t{padding:22px max(18px,4vw) calc(30px + env(safe-area-inset-bottom))}#d-t h2{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 0;overflow-wrap:break-word;color:var(--ink)}
+#d-t .detail-grid{margin:18px 0 22px;gap:14px 16px}.detail-field-label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}.detail-field-value{font-size:16px;overflow-wrap:break-word}
+#d-knoppen{display:flex;flex-wrap:wrap;gap:8px}#d-knoppen button{min-height:46px;font-size:15px}
+.field label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}
+.field input,.field textarea,.field select,.batch-card input,#qrScope,#qrLayout{font:16px 'Work Sans',sans-serif;min-height:44px;background:var(--cream);color:var(--text-dark);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+.modal{border-radius:12px}.modal-foot button,.ai-btn{min-height:46px;font-size:15px}.modal-head button{min-width:44px;min-height:44px;justify-content:center}
+.vakken{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vak{aspect-ratio:3/4;border:2px dashed #C6954A;border-radius:10px;background:var(--paper);color:var(--ink);padding:8px;font-size:14px;justify-content:center;text-align:center;font-weight:400}
+.photo-thumb{height:auto;aspect-ratio:3/4;border-radius:10px}.photo-thumb .cover-tag{top:3px;bottom:auto;font:13px 'Work Sans',sans-serif;background:#101a12cc;color:#fff}
+.photo-thumb .remove-btn{width:34px;height:34px}.photo-thumb-move button,.photo-thumb-move span{width:34px;height:34px}
+.ai-uit{background:var(--paper);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.45}
+.ai-uit div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.ai-uit p{margin:8px 0 0}
+.z{font-size:13px;font-weight:600;border-radius:12px;padding:1px 9px;background:#d6e2c4;color:#1f3a1c}.z.waarschijnlijk{background:#f0d9a8;color:#533807}.z.gok{background:#f0c9bd;color:#6a1f13}
+.btn-brass{color:#1B2A1E}.error-box{background:light-dark(#F4E4DE,#40241d)}.btn-outline{background:transparent}
+:focus-visible{outline:3px solid #C6954A;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:600px){.kop .w{grid-template-columns:1fr}#dag{aspect-ratio:16/9}.batch-card-row{flex-direction:column}}
+@media(max-width:420px){.tabs button{padding:0 9px;font-size:15px}}
+@media(min-width:760px){#d-in{grid-template:1fr/1.3fr 1fr;height:100%}#d-foto{height:100%}#d-t{overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center}}
+</style>
+</head>
+<body>
+
+<header class="kop"><div class="w">
+  <div>
+    <h1 class="serif">Vondstenboek</h1>
+    <p><span id="telling"></span> <span id="syncBadge"></span></p>
+    <p>Nieuwe versie, op proef</p>
+    <div class="knoppen">
+      <div class="dropdown-wrap">
+        <button class="licht" id="exportMenuBtn">Exporteren ▾</button>
+        <div class="dropdown-menu" id="exportMenu">
+          <button type="button" id="exportBtn">Naar Excel</button>
+          <button type="button" id="exportPdfBtn">Naar PDF</button>
+          <button type="button" id="exportInsuranceBtn">Verzekeringsrapport</button>
+          <button type="button" id="qrMenuBtn">QR-stickers (PDF)</button>
+        </div>
+      </div>
+      <button class="btn-icon" id="settingsBtn">Instellingen</button>
+    </div>
+  </div>
+  <button id="dag" hidden></button>
+</div></header>
+<nav class="tabs"><div class="w"><button data-tab="kast" aria-current="page">De kast</button><button data-tab="tijd">Door de tijd</button>
+  <div class="dropdown-wrap" id="addTab" style="margin-left:auto"><button id="addMenuBtn">+ Toevoegen</button>
+    <div class="dropdown-menu" id="addMenu"><button type="button" id="addBtn">Nieuwe vondst</button><button type="button" id="batchAddBtn">Batch toevoegen</button></div></div></div></nav>
+
+<main>
+  <div id="globalError" class="error-box" style="max-width:600px;margin-bottom:16px;"></div>
+  <div id="backupBanner" class="error-box" style="max-width:600px;margin-bottom:16px;background:rgba(184,135,59,0.12);border-color:rgba(184,135,59,0.35);color:var(--brass-dark);display:none;align-items:center;justify-content:space-between;gap:10px;">
+    <span id="backupBannerText"></span>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button type="button" id="backupBannerExportBtn" style="background:var(--brass);color:var(--ink);border:none;border-radius:3px;padding:6px 12px;font-size:12px;font-weight:600;">Nu exporteren</button>
+      <button type="button" id="backupBannerDismissBtn" style="background:none;border:none;color:var(--brass-dark);font-size:12px;text-decoration:underline;">Later</button>
+    </div>
+  </div>
+
+  <section id="v-kast">
+    <div class="zoek"><input id="searchInput" type="search" placeholder="Zoek op naam, maker, plek" aria-label="Zoeken">
+      <select id="sortSelect" aria-label="Volgorde"><option value="nieuwste">Nieuwste</option><option value="naam">Naam</option><option value="waarde">Waarde</option><option value="oud">Oudste stuk</option></select></div>
+    <div class="groepen" id="groepen"></div>
+    <div id="emptyState" class="empty-state" style="display:none;"><p class="title serif" id="emptyTitle"></p><p class="hint" id="emptyHint"></p></div>
+    <div id="grid"></div>
+  </section>
+  <section id="v-tijd" hidden></section>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="serif" id="modalTitle">Nieuwe vondst</h2>
+      <button id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="error-box" id="errorBox"></div>
+
+      <div>
+        <label style="font-size:14px;color:var(--brass-dark);display:block;margin-bottom:6px;">Foto's (max 5)</label>
+        <div id="photoArea"></div>
+        <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
+        <div id="aiArea"></div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field full"><label>Naam</label><input id="f_naam"></div>
+        <div class="field"><label>Groep</label><select id="f_groep"></select></div>
+        <div class="field"><label>Categorie</label><input id="f_categorie"></div>
+        <div class="field"><label>Merk / maker</label><input id="f_merkMaker"></div>
+        <div class="field"><label>Periode</label><input id="f_periode"></div>
+        <div class="field"><label>Materiaal</label><input id="f_materiaal"></div>
+        <div class="field"><label>Conditie</label><input id="f_conditie"></div>
+        <div class="field"><label>Waarde vanaf (€)</label><input id="f_waardeMin" type="number"></div>
+        <div class="field"><label>Waarde tot (€)</label><input id="f_waardeMax" type="number"></div>
+        <div class="field"><label>Aankoopprijs (€)</label><input id="f_aankoopprijs" type="number"></div>
+        <div class="field"><label>Locatie in huis</label><input id="f_locatie"></div>
+        <div class="field full"><label>Notities</label><textarea id="f_notities" rows="2"></textarea></div>
+        <div class="field full"><label>AI-toelichting</label><textarea id="f_toelichting" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" id="cancelBtn">Annuleren</button>
+      <button class="btn-primary" id="saveBtn">Bewaar in vondstenboek</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="detailOverlay" aria-labelledby="detailTitle"><div id="d-in">
+  <div id="d-foto"><img id="d-img" alt=""><div id="d-strip"></div>
+    <button class="rond" id="closeDetail" aria-label="Sluiten">✕</button><button class="rond" id="vorige" aria-label="Vorige vondst">‹</button><button class="rond" id="volgende" aria-label="Volgende vondst">›</button></div>
+  <div id="d-t"><div><span class="detail-stamp" id="d-nr"></span><h2 class="serif" id="detailTitle"></h2></div><div id="detailBody"></div>
+    <div id="d-knoppen"><button class="btn-primary" id="detailEditBtn">Bewerken</button><button class="btn-outline" id="detailQrBtn">QR-sticker</button><button class="btn-outline danger" id="detailDelBtn">Verwijderen</button><button class="btn-outline" id="detailCloseBtn">Sluiten</button></div></div>
+</div></dialog>
+
+<div class="overlay batch-modal" id="batchOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="serif">Batch toevoegen</h2>
+      <button id="closeBatch">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="error-box" id="batchErrorBox"></div>
+      <p class="settings-text" style="margin-bottom:10px;">Elke geselecteerde foto wordt een <strong>aparte vondst</strong>. Handig als je in één keer meerdere spullen hebt gefotografeerd. Vul per item minimaal een naam in, of laat de AI dat voor je doen.</p>
+      <div id="batchDropArea"></div>
+      <input type="file" id="batchFileInput" accept="image/*" multiple style="display:none">
+      <div class="batch-toolbar" id="batchToolbar" style="display:none;">
+        <button class="btn-brass" id="batchAnalyzeAllBtn" style="border-radius:3px;padding:8px 14px;font-size:13px;">✨ Analyseer alles met AI</button>
+        <button class="btn-outline" id="batchAddMoreBtn" style="border:1px solid var(--line);color:var(--ink);padding:8px 14px;">+ Meer foto's</button>
+      </div>
+      <div class="batch-list" id="batchList"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" id="cancelBatchBtn">Annuleren</button>
+      <button class="btn-primary" id="saveBatchBtn">Bewaar alles</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay settings-modal" id="qrOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="serif">QR-stickers</h2>
+      <button id="closeQr">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="settings-text">
+        Maak een vel met QR-codes om op je vinyl (of andere vondsten) te plakken.
+        Scan je de sticker met je telefoon, dan opent het Vondstenboek meteen op die vondst.
+      </p>
+      <div class="field full">
+        <label for="qrScope">Welke vondsten?</label>
+        <select id="qrScope"></select>
+      </div>
+      <div class="field full" style="margin-top:10px;">
+        <label for="qrLayout">Formaat</label>
+        <select id="qrLayout">
+          <option value="label">Etiketvel 63,5 × 38,1 mm (3 × 7 per A4, zoals Avery L7160)</option>
+          <option value="mini">Kleine vierkante stickers 32 × 32 mm (6 × 8 per A4)</option>
+        </select>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;">
+        <input type="checkbox" id="qrGuides" checked> Knipranden tonen (handig op gewoon papier)
+      </label>
+      <p class="settings-text" id="qrInfo" style="margin-top:10px;"></p>
+      <div id="qrError" class="error-box" style="display:none;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" id="qrCancelBtn">Sluiten</button>
+      <button class="btn-primary" id="qrMakeBtn">PDF maken</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay settings-modal" id="settingsOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 class="serif">Instellingen</h2>
+      <button id="closeSettings">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="settings-text">
+        Vul hier je gratis Google Gemini API-key in om foto's automatisch te laten herkennen.
+        Je haalt een key op via <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+        — inloggen met een Google-account, geen creditcard nodig.
+      </p>
+      <div class="field full">
+        <label>Gemini API-key</label>
+        <input id="apiKeyInput" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="AIzaSy…">
+      </div>
+      <p class="settings-text" id="geminiStatus"></p>
+      <button type="button" id="clearGeminiBtn" style="background:none;border:none;color:var(--rust);font-size:12px;padding:0 0 8px;text-decoration:underline;">Key verwijderen</button>
+      <p class="settings-text" style="color:var(--brass-dark);">
+        De key wordt alleen lokaal in je browser bewaard (localStorage) en nergens anders naartoe gestuurd dan rechtstreeks naar Google.
+      </p>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:4px 0;">
+
+      <div>
+        <h2 class="serif" style="font-size:17px;margin:0 0 6px;">Synchroniseren tussen apparaten</h2>
+        <p class="settings-text">
+          Wil je dezelfde collectie zien op iPad én iPhone? Maak eenmalig een gratis Firestore-database aan via
+          <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>:
+        </p>
+        <ol class="settings-text" style="padding-left:18px;margin:6px 0;">
+          <li>Nieuw project aanmaken (naam maakt niet uit)</li>
+          <li>Linksmenu → Databases & Storage → Firestore → "Create database" → kies een regio dichtbij (bv. europe-west)</li>
+          <li>Zet inloggen met e-mail aan en laat in de databaseregels alleen je eigen account toe</li>
+          <li>⚙ Project settings → onderaan "Your apps" → webapp toevoegen (`</>`-icoon) → kopieer het hele <span class="mono">firebaseConfig</span>-object</li>
+          <li>Plak dat object hieronder en bewaar. Doe dit op elk apparaat met dezelfde config.</li>
+        </ol>
+        <p class="settings-text">Zet de database nooit open voor iedereen. Je bestaande regels hoef je voor deze versie niet te wijzigen.</p>
+        <div class="field full">
+          <label>Firebase-configuratie</label>
+          <textarea id="firebaseConfigInput" rows="6" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", ...}'></textarea>
+        </div>
+        <button type="button" id="clearFirebaseBtn" style="background:none;border:none;color:var(--rust);font-size:12px;padding:0 0 8px;text-decoration:underline;">Synchronisatie stopzetten</button>
+        <button class="btn-outline" id="importLocalBtn" type="button" style="margin-top:4px;">Importeer lokale vondsten naar synchronisatie</button>
+        <p class="settings-text" id="syncStatus"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-outline" id="cancelSettings">Annuleren</button>
+      <button class="btn-primary" id="saveSettings">Bewaar instellingen</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// ---------- IndexedDB helpers ----------
+const DB_NAME = 'vondstenboek';
+const STORE = 'items';
+let dbPromise = null;
+
+function getDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) {
+        db.createObjectStore(STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return dbPromise;
+}
+
+async function dbGetAll() {
+  const db = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readonly');
+    const req = tx.objectStore(STORE).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbPut(item) {
+  const db = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function dbDelete(id) {
+  const db = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+// ---------- Groepen, periode en snelle foto's ----------
+const GROEPEN = ['Keramiek','Glas','Strips en Disney','Techniek','Kerst','Meubels','Verlichting','Speelgoed','Aan de muur','Religieus','Overig'];
+const GROEP_REGELS = [
+  ['Kerst', /kerst/], ['Religieus', /religieu|maria|jezus|heilig/],
+  ['Strips en Disney', /strip|disney|wdcc|pooh|sneeuwwitje|kuifje|donald|mickey|suske|asterix|smurf|sikje/],
+  ['Verlichting', /verlichting|lamp/],
+  ['Techniek', /audio|elektron|computer|telefo|telecom|fotogra|automa|elektrisch|huishoudelijke app|klok|videogame/],
+  ['Meubels', /meubel/], ['Glas', /glas/], ['Keramiek', /keramiek|porselein|aardewerk/],
+  ['Aan de muur', /schilderij|kunst\b|wanddec|poster|grafiek/], ['Speelgoed', /speelgoed|designer toy|figu/],
+];
+function autoGroep(it) {
+  const cat = (it.categorie || '').toLowerCase(), alles = cat + ' ' + (it.naam || '').toLowerCase();
+  const zoek = (regels, tekst) => (regels.find(([, r]) => r.test(tekst)) || [])[0];
+  return zoek(GROEP_REGELS.slice(0, 3), alles) || zoek(GROEP_REGELS.slice(3), cat) || zoek(GROEP_REGELS.slice(3), alles) || 'Overig';
+}
+// Een zelfgekozen groep gaat altijd voor de automatische.
+function groepVan(it) { return GROEPEN.includes(it.groep) ? it.groep : autoGroep(it); }
+function decenniumVan(it) {
+  const p = String(it.periode || '');
+  const jaar = p.match(/(1[89]\d\d|20\d\d)/);
+  if (jaar) return Math.floor(Number(jaar[1]) / 10) * 10;
+  const kort = p.match(/(?<!\d)([2-9])0(?!\d)/);
+  return kort ? 1900 + Number(kort[1]) * 10 : null;
+}
+// Foto's staan als lange tekst in de database. Eén keer omzetten houdt het bladeren vlot.
+const fotoCache = new Map();
+function foto(src) {
+  if (fotoCache.has(src)) return fotoCache.get(src);
+  let uit = { url: src, w: 3, h: 4 };
+  const m = /^data:(image\/[\w.+-]+);base64,(.*)$/s.exec(src || '');
+  if (m) {
+    try {
+      const ruw = atob(m[2]), b = new Uint8Array(ruw.length);
+      for (let i = 0; i < ruw.length; i++) b[i] = ruw.charCodeAt(i);
+      uit.url = URL.createObjectURL(new Blob([b], { type: m[1] }));
+      if (b[0] === 0xFF && b[1] === 0xD8) {
+        for (let i = 2; i < b.length - 9 && b[i] === 0xFF;) {
+          const t = b[i + 1];
+          if (t >= 0xC0 && t <= 0xCF && t !== 0xC4 && t !== 0xC8 && t !== 0xCC) { uit.h = b[i + 5] * 256 + b[i + 6]; uit.w = b[i + 7] * 256 + b[i + 8]; break; }
+          i += 2 + b[i + 2] * 256 + b[i + 3];
+        }
+      }
+    } catch (e) { /* dan de oorspronkelijke bron gebruiken */ }
+  }
+  fotoCache.set(src, uit);
+  return uit;
+}
+function ruimFotosOp() {
+  const nodig = new Set(items.flatMap(getItemPhotos));
+  fotoCache.forEach((f, src) => { if (!nodig.has(src)) { if (f.url !== src) URL.revokeObjectURL(f.url); fotoCache.delete(src); } });
+}
+
+// ---------- State ----------
+let items = [];
+let editingId = null;
+let currentPhotos = [];
+const MAX_PHOTOS = 5;
+const PHOTO_MAX_CHARS = 180000;
+
+const grid = document.getElementById('grid');
+const emptyState = document.getElementById('emptyState');
+const emptyTitle = document.getElementById('emptyTitle');
+const emptyHint = document.getElementById('emptyHint');
+const searchInput = document.getElementById('searchInput');
+const overlay = document.getElementById('overlay');
+const modalTitle = document.getElementById('modalTitle');
+const errorBox = document.getElementById('errorBox');
+const photoArea = document.getElementById('photoArea');
+const fileInput = document.getElementById('fileInput');
+const aiArea = document.getElementById('aiArea');
+const settingsOverlay = document.getElementById('settingsOverlay');
+const apiKeyInput = document.getElementById('apiKeyInput');
+const detailOverlay = document.getElementById('detailOverlay');
+const firebaseConfigInput = document.getElementById('firebaseConfigInput');
+const syncStatus = document.getElementById('syncStatus');
+const syncBadge = document.getElementById('syncBadge');
+
+const fieldIds = ['naam','categorie','merkMaker','periode','materiaal','conditie','waardeMin','waardeMax','aankoopprijs','locatie','notities','toelichting'];
+const GEMINI_KEY_STORAGE = 'vondstenboek_gemini_key';
+const FIREBASE_CONFIG_STORAGE = 'vondstenboek_firebase_config';
+let analyzing = false;
+let syncMode = false;
+let firestoreDb = null;
+let unsubscribeSnapshot = null;
+let persistenceAttempted = false;
+
+const IDENTIFY_PROMPT = `Je bent een expert in antiek, vintage verzamelobjecten, keramiek, speelgoed, hifi-apparatuur, glaswerk en vlooienmarktvondsten. Alle foto's hieronder tonen dezelfde vondst. Gebruik ze samen: het geheel voor vorm en stijl, het merkteken voor maker en model, de details voor de conditie.
+Geef ALLEEN een JSON-object terug, zonder andere tekst of markdown, in exact dit formaat:
+{"naam": "korte titel", "groep": "precies een van: ${['Keramiek','Glas','Strips en Disney','Techniek','Kerst','Meubels','Verlichting','Speelgoed','Aan de muur','Religieus','Overig'].join(', ')}", "categorie": "korte vrije omschrijving, bv. keramiek of glaswerk", "gelezenTekst": "tekst, nummers of stempel die je letterlijk kunt lezen, anders lege string", "merkMaker": "merk of maker, anders lege string", "periode": "bv. jaren 60 of 1960-1975, anders lege string", "materiaal": "materiaal, anders lege string", "conditie": "staat in enkele woorden", "waardeMin": geheel getal in euro of null, "waardeMax": geheel getal in euro of null, "zekerheid": {"merkMaker": "zeker, waarschijnlijk of gok", "periode": "zeker, waarschijnlijk of gok", "conditie": "zeker, waarschijnlijk of gok", "waarde": "waarschijnlijk of gok"}, "toelichting": "1 tot 3 zinnen: waaraan je het herkent en waarom de marge zo ruim of smal is", "hulp": "welke extra foto of controle het meest zou helpen, anders lege string", "vraag": "een korte vraag aan de eigenaar als het antwoord de inschatting echt verbetert, anders lege string"}
+Regels: noem een maker alleen "zeker" als je een merkteken of naam echt kunt lezen. Verzin nooit een merk of modelnummer. Je kunt geen verkoopprijzen opzoeken: geef bij de waarde een eerlijke marge voor tweedehands verkoop, ruimer naarmate je minder zeker bent, en null als je geen redelijke basis hebt. Schade die je niet kunt uitsluiten noem je bij de conditie.`;
+
+function fmtNum(id) { return 'f_' + id; }
+
+function getItemPhotos(item) {
+  if (item && Array.isArray(item.photos) && item.photos.length) return item.photos;
+  if (item && item.photoData) return [item.photoData];
+  return [];
+}
+
+function formatInventoryNumber(n) {
+  return 'VB-' + String(n).padStart(4, '0');
+}
+
+function resizeImage(file, maxWidth = 1000, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => reject(new Error('Kan afbeelding niet lezen'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('Kan bestand niet lezen'));
+    reader.readAsDataURL(file);
+  });
+}
+
+// Foto's blijven ruim onder de 1MB-documentlimiet van Firestore, ook als synchronisatie uitstaat.
+async function resizeImageWithLimit(file, maxChars = 700000) {
+  let width = 1000;
+  let quality = 0.78;
+  let dataUrl = await resizeImage(file, width, quality);
+  let attempts = 0;
+  while (dataUrl.length > maxChars && attempts < 6) {
+    width = Math.round(width * 0.8);
+    quality = Math.max(0.4, quality - 0.1);
+    dataUrl = await resizeImage(file, width, quality);
+    attempts++;
+  }
+  return dataUrl;
+}
+
+function parseFirebaseConfig(raw) {
+  let trimmed = raw.trim();
+  if (!trimmed) return null;
+  // Verwijder eventuele meegeplakte // commentaarregels (bv. uit de Firebase-codevoorbeelden)
+  trimmed = trimmed.replace(/^\s*\/\/.*$/gm, '');
+  // Herstel "slimme aanhalingstekens" die iOS/iPadOS soms automatisch invoegt
+  trimmed = trimmed
+    .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'");
+  const start = trimmed.indexOf('{');
+  const end = trimmed.lastIndexOf('}');
+  if (start === -1 || end === -1) throw new Error('Geen geldig configuratie-object gevonden');
+  const objectText = trimmed.slice(start, end + 1);
+  // eslint-disable-next-line no-new-func
+  const parsed = new Function('return (' + objectText + ');')();
+  if (!parsed || !parsed.apiKey || !parsed.projectId) throw new Error('Configuratie mist verplichte velden');
+  return parsed;
+}
+
+function getFirebaseConfig() {
+  const raw = localStorage.getItem(FIREBASE_CONFIG_STORAGE);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+function showGlobalError(msg) {
+  const el = document.getElementById('globalError');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+function clearGlobalError() {
+  const el = document.getElementById('globalError');
+  el.textContent = '';
+  el.classList.remove('show');
+}
+
+function updateSyncBadge() {
+  syncBadge.textContent = syncMode ? '● gesynchroniseerd' : '';
+}
+
+// ---- Inloggen (alleen Tom mag lezen en schrijven) ----
+async function zorgVoorLogin() {
+  var auth = firebase.auth();
+  var gebruiker = await new Promise(function (ok) {
+    var stop = auth.onAuthStateChanged(function (u) { stop(); ok(u); });
+  });
+  var fout = '';
+  while (gebruiker === null) {
+    var g = await vraagLogin(fout);
+    try {
+      gebruiker = (await auth.signInWithEmailAndPassword(g.email, g.ww)).user;
+    } catch (e) {
+      fout = 'Inloggen mislukt (' + (e.code || e.message) + '). Probeer opnieuw.';
+    }
+  }
+  return gebruiker;
+}
+function vraagLogin(fout) {
+  return new Promise(function (ok) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:-apple-system,sans-serif';
+    d.innerHTML = '<form style="background:#fff;color:#222;padding:24px;border-radius:12px;width:min(90vw,340px);display:flex;flex-direction:column;gap:10px">'
+      + '<b style="font-size:18px">Inloggen</b>'
+      + '<div class="lgFout" style="color:#b00;font-size:14px"></div>'
+      + '<input class="lgEmail" type="email" autocomplete="username" placeholder="E-mailadres" style="padding:10px;font-size:16px">'
+      + '<input class="lgWw" type="password" autocomplete="current-password" placeholder="Wachtwoord" style="padding:10px;font-size:16px">'
+      + '<button type="submit" style="padding:12px;font-size:16px">Inloggen</button></form>';
+    document.body.appendChild(d);
+    d.querySelector('.lgFout').textContent = fout || '';
+    d.querySelector('form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = d.querySelector('.lgEmail').value.trim();
+      var ww = d.querySelector('.lgWw').value;
+      d.remove();
+      ok({ email: email, ww: ww });
+    });
+    setTimeout(function () { d.querySelector('.lgEmail').focus(); }, 50);
+  });
+}
+
+async function initSync() {
+  const config = getFirebaseConfig();
+  if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+  if (!config) { syncMode = false; updateSyncBadge(); loadItems(); return; }
+  if (typeof firebase === 'undefined') {
+    syncMode = false;
+    updateSyncBadge();
+    showGlobalError('De Firebase-bibliotheek kon niet geladen worden. Controleer je internetverbinding en herlaad de pagina.');
+    loadItems();
+    return;
+  }
+  try {
+    if (!firebase.apps.length) {
+      firebase.initializeApp(config);
+    } else {
+      firebase.app().delete().catch(() => {});
+      firebase.initializeApp(config);
+    }
+    firestoreDb = firebase.firestore(); await zorgVoorLogin();
+    if (!persistenceAttempted) {
+      persistenceAttempted = true;
+      try {
+        firestoreDb.enablePersistence({ synchronizeTabs: true }).catch(() => {
+          // Persistentie niet beschikbaar (bv. meerdere open tabbladen of oudere browser) — app werkt dan alleen online.
+        });
+      } catch (persistErr) {
+        // Kan al gestart zijn in dit tabblad — geen probleem, gewoon doorgaan zonder offline-cache.
+      }
+    }
+    syncMode = true;
+    updateSyncBadge();
+    clearGlobalError();
+    unsubscribeSnapshot = firestoreDb.collection('vondsten').onSnapshot(
+      (snapshot) => {
+        clearGlobalError();
+        items = snapshot.docs.map((d) => d.data());
+        items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
+        render();
+      },
+      (err) => {
+        showGlobalError('Synchroniseren lukt niet (' + (err && err.code ? err.code : 'onbekende fout') + '). Controleer de databaseregels bij instellingen.');
+      }
+    );
+  } catch (e) {
+    syncMode = false;
+    updateSyncBadge();
+    showGlobalError('Verbinden met Firebase mislukt: ' + (e && e.message ? e.message : String(e)));
+    loadItems();
+  }
+}
+
+function showError(msg) {
+  errorBox.textContent = msg;
+  errorBox.classList.add('show');
+}
+function clearError() {
+  errorBox.textContent = '';
+  errorBox.classList.remove('show');
+}
+
+function getApiKey() {
+  return localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+}
+
+function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+
+async function callGeminiConversation(apiKey, contents) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const maxAttempts = 3;
+  let response;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents }),
+      });
+    } catch (networkErr) {
+      throw new Error('Geen verbinding met Google kunnen maken. Controleer je internetverbinding.');
+    }
+    if (response.ok) break;
+    let detail = '';
+    try {
+      const errBody = await response.json();
+      detail = errBody?.error?.message || '';
+    } catch (e) { /* geen JSON-body */ }
+    const status = response.status;
+    const isQuota = status === 429 && /quota|free_tier_requests/i.test(detail);
+    if (isQuota) {
+      const quotaErr = new Error('Je hebt het gratis dagelijkse AI-quotum van Google bereikt. Probeer het morgen weer, of vul dit item voor nu handmatig in.');
+      quotaErr.quotaExceeded = true;
+      throw quotaErr;
+    }
+    if ((status === 503 || status === 429) && attempt < maxAttempts) {
+      await sleep(attempt * 2000); // 2s, dan 4s wachten voor een nieuwe poging
+      continue;
+    }
+    throw new Error(`AI-analyse mislukt (${status})${detail ? ': ' + detail : ''}`);
+  }
+  const data = await response.json();
+  const candidate = data?.candidates?.[0];
+  if (!candidate) {
+    throw new Error('Geen antwoord van de AI ontvangen. Mogelijk werd de foto geweigerd (' + (data?.promptFeedback?.blockReason || 'onbekende reden') + ').');
+  }
+  const text = candidate?.content?.parts?.[0]?.text;
+  if (!text) throw new Error('Geen tekstantwoord van de AI ontvangen (finishReason: ' + (candidate?.finishReason || 'onbekend') + ').');
+  return text;
+}
+
+function parseAiJson(text) {
+  const clean = text.replace(/```json|```/g, '').trim();
+  try {
+    return JSON.parse(clean);
+  } catch (parseErr) {
+    throw new Error('Het antwoord van de AI kon niet worden gelezen: ' + clean.slice(0, 120));
+  }
+}
+
+async function analyzeWithGemini(fotos, apiKey) {
+  const lijst = Array.isArray(fotos) ? fotos : [fotos];
+  const parts = [{ text: IDENTIFY_PROMPT }];
+  lijst.forEach((src, i) => {
+    const bron = scherpeFoto.get(src) || src;
+    const match = bron.match(/^data:(.+);base64,(.*)$/s);
+    if (!match) throw new Error('Ongeldige afbeelding');
+    parts.push({ text: `Foto ${i + 1}: ${fotoRol.get(src) || 'geen omschrijving'}` }, { inline_data: { mime_type: match[1], data: match[2] } });
+  });
+  const contents = [{ role: 'user', parts }];
+  const text = await callGeminiConversation(apiKey, contents);
+  const suggestion = netjes(parseAiJson(text));
+  return { suggestion, conversation: [...contents, { role: 'model', parts: [{ text }] }] };
+}
+// Controleert het antwoord van de AI voordat het in het formulier komt.
+function netjes(s) {
+  const getal = (v) => { const n = v === null || v === '' || v === undefined ? NaN : Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : null; };
+  let a = getal(s.waardeMin), b = getal(s.waardeMax);
+  if (a !== null && b !== null && a > b) [a, b] = [b, a];
+  s.waardeMin = a; s.waardeMax = b;
+  if (!GROEPEN.includes(s.groep)) s.groep = '';
+  return s;
+}
+
+async function askGeminiFollowUp(apiKey, conversation, userAnswer) {
+  const newContents = [...conversation, {
+    role: 'user',
+    parts: [{ text: userAnswer + '\n\nGeef op basis hiervan opnieuw ALLEEN het JSON-object in exact hetzelfde format als eerder, met je bijgewerkte, definitieve inschatting. Vul "vraag" alleen opnieuw in als er nog een noodzakelijke onduidelijkheid overblijft, anders laat je dat veld leeg.' }],
+  }];
+  const text = await callGeminiConversation(apiKey, newContents);
+  const suggestion = netjes(parseAiJson(text));
+  return { suggestion, conversation: [...newContents, { role: 'model', parts: [{ text }] }] };
+}
+
+const FOTO_VAKKEN = ['Geheel', 'Onderkant of merkteken', 'Schade of detail'];
+const fotoRol = new Map();      // alleen zolang het formulier open is
+const scherpeFoto = new Map();  // scherpere versie, alleen voor de AI
+let volgendeRol = '';
+let aiUitslag = null;
+
+function renderPhotoArea() {
+  const thumbs = currentPhotos.map((src, idx) => `
+    <div class="photo-thumb">
+      <img src="${escapeHtml(src)}" alt="Foto ${idx + 1}">
+      <span class="cover-tag">${escapeHtml(idx === 0 ? 'Omslag' : ({ 'Geheel': 'Geheel', 'Onderkant of merkteken': 'Merk', 'Schade of detail': 'Detail' }[fotoRol.get(src)] || 'Foto ' + (idx + 1)))}</span>
+      <button class="remove-btn" type="button" data-remove-photo="${idx}" aria-label="Verwijder foto">✕</button>
+      <div class="photo-thumb-move">
+        ${idx > 0 ? `<button type="button" data-move-photo="${idx}" data-move-dir="-1" aria-label="Naar voren">◀</button>` : ''}
+        ${idx < currentPhotos.length - 1 ? `<button type="button" data-move-photo="${idx}" data-move-dir="1" aria-label="Naar achteren">▶</button>` : ''}
+      </div>
+    </div>`).join('');
+  const gebruikt = currentPhotos.map((p) => fotoRol.get(p));
+  let vrij = FOTO_VAKKEN.filter((r) => !gebruikt.includes(r) && !(r === 'Geheel' && currentPhotos.length));
+  if (!vrij.length) vrij = ['Nog een foto'];
+  vrij = vrij.slice(0, MAX_PHOTOS - currentPhotos.length);
+  photoArea.innerHTML = `<div class="vakken">${thumbs}${vrij.map((r) => `<button class="vak" type="button" data-rol="${r}">+ ${r}</button>`).join('')}</div>`;
+  photoArea.querySelectorAll('[data-rol]').forEach((btn) => { btn.onclick = () => { volgendeRol = btn.dataset.rol; fileInput.click(); }; });
+  photoArea.querySelectorAll('[data-remove-photo]').forEach((btn) => {
+    btn.onclick = () => { currentPhotos.splice(Number(btn.dataset.removePhoto), 1); renderPhotoArea(); };
+  });
+  photoArea.querySelectorAll('[data-move-photo]').forEach((btn) => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.movePhoto), target = idx + Number(btn.dataset.moveDir);
+      if (target < 0 || target >= currentPhotos.length) return;
+      [currentPhotos[idx], currentPhotos[target]] = [currentPhotos[target], currentPhotos[idx]];
+      renderPhotoArea();
+    };
+  });
+  renderAiArea();
+}
+
+let aiConversation = null;
+let aiPendingQuestion = '';
+let aiFollowUpRounds = 0;
+let aiQuotaExceeded = false;
+const MAX_AI_FOLLOWUPS = 2;
+
+function renderAiArea() {
+  if (!currentPhotos.length) { aiArea.innerHTML = ''; return; }
+  const hasKey = !!getApiKey();
+  if (analyzing) {
+    aiArea.innerHTML = `<button class="btn-brass ai-btn" disabled><span class="spinner"></span> AI bekijkt ${currentPhotos.length === 1 ? 'de foto' : currentPhotos.length + ' foto\'s'}…</button>`;
+    return;
+  }
+  if (aiQuotaExceeded) {
+    aiArea.innerHTML = `<p class="ai-hint" style="color:var(--rust);">Dagelijkse AI-limiet bereikt — morgen weer beschikbaar. Vul dit item voor nu handmatig aan.</p>`;
+    return;
+  }
+  if (aiPendingQuestion) {
+    aiArea.innerHTML = uitslagHtml() + `
+      <div class="ai-uit" style="margin-bottom:8px;">
+        <strong>AI vraagt:</strong> ${escapeHtml(aiPendingQuestion)}
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input type="text" id="aiAnswerInput" placeholder="Typ hier je antwoord…" style="flex:1;border-radius:3px;padding:8px 10px;border:1px solid var(--line);background:var(--cream);font-size:13px;">
+        <button class="btn-brass ai-btn" id="aiAnswerBtn" type="button" style="width:auto;margin:0;">Versturen</button>
+      </div>
+      <button type="button" id="aiSkipQuestionBtn" style="background:none;border:none;color:var(--brass-dark);font-size:12px;text-decoration:underline;padding:0;">Vraag overslaan</button>
+    `;
+    document.getElementById('aiAnswerBtn').onclick = handleAnswerFollowUp;
+    document.getElementById('aiAnswerInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handleAnswerFollowUp(); }
+    });
+    document.getElementById('aiSkipQuestionBtn').onclick = () => { aiPendingQuestion = ''; aiConversation = null; renderAiArea(); };
+    return;
+  }
+  aiArea.innerHTML = uitslagHtml() + `<button class="btn-brass ai-btn" id="analyzeBtn" type="button">${aiUitslag ? 'Opnieuw herkennen' : 'Laat herkennen'}</button>`;
+  if (!hasKey) {
+    aiArea.innerHTML += `<p class="ai-hint">Nog geen API-key ingesteld — voeg er een toe bij Instellingen.</p>`;
+  } else if (currentPhotos.length === 1) {
+    aiArea.innerHTML += `<p class="ai-hint">Een foto van het merkteken helpt de AI het meest.</p>`;
+  }
+  document.getElementById('analyzeBtn').onclick = handleAnalyze;
+}
+
+function uitslagHtml() {
+  if (!aiUitslag) return '';
+  const z = aiUitslag.zekerheid || {};
+  const rij = (l, k) => ['zeker', 'waarschijnlijk', 'gok'].includes(z[k]) ? `<div><span>${l}</span><span class="z ${z[k]}">${z[k][0].toUpperCase() + z[k].slice(1)}</span></div>` : '';
+  return `<div class="ai-uit"><b>Hoe zeker is de AI?</b>${rij('Merk of maker', 'merkMaker')}${rij('Periode', 'periode')}${rij('Conditie', 'conditie')}${rij('Waarde', 'waarde')}${aiUitslag.gelezenTekst ? `<p><b>Gelezen:</b> ${escapeHtml(aiUitslag.gelezenTekst)}</p>` : ''}${aiUitslag.hulp ? `<p><b>Wat zou helpen:</b> ${escapeHtml(aiUitslag.hulp)}</p>` : ''}</div>`;
+}
+
+function applyAiSuggestion(s) {
+  aiUitslag = s;
+  // Wat de AI niet weet, laat het formulier staan zoals het was.
+  ['naam', 'groep', 'categorie', 'merkMaker', 'periode', 'materiaal', 'conditie', 'waardeMin', 'waardeMax', 'toelichting'].forEach((k) => {
+    if (s[k] !== null && s[k] !== undefined && s[k] !== '') document.getElementById('f_' + k).value = s[k];
+  });
+}
+
+async function handleAnalyze() {
+  const apiKey = getApiKey();
+  if (!apiKey) { showError('Stel eerst een gratis Gemini API-key in bij Instellingen.'); return; }
+  if (aiQuotaExceeded) { renderAiArea(); return; }
+  if (!currentPhotos.length) return;
+  clearError();
+  analyzing = true;
+  aiPendingQuestion = '';
+  aiFollowUpRounds = 0;
+  renderAiArea();
+  try {
+    const { suggestion, conversation } = await analyzeWithGemini(currentPhotos, apiKey);
+    applyAiSuggestion(suggestion);
+    if (suggestion.vraag) {
+      aiPendingQuestion = suggestion.vraag;
+      aiConversation = conversation;
+    }
+  } catch (err) {
+    if (err && err.quotaExceeded) {
+      aiQuotaExceeded = true;
+    } else {
+      showError(err && err.message ? err.message : 'De AI kon deze foto niet analyseren. Vul de gegevens eventueel handmatig aan, of probeer het opnieuw.');
+    }
+  } finally {
+    analyzing = false;
+    renderAiArea();
+  }
+}
+
+async function handleAnswerFollowUp() {
+  const apiKey = getApiKey();
+  const input = document.getElementById('aiAnswerInput');
+  const answer = input ? input.value.trim() : '';
+  if (!answer || !aiConversation) return;
+  clearError();
+  analyzing = true;
+  renderAiArea();
+  try {
+    const { suggestion, conversation } = await askGeminiFollowUp(apiKey, aiConversation, answer);
+    applyAiSuggestion(suggestion);
+    aiFollowUpRounds += 1;
+    if (suggestion.vraag && aiFollowUpRounds < MAX_AI_FOLLOWUPS) {
+      aiPendingQuestion = suggestion.vraag;
+      aiConversation = conversation;
+    } else {
+      aiPendingQuestion = '';
+      aiConversation = null;
+    }
+  } catch (err) {
+    aiPendingQuestion = '';
+    aiConversation = null;
+    if (err && err.quotaExceeded) {
+      aiQuotaExceeded = true;
+    } else {
+      showError(err && err.message ? err.message : 'Het versturen van je antwoord is niet gelukt. Probeer het opnieuw.');
+    }
+  } finally {
+    analyzing = false;
+    renderAiArea();
+  }
+}
+
+fileInput.addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  clearError();
+  const room = MAX_PHOTOS - currentPhotos.length;
+  const toProcess = files.slice(0, room);
+  if (files.length > room) {
+    showError(`Je kunt maximaal ${MAX_PHOTOS} foto's per vondst toevoegen. De eerste ${room > 0 ? room : 0} van je selectie zijn toegevoegd.`);
+  }
+  try {
+    for (const file of toProcess) {
+      const dataUrl = await resizeImageWithLimit(file, PHOTO_MAX_CHARS);
+      if (currentPhotos.includes(dataUrl)) continue;
+      scherpeFoto.set(dataUrl, await resizeImage(file, 1600, 0.85));
+      if (volgendeRol && volgendeRol !== 'Nog een foto') fotoRol.set(dataUrl, volgendeRol);
+      volgendeRol = '';
+      currentPhotos.push(dataUrl);
+    }
+    renderPhotoArea();
+  } catch (err) {
+    showError('Een van de foto\'s kon niet worden geladen. Probeer het opnieuw.');
+    renderPhotoArea();
+  }
+  e.target.value = '';
+});
+
+function openForm(item) {
+  clearError();
+  currentPhotos = item ? getItemPhotos(item).slice() : [];
+  editingId = item ? item.id : null;
+  aiPendingQuestion = '';
+  aiConversation = null;
+  aiFollowUpRounds = 0;
+  aiUitslag = null; fotoRol.clear(); scherpeFoto.clear();
+  document.getElementById('f_groep').innerHTML = `<option value="">Automatisch${item ? ' (' + autoGroep(item) + ')' : ''}</option>` + GROEPEN.map((g) => `<option>${g}</option>`).join('');
+  document.getElementById('f_groep').value = item && GROEPEN.includes(item.groep) ? item.groep : '';
+  modalTitle.textContent = item ? 'Vondst bewerken' : 'Nieuwe vondst';
+  fieldIds.forEach((id) => {
+    const el = document.getElementById(fmtNum(id));
+    el.value = item ? (item[id] ?? '') : '';
+  });
+  renderPhotoArea();
+  overlay.classList.add('open');
+}
+
+function closeForm() {
+  overlay.classList.remove('open');
+  editingId = null;
+  currentPhotos = [];
+  analyzing = false;
+  aiPendingQuestion = '';
+  aiConversation = null;
+  aiFollowUpRounds = 0;
+}
+
+function detailField(label, value) {
+  if (value === null || value === undefined || value === '') return '';
+  return `<div><p class="detail-field-label">${escapeHtml(label)}</p><p class="detail-field-value">${escapeHtml(String(value))}</p></div>`;
+}
+
+let currentDetailItem = null;
+let detailReeks = [];
+function openDetail(item, reeks) {
+  currentDetailItem = item;
+  detailReeks = reeks && reeks.some((i) => i.id === item.id) ? reeks.slice() : [item];
+  const el = (id) => document.getElementById(id);
+  el('detailTitle').textContent = item.naam || 'Vondst';
+  el('d-nr').textContent = item.inventarisnummer || '';
+  const photos = getItemPhotos(item);
+  const kies = (n) => {
+    el('d-img').hidden = !photos.length;
+    if (photos.length) { el('d-img').src = foto(photos[n]).url; el('d-img').alt = item.naam || ''; }
+    el('d-strip').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === n));
+  };
+  el('d-strip').innerHTML = photos.length > 1 ? photos.map((p, i) => `<button type="button" data-foto="${i}" aria-label="Foto ${i + 1}"><img src="${escapeHtml(foto(p).url)}" alt=""></button>`).join('') : '';
+  el('d-strip').onclick = (e) => { const b = e.target.closest('button'); if (b) kies(Number(b.dataset.foto)); };
+  kies(0);
+  el('vorige').hidden = el('volgende').hidden = detailReeks.length < 2;
+  const waarde = (item.waardeMin || item.waardeMax) ? `€ ${item.waardeMin ?? '?'}${item.waardeMax ? ' – € ' + item.waardeMax : ''}` : '';
+  const datum = item.datumToegevoegd ? new Date(item.datumToegevoegd).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const breed = (l, v) => v ? `<div class="full">${detailField(l, v)}</div>` : '';
+  el('detailBody').innerHTML = `<div class="detail-grid">${detailField('Groep', groepVan(item))}${detailField('Categorie', item.categorie)}${detailField('Merk / maker', item.merkMaker)}${detailField('Periode', item.periode)}${detailField('Materiaal', item.materiaal)}${detailField('Conditie', item.conditie)}${detailField('Geschatte waarde', waarde)}${detailField('Aankoopprijs', item.aankoopprijs ? '€ ' + item.aankoopprijs : '')}${detailField('Locatie in huis', item.locatie)}${detailField('Toegevoegd op', datum)}${breed('Notities', item.notities)}${breed('AI-toelichting', item.toelichting)}</div>`;
+  el('detailEditBtn').onclick = () => { closeDetail(); openForm(item); };
+  el('detailDelBtn').onclick = async () => {
+    if (!confirm('Deze vondst definitief verwijderen?')) return;
+    try { await deleteItem(item.id); closeDetail(); } catch (err) { closeDetail(); showGlobalError('Verwijderen is niet gelukt.'); }
+  };
+  if (!detailOverlay.open) detailOverlay.showModal();
+  detailOverlay.scrollTop = 0;
+}
+function stapDetail(d) {
+  if (detailReeks.length < 2) return;
+  const i = detailReeks.findIndex((x) => x.id === currentDetailItem.id);
+  openDetail(detailReeks[(i + d + detailReeks.length) % detailReeks.length], detailReeks);
+}
+function closeDetail() { if (detailOverlay.open) detailOverlay.close(); }
+
+async function loadItems() {
+  if (syncMode) return; // items komen binnen via de onSnapshot-listener
+  items = await dbGetAll();
+  items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
+  render();
+}
+
+async function saveItem(item) {
+  if (syncMode) {
+    await firestoreDb.collection('vondsten').doc(item.id).set(item);
+  } else {
+    await dbPut(item);
+    await loadItems();
+  }
+}
+
+async function deleteItem(id) {
+  if (syncMode) {
+    await firestoreDb.collection('vondsten').doc(id).delete();
+  } else {
+    await dbDelete(id);
+    await loadItems();
+  }
+}
+
+async function importLocalItems() {
+  if (!syncMode) {
+    syncStatus.style.color = 'var(--rust)';
+    syncStatus.textContent = 'Stel eerst synchronisatie in en bewaar de instellingen voordat je importeert.';
+    return;
+  }
+  syncStatus.style.color = 'var(--forest-mid)';
+  syncStatus.textContent = 'Lokale vondsten worden geïmporteerd…';
+  document.getElementById('importLocalBtn').disabled = true;
+  try {
+    const localItems = await dbGetAll();
+    if (localItems.length === 0) {
+      syncStatus.textContent = 'Geen lokale vondsten gevonden op dit apparaat om te importeren.';
+      return;
+    }
+    let count = 0;
+    for (const item of localItems) {
+      await firestoreDb.collection('vondsten').doc(item.id).set(item, { merge: true });
+      count++;
+    }
+    syncStatus.textContent = `${count} lokale vondst${count === 1 ? '' : 'en'} geïmporteerd naar de synchronisatie.`;
+  } catch (err) {
+    syncStatus.style.color = 'var(--rust)';
+    syncStatus.textContent = 'Importeren is niet gelukt. Probeer het opnieuw.';
+  } finally {
+    document.getElementById('importLocalBtn').disabled = false;
+  }
+}
+
+let groepFilter = '';
+let huidigeTab = 'kast';
+let zichtbaar = [];
+
+function kaart(it) {
+  const photos = getItemPhotos(it);
+  const f = photos.length ? foto(photos[0]) : null;
+  return `<button class="k" type="button" data-view="${escapeHtml(it.id)}">${f ? `<img loading="lazy" src="${escapeHtml(f.url)}" width="${f.w}" height="${f.h}" alt="">` : '<span class="geen">geen foto</span>'}${photos.length > 1 ? `<em>${photos.length} foto's</em>` : ''}<span><b>${escapeHtml(it.naam)}</b>${escapeHtml([it.periode, it.locatie].filter(Boolean).join(' · '))}</span></button>`;
+}
+function kolommen() { return innerWidth < 620 ? 2 : innerWidth < 960 ? 3 : 4; }
+
+function sortItems(list) {
+  const mode = document.getElementById('sortSelect').value;
+  const copy = list.slice();
+  if (mode === 'naam') copy.sort((a, b) => (a.naam || '').localeCompare(b.naam || '', 'nl'));
+  else if (mode === 'waarde') copy.sort((a, b) => (b.waardeMax ?? b.waardeMin ?? 0) - (a.waardeMax ?? a.waardeMin ?? 0));
+  else if (mode === 'oud') copy.sort((a, b) => (decenniumVan(a) || 9999) - (decenniumVan(b) || 9999));
+  else copy.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
+  return copy;
+}
+
+function renderGroepen() {
+  const t = {};
+  items.forEach((it) => { const g = groepVan(it); t[g] = (t[g] || 0) + 1; });
+  if (groepFilter && !t[groepFilter]) groepFilter = '';
+  const lijst = Object.entries(t).sort((a, b) => (a[0] === 'Overig') - (b[0] === 'Overig') || b[1] - a[1]);
+  document.getElementById('groepen').innerHTML = items.length ? [['', items.length], ...lijst].map(([g, n]) =>
+    `<button type="button" data-g="${escapeHtml(g)}" aria-pressed="${g === groepFilter}">${escapeHtml(g || 'Alles')} <i>${n}</i></button>`).join('') : '';
+}
+
+function renderKast() {
+  const q = searchInput.value.trim().toLowerCase();
+  zichtbaar = sortItems(items.filter((it) => (!groepFilter || groepVan(it) === groepFilter) &&
+    (!q || [it.inventarisnummer, it.naam, it.categorie, groepVan(it), it.merkMaker, it.periode, it.materiaal, it.locatie, it.notities].filter(Boolean).join(' ').toLowerCase().includes(q))));
+  emptyState.style.display = zichtbaar.length ? 'none' : 'block';
+  emptyTitle.textContent = items.length ? 'Niets gevonden.' : 'De schappen zijn nog leeg.';
+  emptyHint.textContent = items.length ? 'Probeer een andere zoekterm.' : 'Voeg je eerste vondst toe met een foto.';
+  const n = kolommen(), hoog = Array(n).fill(0), kol = Array(n).fill('');
+  zichtbaar.forEach((it) => {
+    const i = hoog.indexOf(Math.min(...hoog)), p = getItemPhotos(it), f = p.length ? foto(p[0]) : { w: 2, h: 1 };
+    kol[i] += kaart(it); hoog[i] += f.h / f.w + 0.4;
+  });
+  grid.innerHTML = kol.map((k) => `<div>${k}</div>`).join('');
+}
+
+function renderTijd() {
+  const t = {};
+  items.forEach((it) => (t[decenniumVan(it) || 'z'] ??= []).push(it));
+  document.getElementById('v-tijd').innerHTML = Object.keys(t).sort().map((d) =>
+    `<div class="dec"><h2>${d === 'z' ? 'Periode onbekend' : d >= 1920 && d < 2000 ? 'Jaren ' + (d % 100) : 'Vanaf ' + d}<small>${t[d].length} ${t[d].length === 1 ? 'vondst' : 'vondsten'}</small></h2><div class="rij" data-dec="${d}">${t[d].map(kaart).join('')}</div></div>`).join('');
+}
+
+function renderDag() {
+  const el = document.getElementById('dag');
+  const metFoto = items.filter((i) => getItemPhotos(i).length).sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0));
+  el.hidden = !metFoto.length;
+  if (!metFoto.length) return;
+  const nu = new Date();
+  const it = metFoto[(Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) / 864e5 * 37) % metFoto.length];
+  el.innerHTML = `<img src="${escapeHtml(foto(getItemPhotos(it)[0]).url)}" alt=""><span>Vondst van vandaag<b>${escapeHtml(it.naam)}</b></span>`;
+  el.onclick = () => openDetail(it, items);
+}
+
+function render() {
+  ruimFotosOp();
+  if (typeof openPendingLink === 'function') openPendingLink();
+  checkBackupReminder();
+  document.getElementById('telling').textContent = items.length ? `${items.length} ${items.length === 1 ? 'vondst' : 'vondsten'}` : '';
+  ['exportBtn', 'exportPdfBtn', 'exportInsuranceBtn'].forEach((id) => { document.getElementById(id).disabled = !items.length; });
+  renderDag(); renderGroepen(); renderKast();
+  if (huidigeTab === 'tijd') renderTijd();
+}
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+}
+
+async function handleSave() {
+  clearError();
+  if (!currentPhotos.length) { showError('Voeg eerst een foto toe.'); return; }
+  const naam = document.getElementById('f_naam').value.trim();
+  if (!naam) { showError('Geef het object een naam.'); return; }
+
+  const id = editingId || String(Date.now());
+  const existing = editingId ? items.find((i) => i.id === editingId) : null;
+  const volgnummer = existing ? existing.volgnummer : (Math.max(0, ...items.map((i) => i.volgnummer || 0)) + 1);
+
+  const item = {
+    ...(existing || {}),
+    id,
+    volgnummer,
+    inventarisnummer: existing ? existing.inventarisnummer : formatInventoryNumber(volgnummer),
+    photos: currentPhotos.slice(),
+    naam,
+    groep: document.getElementById('f_groep').value,
+    categorie: document.getElementById('f_categorie').value.trim(),
+    merkMaker: document.getElementById('f_merkMaker').value.trim(),
+    periode: document.getElementById('f_periode').value.trim(),
+    materiaal: document.getElementById('f_materiaal').value.trim(),
+    conditie: document.getElementById('f_conditie').value.trim(),
+    waardeMin: document.getElementById('f_waardeMin').value === '' ? null : Number(document.getElementById('f_waardeMin').value),
+    waardeMax: document.getElementById('f_waardeMax').value === '' ? null : Number(document.getElementById('f_waardeMax').value),
+    aankoopprijs: document.getElementById('f_aankoopprijs').value === '' ? null : Number(document.getElementById('f_aankoopprijs').value),
+    locatie: document.getElementById('f_locatie').value.trim(),
+    notities: document.getElementById('f_notities').value.trim(),
+    toelichting: document.getElementById('f_toelichting').value.trim(),
+    datumToegevoegd: existing ? existing.datumToegevoegd : new Date().toISOString(),
+  };
+
+  try {
+    await saveItem(item);
+    closeForm();
+  } catch (err) {
+    showError('Opslaan is niet gelukt: ' + (err && err.message ? err.message : String(err)));
+  }
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+async function handleExport() {
+  const exportBtnEl = document.getElementById('exportBtn');
+  exportBtnEl.disabled = true;
+  try {
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet('Vondstenboek');
+    sheet.columns = [
+      { header: 'Inventarisnummer', key: 'inventarisnummer', width: 14 },
+      { header: 'Foto', key: 'foto', width: 13 },
+      { header: 'Naam', key: 'naam', width: 26 },
+      { header: 'Categorie', key: 'categorie', width: 16 },
+      { header: 'Merk/Maker', key: 'merkMaker', width: 18 },
+      { header: 'Periode', key: 'periode', width: 12 },
+      { header: 'Materiaal', key: 'materiaal', width: 14 },
+      { header: 'Conditie', key: 'conditie', width: 16 },
+      { header: 'Geschatte waarde min (€)', key: 'waardeMin', width: 16 },
+      { header: 'Geschatte waarde max (€)', key: 'waardeMax', width: 16 },
+      { header: 'Aankoopprijs (€)', key: 'aankoopprijs', width: 14 },
+      { header: 'Locatie in huis', key: 'locatie', width: 18 },
+      { header: 'Notities', key: 'notities', width: 32 },
+      { header: 'AI-toelichting', key: 'toelichting', width: 32 },
+      { header: 'Datum toegevoegd', key: 'datum', width: 14 },
+      { header: 'Groep', key: 'groep', width: 16 },
+    ];
+    sheet.getRow(1).font = { bold: true };
+
+    items.forEach((it, idx) => {
+      const rowNumber = idx + 2;
+      sheet.addRow({
+        inventarisnummer: it.inventarisnummer,
+        foto: '',
+        groep: groepVan(it),
+        naam: it.naam,
+        categorie: it.categorie,
+        merkMaker: it.merkMaker,
+        periode: it.periode,
+        materiaal: it.materiaal,
+        conditie: it.conditie,
+        waardeMin: it.waardeMin ?? '',
+        waardeMax: it.waardeMax ?? '',
+        aankoopprijs: it.aankoopprijs ?? '',
+        locatie: it.locatie,
+        notities: it.notities,
+        toelichting: it.toelichting,
+        datum: it.datumToegevoegd ? new Date(it.datumToegevoegd).toLocaleDateString('nl-NL') : '',
+      });
+      sheet.getRow(rowNumber).height = 58;
+
+      const photos = getItemPhotos(it);
+      if (photos.length) {
+        try {
+          const imageId = workbook.addImage({ base64: photos[0], extension: 'jpeg' });
+          sheet.addImage(imageId, {
+            tl: { col: 1, row: rowNumber - 1 },
+            ext: { width: 66, height: 66 },
+          });
+        } catch (imgErr) { /* foto overslaan als embedden mislukt */ }
+      }
+    });
+
+    const buffer = await workbook.xlsx.writeBuffer();
+    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    triggerDownload(blob, `vondstenboek-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    markExported();
+  } catch (err) {
+    showGlobalError('Exporteren naar Excel is niet gelukt: ' + (err && err.message ? err.message : String(err)));
+  } finally {
+    exportBtnEl.disabled = items.length === 0;
+  }
+}
+
+function getImageDims(dataUrl) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve({ w: img.naturalWidth || 1, h: img.naturalHeight || 1 });
+    img.onerror = () => resolve({ w: 1, h: 1 });
+    img.src = dataUrl;
+  });
+}
+
+async function handleExportPdf() {
+  if (!items.length) return;
+  const btn = document.getElementById('exportPdfBtn');
+  btn.disabled = true;
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const marginX = 18;
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const contentW = pageW - marginX * 2;
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (i > 0) doc.addPage();
+      let y = 20;
+
+      doc.setFont('courier', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(156, 59, 46);
+      doc.text(it.inventarisnummer || '', pageW - marginX, y, { align: 'right' });
+
+      doc.setFont('times', 'bold');
+      doc.setFontSize(20);
+      doc.setTextColor(27, 42, 30);
+      const nameLines = doc.splitTextToSize(it.naam || 'Zonder naam', contentW - 25);
+      doc.text(nameLines, marginX, y);
+      y += nameLines.length * 8 + 4;
+
+      doc.setDrawColor(184, 135, 59);
+      doc.setLineWidth(0.4);
+      doc.line(marginX, y, pageW - marginX, y);
+      y += 8;
+
+      const photos = getItemPhotos(it);
+      if (photos.length) {
+        const maxImgW = 80, maxImgH = 80;
+        const dims = await getImageDims(photos[0]);
+        let w = maxImgW, h = (dims.h / dims.w) * w;
+        if (h > maxImgH) { h = maxImgH; w = (dims.w / dims.h) * h; }
+        doc.addImage(photos[0], 'JPEG', marginX, y, w, h);
+
+        if (photos.length > 1) {
+          const thumbSize = 22;
+          let tx = marginX + w + 6;
+          let ty = y;
+          for (let p = 1; p < photos.length && p <= 4; p++) {
+            if (tx + thumbSize > pageW - marginX) break;
+            const tdims = await getImageDims(photos[p]);
+            let tw = thumbSize, th = (tdims.h / tdims.w) * tw;
+            if (th > thumbSize) { th = thumbSize; tw = (tdims.w / tdims.h) * th; }
+            doc.addImage(photos[p], 'JPEG', tx, ty, tw, th);
+            ty += thumbSize + 4;
+            if (ty + thumbSize > y + h) { ty = y; tx += thumbSize + 4; }
+          }
+        }
+        y += h + 10;
+      }
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor(36, 31, 23);
+
+      const waardeText = (it.waardeMin || it.waardeMax) ? `€ ${it.waardeMin ?? '?'}${it.waardeMax ? ' – € ' + it.waardeMax : ''}` : '';
+      const fields = [
+        ['Groep', groepVan(it)],
+        ['Categorie', it.categorie],
+        ['Merk / maker', it.merkMaker],
+        ['Periode', it.periode],
+        ['Materiaal', it.materiaal],
+        ['Conditie', it.conditie],
+        ['Geschatte waarde', waardeText],
+        ['Aankoopprijs', it.aankoopprijs ? `€ ${it.aankoopprijs}` : ''],
+        ['Locatie in huis', it.locatie],
+        ['Toegevoegd op', it.datumToegevoegd ? new Date(it.datumToegevoegd).toLocaleDateString('nl-NL') : ''],
+      ].filter(([, v]) => v);
+
+      fields.forEach(([label, value]) => {
+        if (y > pageH - 25) { doc.addPage(); y = 20; }
+        doc.setFont('helvetica', 'bold');
+        doc.text(label + ':', marginX, y);
+        doc.setFont('helvetica', 'normal');
+        const valueLines = doc.splitTextToSize(String(value), contentW - 55);
+        doc.text(valueLines, marginX + 50, y);
+        y += Math.max(6, valueLines.length * 5);
+      });
+
+      if (it.notities) {
+        y += 3;
+        if (y > pageH - 25) { doc.addPage(); y = 20; }
+        doc.setFont('helvetica', 'bold');
+        doc.text('Notities:', marginX, y);
+        y += 5;
+        doc.setFont('helvetica', 'normal');
+        const noteLines = doc.splitTextToSize(it.notities, contentW);
+        if (y + noteLines.length * 5 > pageH - 15) { doc.addPage(); y = 20; }
+        doc.text(noteLines, marginX, y);
+        y += noteLines.length * 5;
+      }
+
+      if (it.toelichting) {
+        y += 3;
+        if (y > pageH - 25) { doc.addPage(); y = 20; }
+        doc.setFont('helvetica', 'italic');
+        doc.setTextColor(143, 107, 44);
+        const aiLines = doc.splitTextToSize('AI: ' + it.toelichting, contentW);
+        if (y + aiLines.length * 5 > pageH - 15) { doc.addPage(); y = 20; }
+        doc.text(aiLines, marginX, y);
+      }
+    }
+
+    doc.save(`vondstenboek-${new Date().toISOString().slice(0, 10)}.pdf`);
+    markExported();
+  } catch (err) {
+    showGlobalError('PDF maken is niet gelukt: ' + (err && err.message ? err.message : String(err)));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function handleExportInsurance() {
+  if (!items.length) return;
+  const btn = document.getElementById('exportInsuranceBtn');
+  btn.disabled = true;
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const marginX = 16;
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const contentW = pageW - marginX * 2;
+    const rowH = 22;
+
+    const sorted = items.slice().sort((a, b) => (b.waardeMax ?? b.waardeMin ?? 0) - (a.waardeMax ?? a.waardeMin ?? 0));
+    const totalMin = sorted.reduce((sum, it) => sum + (it.waardeMin ?? it.waardeMax ?? 0), 0);
+    const totalMax = sorted.reduce((sum, it) => sum + (it.waardeMax ?? it.waardeMin ?? 0), 0);
+
+    let y = 20;
+    function drawHeader() {
+      doc.setFont('times', 'bold');
+      doc.setFontSize(18);
+      doc.setTextColor(27, 42, 30);
+      doc.text('Verzekeringsrapport — Vondstenboek', marginX, y);
+      y += 7;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(120, 120, 120);
+      doc.text('Gegenereerd op ' + new Date().toLocaleDateString('nl-NL') + ' — ' + sorted.length + ' vondsten', marginX, y);
+      y += 5;
+      doc.setDrawColor(184, 135, 59);
+      doc.setLineWidth(0.4);
+      doc.line(marginX, y, pageW - marginX, y);
+      y += 8;
+    }
+    drawHeader();
+
+    for (const it of sorted) {
+      if (y + rowH > pageH - 20) {
+        doc.addPage();
+        y = 20;
+        drawHeader();
+      }
+      const photos = getItemPhotos(it);
+      if (photos.length) {
+        try {
+          const dims = await getImageDims(photos[0]);
+          let w = rowH - 2, h = (dims.h / dims.w) * w;
+          if (h > rowH - 2) { h = rowH - 2; w = (dims.w / dims.h) * h; }
+          doc.addImage(photos[0], 'JPEG', marginX, y, w, h);
+        } catch (e) { /* geen foto beschikbaar, sla over */ }
+      }
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(27, 42, 30);
+      doc.text(it.naam || 'Zonder naam', marginX + rowH, y + 5);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(120, 120, 120);
+      const sub = [it.categorie, it.merkMaker, it.inventarisnummer].filter(Boolean).join(' · ');
+      doc.text(sub, marginX + rowH, y + 11);
+      const waardeText = (it.waardeMin || it.waardeMax) ? `€ ${it.waardeMin ?? '?'}${it.waardeMax ? ' – € ' + it.waardeMax : ''}` : 'geen inschatting';
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(156, 59, 46);
+      doc.text(waardeText, pageW - marginX, y + 7, { align: 'right' });
+      doc.setDrawColor(217, 205, 174);
+      doc.setLineWidth(0.2);
+      doc.line(marginX, y + rowH - 2, pageW - marginX, y + rowH - 2);
+      y += rowH;
+    }
+
+    if (y + 16 > pageH - 20) { doc.addPage(); y = 20; }
+    y += 4;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(27, 42, 30);
+    doc.text('Totale geschatte waarde:', marginX, y);
+    doc.setTextColor(156, 59, 46);
+    doc.text(`€ ${totalMin} – € ${totalMax}`, pageW - marginX, y, { align: 'right' });
+
+    doc.save(`verzekeringsrapport-${new Date().toISOString().slice(0, 10)}.pdf`);
+    markExported();
+  } catch (err) {
+    showGlobalError('Verzekeringsrapport maken is niet gelukt: ' + (err && err.message ? err.message : String(err)));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ---------- Back-up-herinnering ----------
+const LAST_EXPORT_STORAGE = 'vondstenboek_last_export';
+const BACKUP_DISMISS_STORAGE = 'vondstenboek_backup_dismiss';
+const BACKUP_REMINDER_DAYS = 30;
+const BACKUP_DISMISS_DAYS = 7;
+
+function markExported() {
+  localStorage.setItem(LAST_EXPORT_STORAGE, new Date().toISOString());
+  document.getElementById('backupBanner').style.display = 'none';
+}
+
+function checkBackupReminder() {
+  if (!items.length) return;
+  const lastExport = localStorage.getItem(LAST_EXPORT_STORAGE);
+  const lastDismiss = localStorage.getItem(BACKUP_DISMISS_STORAGE);
+  const now = Date.now();
+  const daysSince = (iso) => (now - new Date(iso).getTime()) / (1000 * 60 * 60 * 24);
+
+  if (lastDismiss && daysSince(lastDismiss) < BACKUP_DISMISS_DAYS) return;
+  if (lastExport && daysSince(lastExport) < BACKUP_REMINDER_DAYS) return;
+
+  const banner = document.getElementById('backupBanner');
+  const text = document.getElementById('backupBannerText');
+  text.textContent = lastExport
+    ? `Je hebt al ${Math.floor(daysSince(lastExport))} dagen geen back-up gemaakt van je vondsten.`
+    : 'Je hebt nog geen back-up gemaakt van je vondsten — export je collectie eens naar Excel of PDF.';
+  banner.style.display = 'flex';
+}
+document.getElementById('backupBannerExportBtn').onclick = () => handleExport();
+document.getElementById('backupBannerDismissBtn').onclick = () => {
+  localStorage.setItem(BACKUP_DISMISS_STORAGE, new Date().toISOString());
+  document.getElementById('backupBanner').style.display = 'none';
+};
+
+// ---------- Events ----------
+document.getElementById('addBtn').onclick = () => { closeAllMenus(); openForm(null); };
+document.getElementById('closeModal').onclick = closeForm;
+document.getElementById('cancelBtn').onclick = closeForm;
+document.getElementById('saveBtn').onclick = handleSave;
+document.getElementById('exportBtn').onclick = () => { closeAllMenus(); handleExport(); };
+document.getElementById('exportPdfBtn').onclick = () => { closeAllMenus(); handleExportPdf(); };
+document.getElementById('exportInsuranceBtn').onclick = () => { closeAllMenus(); handleExportInsurance(); };
+
+function closeAllMenus() {
+  document.querySelectorAll('.dropdown-menu.open').forEach((m) => m.classList.remove('open'));
+}
+function toggleMenu(menuId) {
+  const menu = document.getElementById(menuId);
+  const wasOpen = menu.classList.contains('open');
+  closeAllMenus();
+  if (!wasOpen) menu.classList.add('open');
+}
+document.getElementById('exportMenuBtn').onclick = (e) => { e.stopPropagation(); toggleMenu('exportMenu'); };
+document.getElementById('addMenuBtn').onclick = (e) => { e.stopPropagation(); toggleMenu('addMenu'); };
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.dropdown-wrap')) closeAllMenus();
+});
+
+document.getElementById('groepen').onclick = (e) => { const b = e.target.closest('button'); if (b) { groepFilter = b.dataset.g; document.querySelectorAll('#groepen button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderKast(); } };
+searchInput.addEventListener('input', renderKast);
+document.getElementById('sortSelect').addEventListener('change', renderKast);
+grid.onclick = (e) => { const b = e.target.closest('[data-view]'); const it = b && items.find((i) => i.id === b.dataset.view); if (it) openDetail(it, zichtbaar); };
+document.getElementById('v-tijd').onclick = (e) => { const b = e.target.closest('[data-view]'); const it = b && items.find((i) => i.id === b.dataset.view); if (it) openDetail(it, items.filter((i) => decenniumVan(i) === decenniumVan(it))); };
+document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => {
+  huidigeTab = b.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach((x) => x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+  document.getElementById('v-kast').hidden = huidigeTab !== 'kast'; document.getElementById('v-tijd').hidden = huidigeTab !== 'tijd';
+  if (huidigeTab === 'tijd') renderTijd();
+  const kop = document.querySelector('.kop').offsetHeight; if (scrollY > kop) scrollTo(0, kop);
+}; });
+let vorigeKolommen = kolommen();
+addEventListener('resize', () => { if (kolommen() !== vorigeKolommen) { vorigeKolommen = kolommen(); renderKast(); } });
+document.getElementById('vorige').onclick = () => stapDetail(-1);
+document.getElementById('volgende').onclick = () => stapDetail(1);
+detailOverlay.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') stapDetail(-1); if (e.key === 'ArrowRight') stapDetail(1); });
+let veegX = 0, veegY = 0;
+document.getElementById('d-foto').addEventListener('touchstart', (e) => { veegX = e.touches[0].clientX; veegY = e.touches[0].clientY; }, { passive: true });
+document.getElementById('d-foto').addEventListener('touchend', (e) => { const t = e.changedTouches[0], dx = t.clientX - veegX; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - veegY)) stapDetail(dx < 0 ? 1 : -1); });
+overlay.addEventListener('click', (e) => { if (e.target === overlay) closeForm(); });
+
+document.getElementById('closeDetail').onclick = closeDetail;
+document.getElementById('detailCloseBtn').onclick = closeDetail;
+detailOverlay.addEventListener('click', (e) => { if (e.target === detailOverlay) closeDetail(); });
+
+// ---------- Batch toevoegen ----------
+const MAX_BATCH = 20;
+let batchItems = [];
+const batchOverlay = document.getElementById('batchOverlay');
+const batchDropArea = document.getElementById('batchDropArea');
+const batchFileInput = document.getElementById('batchFileInput');
+const batchList = document.getElementById('batchList');
+const batchToolbar = document.getElementById('batchToolbar');
+const batchErrorBox = document.getElementById('batchErrorBox');
+
+function showBatchError(msg) {
+  batchErrorBox.textContent = msg;
+  batchErrorBox.classList.add('show');
+}
+function clearBatchError() {
+  batchErrorBox.textContent = '';
+  batchErrorBox.classList.remove('show');
+}
+
+function openBatch() {
+  batchItems = [];
+  clearBatchError();
+  renderBatchDropArea();
+  renderBatchList();
+  batchOverlay.classList.add('open');
+}
+function closeBatch() {
+  batchOverlay.classList.remove('open');
+  batchItems = [];
+}
+
+function renderBatchDropArea() {
+  batchDropArea.innerHTML = `<button class="batch-drop" type="button" id="batchDropBtn">📷 Selecteer foto's — elke foto wordt een aparte vondst</button>`;
+  document.getElementById('batchDropBtn').onclick = () => batchFileInput.click();
+}
+
+function renderBatchList() {
+  batchToolbar.style.display = batchItems.length ? 'flex' : 'none';
+  if (!batchItems.length) { batchList.innerHTML = ''; return; }
+  batchList.innerHTML = batchItems.map((b, idx) => `
+    <div class="batch-card${b.analyzing ? ' analyzing' : ''}">
+      <img src="${b.photoData}" alt="Vondst ${idx + 1}">
+      <div class="batch-card-fields">
+        <div class="batch-card-row">
+          <input type="text" placeholder="Naam *" value="${b.naam.replace(/"/g, '&quot;')}" data-batch-field="naam" data-batch-idx="${idx}">
+          <input type="text" placeholder="Categorie" value="${b.categorie.replace(/"/g, '&quot;')}" data-batch-field="categorie" data-batch-idx="${idx}">
+        </div>
+        <div class="batch-card-row">
+          <input type="text" placeholder="Merk / maker" value="${b.merkMaker.replace(/"/g, '&quot;')}" data-batch-field="merkMaker" data-batch-idx="${idx}">
+          <input type="number" placeholder="Waarde vanaf (€)" value="${b.waardeMin}" data-batch-field="waardeMin" data-batch-idx="${idx}">
+          <input type="number" placeholder="Waarde tot (€)" value="${b.waardeMax}" data-batch-field="waardeMax" data-batch-idx="${idx}">
+        </div>
+        ${b.error ? `<p class="batch-card-err">${escapeHtml(b.error)}</p>` : ''}
+      </div>
+      <button class="batch-card-remove" type="button" data-batch-remove="${idx}" aria-label="Verwijder">✕</button>
+    </div>
+  `).join('');
+
+  batchList.querySelectorAll('[data-batch-field]').forEach((inp) => {
+    inp.oninput = () => {
+      const idx = Number(inp.dataset.batchIdx);
+      const field = inp.dataset.batchField;
+      batchItems[idx][field] = inp.value;
+    };
+  });
+  batchList.querySelectorAll('[data-batch-remove]').forEach((btn) => {
+    btn.onclick = () => {
+      batchItems.splice(Number(btn.dataset.batchRemove), 1);
+      renderBatchList();
+    };
+  });
+}
+
+batchFileInput.addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  clearBatchError();
+  const room = MAX_BATCH - batchItems.length;
+  const toProcess = files.slice(0, room);
+  if (files.length > room) {
+    showBatchError(`Je kunt maximaal ${MAX_BATCH} vondsten in één batch verwerken. De eerste ${room > 0 ? room : 0} van je selectie zijn toegevoegd.`);
+  }
+  try {
+    for (const file of toProcess) {
+      const dataUrl = await resizeImageWithLimit(file, PHOTO_MAX_CHARS);
+      batchItems.push({ photoData: dataUrl, naam: '', categorie: '', merkMaker: '', waardeMin: '', waardeMax: '', analyzing: false, error: '' });
+    }
+    renderBatchList();
+  } catch (err) {
+    showBatchError('Een van de foto\'s kon niet worden geladen.');
+  }
+  e.target.value = '';
+});
+
+async function analyzeAllBatch() {
+  const apiKey = getApiKey();
+  if (!apiKey) { showBatchError('Stel eerst een gratis Gemini API-key in bij Instellingen.'); return; }
+  if (aiQuotaExceeded) { showBatchError('Dagelijkse AI-limiet bereikt — morgen weer beschikbaar. Vul de items voor nu handmatig aan.'); return; }
+  clearBatchError();
+  const analyzeBtn = document.getElementById('batchAnalyzeAllBtn');
+  analyzeBtn.disabled = true;
+  for (let i = 0; i < batchItems.length; i++) {
+    const b = batchItems[i];
+    if (b.naam) continue; // al ingevuld, niet overschrijven
+    b.analyzing = true;
+    b.error = '';
+    renderBatchList();
+    analyzeBtn.textContent = `✨ Bezig… (${i + 1}/${batchItems.length})`;
+    try {
+      const { suggestion: s } = await analyzeWithGemini(b.photoData, apiKey);
+      b.naam = s.naam || '';
+      b.categorie = s.categorie || '';
+      b.extra = { groep: s.groep || '', periode: s.periode || '', materiaal: s.materiaal || '', conditie: s.conditie || '', toelichting: s.toelichting || '' };
+      b.merkMaker = s.merkMaker || '';
+      b.waardeMin = s.waardeMin ?? '';
+      b.waardeMax = s.waardeMax ?? '';
+    } catch (err) {
+      b.analyzing = false;
+      if (err && err.quotaExceeded) {
+        aiQuotaExceeded = true;
+        showBatchError('Dagelijkse AI-limiet bereikt — morgen weer beschikbaar. Vul de resterende items voor nu handmatig aan.');
+        renderBatchList();
+        break;
+      }
+      b.error = err && err.message ? err.message : 'AI-herkenning mislukt voor deze foto.';
+    } finally {
+      b.analyzing = false;
+    }
+  }
+  analyzeBtn.textContent = '✨ Analyseer alles met AI';
+  analyzeBtn.disabled = false;
+  renderBatchList();
+}
+
+async function saveBatchAll() {
+  clearBatchError();
+  const toSave = batchItems.filter((b) => b.naam.trim());
+  const skipped = batchItems.length - toSave.length;
+  if (!toSave.length) { showBatchError('Geef minimaal één vondst een naam voordat je opslaat.'); return; }
+  const saveBtn = document.getElementById('saveBatchBtn');
+  saveBtn.disabled = true;
+  let volgnummer = Math.max(0, ...items.map((i) => i.volgnummer || 0));
+  try {
+    for (const b of toSave) {
+      volgnummer += 1;
+      const id = `${Date.now()}_${volgnummer}`;
+      const item = {
+        id,
+        volgnummer,
+        inventarisnummer: formatInventoryNumber(volgnummer),
+        photos: [b.photoData],
+        naam: b.naam.trim(),
+        categorie: b.categorie.trim(),
+        merkMaker: b.merkMaker.trim(),
+        periode: '',
+        materiaal: '',
+        conditie: '',
+        groep: '',
+        waardeMin: b.waardeMin === '' ? null : Number(b.waardeMin),
+        waardeMax: b.waardeMax === '' ? null : Number(b.waardeMax),
+        aankoopprijs: null,
+        locatie: '',
+        notities: '',
+        toelichting: '',
+        ...(b.extra || {}),
+        datumToegevoegd: new Date().toISOString(),
+      };
+      await saveItem(item);
+    }
+    if (!syncMode) await loadItems();
+    closeBatch();
+  } catch (err) {
+    showBatchError('Opslaan is niet gelukt. Probeer het opnieuw.');
+  } finally {
+    saveBtn.disabled = false;
+  }
+}
+
+document.getElementById('batchAddBtn').onclick = () => { closeAllMenus(); openBatch(); };
+document.getElementById('closeBatch').onclick = closeBatch;
+document.getElementById('cancelBatchBtn').onclick = closeBatch;
+document.getElementById('batchAddMoreBtn').onclick = () => batchFileInput.click();
+document.getElementById('batchAnalyzeAllBtn').onclick = analyzeAllBatch;
+document.getElementById('saveBatchBtn').onclick = saveBatchAll;
+batchOverlay.addEventListener('click', (e) => { if (e.target === batchOverlay) closeBatch(); });
+
+function updateGeminiStatus() {
+  const geminiStatus = document.getElementById('geminiStatus');
+  if (getApiKey()) {
+    geminiStatus.style.color = 'var(--forest-mid)';
+    geminiStatus.textContent = '✓ Gemini-key is ingesteld.';
+  } else {
+    geminiStatus.style.color = 'var(--brass-dark)';
+    geminiStatus.textContent = 'Nog geen Gemini-key ingesteld — AI-herkenning werkt pas als je er een toevoegt.';
+  }
+}
+
+function openSettings() {
+  apiKeyInput.value = getApiKey();
+  const config = getFirebaseConfig();
+  firebaseConfigInput.value = config ? JSON.stringify(config, null, 2) : '';
+  syncStatus.textContent = syncMode ? 'Synchronisatie is actief op dit apparaat.' : '';
+  syncStatus.style.color = 'var(--forest-mid)';
+  updateGeminiStatus();
+  settingsOverlay.classList.add('open');
+}
+function closeSettings() {
+  settingsOverlay.classList.remove('open');
+}
+document.getElementById('settingsBtn').onclick = openSettings;
+document.getElementById('closeSettings').onclick = closeSettings;
+document.getElementById('cancelSettings').onclick = closeSettings;
+document.getElementById('importLocalBtn').onclick = importLocalItems;
+document.getElementById('clearGeminiBtn').onclick = () => {
+  if (!confirm('Gemini API-key verwijderen? AI-herkenning werkt dan niet meer totdat je een nieuwe key invult.')) return;
+  localStorage.removeItem(GEMINI_KEY_STORAGE);
+  apiKeyInput.value = '';
+  updateGeminiStatus();
+};
+document.getElementById('clearFirebaseBtn').onclick = () => {
+  if (!confirm('Synchronisatie stopzetten op dit apparaat? Je vondsten blijven bewaard in de cloud, maar dit apparaat gebruikt daarna weer alleen lokale opslag totdat je opnieuw een configuratie invult.')) return;
+  localStorage.removeItem(FIREBASE_CONFIG_STORAGE);
+  firebaseConfigInput.value = '';
+  syncStatus.style.color = 'var(--forest-mid)';
+  syncStatus.textContent = 'Synchronisatie uitgeschakeld — gegevens blijven lokaal op dit apparaat.';
+  initSync();
+};
+document.getElementById('saveSettings').onclick = () => {
+  const key = apiKeyInput.value.trim();
+  if (key) {
+    localStorage.setItem(GEMINI_KEY_STORAGE, key);
+  }
+  // Een leeg veld verwijdert de key niet meer — gebruik "Key verwijderen" om 'm bewust te wissen.
+  updateGeminiStatus();
+
+  const rawConfig = firebaseConfigInput.value.trim();
+  if (!rawConfig) {
+    // Een leeg veld laat een bestaande synchronisatie-configuratie ongemoeid.
+    syncStatus.style.color = 'var(--forest-mid)';
+    syncStatus.textContent = getFirebaseConfig()
+      ? 'Synchronisatie-instellingen ongewijzigd (veld was leeg — gebruik "Synchronisatie stopzetten" om echt te stoppen).'
+      : 'Synchronisatie is niet ingesteld — gegevens blijven lokaal op dit apparaat.';
+    return;
+  }
+  try {
+    const parsed = parseFirebaseConfig(rawConfig);
+    localStorage.setItem(FIREBASE_CONFIG_STORAGE, JSON.stringify(parsed));
+    syncStatus.style.color = 'var(--forest-mid)';
+    syncStatus.textContent = 'Instellingen bewaard, synchronisatie wordt gestart…';
+    renderAiArea();
+    initSync();
+  } catch (err) {
+    syncStatus.style.color = 'var(--rust)';
+    syncStatus.textContent = 'Kon de configuratie niet lezen. Plak het hele firebaseConfig-object, inclusief { }.';
+  }
+};
+settingsOverlay.addEventListener('click', (e) => { if (e.target === settingsOverlay) closeSettings(); });
+
+// ---------- QR-stickers + directe link naar een vondst ----------
+function appBaseUrl() {
+  // Stickers wijzen altijd naar het vaste adres, ook vanuit de proefmap /nieuw/.
+  return location.origin + location.pathname.replace(/nieuw\/(index\.html)?$/, '');
+}
+function itemLink(item) {
+  return appBaseUrl() + '#vondst=' + encodeURIComponent(item.id);
+}
+
+let pendingLinkId = null;
+function readLinkFromHash() {
+  const m = location.hash.match(/^#vondst=(.+)$/);
+  pendingLinkId = m ? decodeURIComponent(m[1]) : null;
+}
+function openPendingLink() {
+  if (!pendingLinkId || !items.length) return;
+  const item = items.find((i) => i.id === pendingLinkId);
+  pendingLinkId = null;
+  if (item) {
+    openDetail(item);
+  } else {
+    showGlobalError('Deze QR-sticker verwijst naar een vondst die niet (meer) in dit Vondstenboek staat.');
+  }
+}
+window.addEventListener('hashchange', () => { readLinkFromHash(); openPendingLink(); });
+readLinkFromHash();
+
+const qrOverlay = document.getElementById('qrOverlay');
+const QR_LAYOUTS = {
+  label: { cols: 3, rows: 7, w: 63.5, h: 38.1, left: 7.2, top: 15.15, gapX: 2.5, qr: 28 },
+  mini:  { cols: 6, rows: 8, w: 32,   h: 32,   left: 9,   top: 20,    gapX: 0,   qr: 26 }
+};
+let qrItemsOverride = null; // gebruikt voor één losse sticker vanuit de detailweergave
+
+function qrCandidates() {
+  const scope = document.getElementById('qrScope').value;
+  if (qrItemsOverride) return qrItemsOverride;
+  const sorted = items.slice().sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0));
+  if (scope === '__all') return sorted;
+  return sorted.filter((it) => groepVan(it) === scope);
+}
+
+function updateQrInfo() {
+  const info = document.getElementById('qrInfo');
+  const n = qrCandidates().length;
+  const l = QR_LAYOUTS[document.getElementById('qrLayout').value];
+  const perPage = l.cols * l.rows;
+  info.textContent = n
+    ? `${n} sticker${n === 1 ? '' : 's'} op ${Math.ceil(n / perPage)} vel${Math.ceil(n / perPage) === 1 ? '' : 'len'}.`
+    : 'Geen vondsten gevonden voor deze keuze.';
+  document.getElementById('qrMakeBtn').disabled = !n;
+}
+
+function openQrDialog(singleItem) {
+  qrItemsOverride = singleItem ? [singleItem] : null;
+  const scope = document.getElementById('qrScope');
+  const err = document.getElementById('qrError');
+  err.style.display = 'none';
+  if (singleItem) {
+    scope.innerHTML = `<option>${escapeHtml(singleItem.naam || singleItem.inventarisnummer)}</option>`;
+    scope.disabled = true;
+  } else {
+    scope.disabled = false;
+    scope.innerHTML = `<option value="__all">Alle vondsten (${items.length})</option>` +
+      GROEPEN.map((g) => [g, items.filter((i) => groepVan(i) === g).length]).filter((x) => x[1]).map(([g, n]) => `<option value="${g}">${g} (${n})</option>`).join('');
+  }
+  updateQrInfo();
+  qrOverlay.classList.add('open');
+}
+
+function drawQr(doc, text, x, y, size) {
+  const qr = qrcode(0, 'M');
+  qr.addData(text);
+  qr.make();
+  const n = qr.getModuleCount();
+  const quiet = 2;                       // witte rand in modules
+  const cell = size / (n + quiet * 2);
+  doc.setFillColor(255, 255, 255);
+  doc.rect(x, y, size, size, 'F');
+  doc.setFillColor(0, 0, 0);
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) {
+        // iets overlappende vierkantjes voorkomen haarlijntjes bij het printen
+        doc.rect(x + (c + quiet) * cell, y + (r + quiet) * cell, cell + 0.02, cell + 0.02, 'F');
+      }
+    }
+  }
+}
+
+function makeQrPdf() {
+  const err = document.getElementById('qrError');
+  err.style.display = 'none';
+  const btn = document.getElementById('qrMakeBtn');
+  try {
+    if (!window.qrcode || !window.jspdf) throw new Error('De QR- of PDF-bibliotheek kon niet geladen worden. Controleer je internetverbinding.');
+    if (location.protocol === 'file:') throw new Error('Open het Vondstenboek via zijn webadres (niet als los bestand), anders werken de QR-codes niet op je telefoon.');
+    const list = qrCandidates();
+    if (!list.length) return;
+    btn.disabled = true;
+    const layoutKey = document.getElementById('qrLayout').value;
+    const L = QR_LAYOUTS[layoutKey];
+    const guides = document.getElementById('qrGuides').checked;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const perPage = L.cols * L.rows;
+
+    list.forEach((it, idx) => {
+      if (idx > 0 && idx % perPage === 0) doc.addPage();
+      const pos = idx % perPage;
+      const col = pos % L.cols;
+      const row = Math.floor(pos / L.cols);
+      const x = L.left + col * (L.w + L.gapX);
+      const y = L.top + row * L.h;
+      if (guides) {
+        doc.setDrawColor(200);
+        doc.setLineWidth(0.1);
+        doc.rect(x, y, L.w, L.h);
+      }
+      const nr = it.inventarisnummer || formatInventoryNumber(it.volgnummer || 0);
+      doc.setTextColor(0, 0, 0);
+      if (layoutKey === 'label') {
+        const qx = x + 3, qy = y + (L.h - L.qr) / 2;
+        drawQr(doc, itemLink(it), qx, qy, L.qr);
+        const tx = qx + L.qr + 2;
+        const tw = L.w - (tx - x) - 2;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
+        doc.text(nr, tx, y + 10);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
+        const lines = doc.splitTextToSize(it.naam || '', tw).slice(0, 4);
+        doc.text(lines, tx, y + 16);
+      } else {
+        drawQr(doc, itemLink(it), x + (L.w - L.qr) / 2, y + 1, L.qr);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
+        doc.text(nr, x + L.w / 2, y + L.h - 1.5, { align: 'center' });
+      }
+    });
+    doc.save(list.length === 1 ? `qr-sticker-${(list[0].inventarisnummer || 'vondst')}.pdf` : 'qr-stickers.pdf');
+  } catch (e) {
+    err.textContent = 'QR-stickers maken is niet gelukt: ' + (e && e.message ? e.message : String(e));
+    err.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById('qrMenuBtn').onclick = () => { closeAllMenus(); openQrDialog(null); };
+document.getElementById('detailQrBtn').onclick = () => {
+  if (currentDetailItem) { closeDetail(); openQrDialog(currentDetailItem); }
+};
+document.getElementById('qrScope').addEventListener('change', updateQrInfo);
+document.getElementById('qrLayout').addEventListener('change', updateQrInfo);
+document.getElementById('closeQr').onclick = () => qrOverlay.classList.remove('open');
+document.getElementById('qrCancelBtn').onclick = () => qrOverlay.classList.remove('open');
+document.getElementById('qrMakeBtn').onclick = makeQrPdf;
+qrOverlay.addEventListener('click', (e) => { if (e.target === qrOverlay) qrOverlay.classList.remove('open'); });
+
+initSync();
+</script>
+</body>
+</html>
