@@ -999,12 +999,8 @@ async function initSync() {
     return;
   }
   try {
-    if (!firebase.apps.length) {
-      firebase.initializeApp(config);
-    } else {
-      firebase.app().delete().catch(() => {});
-      firebase.initializeApp(config);
-    }
+    if (firebase.apps.length) { location.reload(); return; } // nooit twee verbindingen naast elkaar
+    firebase.initializeApp(config);
     firestoreDb = firebase.firestore(); await zorgVoorLogin();
     if (!persistenceAttempted) {
       persistenceAttempted = true;
@@ -2195,7 +2191,11 @@ document.getElementById('saveSettings').onclick = () => {
   }
   try {
     const parsed = parseFirebaseConfig(rawConfig);
+    const zelfde = JSON.stringify(parsed) === localStorage.getItem(FIREBASE_CONFIG_STORAGE);
     localStorage.setItem(FIREBASE_CONFIG_STORAGE, JSON.stringify(parsed));
+    closeSettings();
+    if (zelfde && syncMode) { renderAiArea(); return; } // verbinding loopt al
+    if (zelfde && document.querySelector('.lgEmail')) return; // wacht nog op inloggen
     syncStatus.style.color = 'var(--forest-mid)';
     syncStatus.textContent = 'Instellingen bewaard, synchronisatie wordt gestart…';
     renderAiArea();
