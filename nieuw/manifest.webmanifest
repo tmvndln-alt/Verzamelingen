@@ -1,0 +1,17 @@
+{
+  "name": "Vondstenboek",
+  "short_name": "Vondsten",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EFE7D2",
+  "theme_color": "#1B2A1E",
+  "icons": [
+    {
+      "src": "icoon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
