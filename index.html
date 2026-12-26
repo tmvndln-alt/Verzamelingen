@@ -2,24 +2,23 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vondsten">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B2A1E">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEaElEQVR4nO3b0U0bWRTH4WO0BSTPSBRAJRRBL6v0kiJcCQUg8bzbAfuwAjnGNjP2tWfu/36fFClSYnsefhzOnYFNrcT948P70tfA+d5eXjdLX0NV1WIXIeBsSwV+0w8V8ZhuGffVP0jE7Lp23Fd7cyFzyrXCbv6mQmaO1mHftXwzMTNX62aafHUImRZaTOuLJ7SYaaVFSxcFLWZau7Sps0a8kLmFc1aQ2RNazNzKOa3NClrM3Nrc5iYHLWaWMqe9pvehYWmTgjadWdrUBr8NWsysxZQWTwYtZtbmuybt0EQ5GrTpzFqdavNg0GJm7Y41auUgypegTWd6cahVE5oofwRtOtOb/WZNaKIImiifQVs36NVuuyY0UQRNlLsq6wb9+2jYhCaKoIkiaKJs7M8kMaGJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgifLX0hfQ2q+fP5a+hNX5+59/l76EmzGhBzDSF7mgBzFK1IImStwOve95u136Ehb1++np8++/fv6I36dN6MGkrx6CDnfoO1Ry1IIewEhRC3oQo0Qt6IGMcEAW9GD2o06b0oImKmpBDyh5nxb0oFKjjn9SOJLdp4IfTh0En7fbg6/pmQkd4PfT09EwT/1bVd4hUdCdmzph50zinqMWdMfmrgvH/n/SPi3oMM/b7eefua/b12PUgu7UlAPgoUjn7NNV/UUt6BDHJnKLSd0TQfNFz3c+BM0kvUQt6BCn7kO30Muvbgm6U1MOfHOfHB57XS8xV3n0HefSidz7o3ATumOt72Acirmn6Vwl6O5NjXqEmKusHBE+Ym21M1f1GXOVoKO0eijSa8xVVo7h9XxH4xBBD6z3OxqHCHpQSXvzLkEPKDXmKkFTOTFXCXo4aYfAfYIeSOIhcJ+gB5G8N+8S9ABGiblK0PFGirlK0MNJjrlqgJ/lGOEgNFV6zFUmNGEEPYgRpnOVoIcwSsxVVZv7x4f3pS8CWjGhiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogibK3dvL62bpi4AW3l5eNyY0UQRNFEET5a7q/91j6QuBS3w0bEITRdBE+Qza2kGvdts1oYkiaKL8EbS1g97sN2tCE+VL0KY0vTjUqglNlINBm9Ks3bFGj05oUbNWp9q0chDlZNCmNGvzXZPfTmhRsxZTWpy0coiapU1t0A5NlMlBm9IsZU57sya0qLm1uc3NXjlEza2c09pFcd4/Prxf8no45JKhedGh0LSmtUubuvguh6hppUVLTWO0gnCOlkOx6X1o05q5WjdztQBNa0651vC7+kQVNruu/V38piuCuMd0y1V0sZ1X3NmWOk+t5hAn8L6t5YbAfx45WzuZiJDcAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEaElEQVR4nO3b0U0bWRTH4WO0BSTPSBRAJRRBL6v0kiJcCQUg8bzbAfuwAjnGNjP2tWfu/36fFClSYnsefhzOnYFNrcT948P70tfA+d5eXjdLX0NV1WIXIeBsSwV+0w8V8ZhuGffVP0jE7Lp23Fd7cyFzyrXCbv6mQmaO1mHftXwzMTNX62aafHUImRZaTOuLJ7SYaaVFSxcFLWZau7Sps0a8kLmFc1aQ2RNazNzKOa3NClrM3Nrc5iYHLWaWMqe9pvehYWmTgjadWdrUBr8NWsysxZQWTwYtZtbmuybt0EQ5GrTpzFqdavNg0GJm7Y41auUgypegTWd6cahVE5oofwRtOtOb/WZNaKIImiifQVs36NVuuyY0UQRNlLsq6wb9+2jYhCaKoIkiaKJs7M8kMaGJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgifLX0hfQ2q+fP5a+hNX5+59/l76EmzGhBzDSF7mgBzFK1IImStwOve95u136Ehb1++np8++/fv6I36dN6MGkrx6CDnfoO1Ry1IIewEhRC3oQo0Qt6IGMcEAW9GD2o06b0oImKmpBDyh5nxb0oFKjjn9SOJLdp4IfTh0En7fbg6/pmQkd4PfT09EwT/1bVd4hUdCdmzph50zinqMWdMfmrgvH/n/SPi3oMM/b7eefua/b12PUgu7UlAPgoUjn7NNV/UUt6BDHJnKLSd0TQfNFz3c+BM0kvUQt6BCn7kO30Muvbgm6U1MOfHOfHB57XS8xV3n0HefSidz7o3ATumOt72Acirmn6Vwl6O5NjXqEmKusHBE+Ym21M1f1GXOVoKO0eijSa8xVVo7h9XxH4xBBD6z3OxqHCHpQSXvzLkEPKDXmKkFTOTFXCXo4aYfAfYIeSOIhcJ+gB5G8N+8S9ABGiblK0PFGirlK0MNJjrlqgJ/lGOEgNFV6zFUmNGEEPYgRpnOVoIcwSsxVVZv7x4f3pS8CWjGhiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogibK3dvL62bpi4AW3l5eNyY0UQRNFEET5a7q/91j6QuBS3w0bEITRdBE+Qza2kGvdts1oYkiaKL8EbS1g97sN2tCE+VL0KY0vTjUqglNlINBm9Ks3bFGj05oUbNWp9q0chDlZNCmNGvzXZPfTmhRsxZTWpy0coiapU1t0A5NlMlBm9IsZU57sya0qLm1uc3NXjlEza2c09pFcd4/Prxf8no45JKhedGh0LSmtUubuvguh6hppUVLTWO0gnCOlkOx6X1o05q5WjdztQBNa0651vC7+kQVNruu/V38piuCuMd0y1V0sZ1X3NmWOk+t5hAn8L6t5YbAfx45WzuZiJDcAAAAAElFTkSuQmCC">
 <title>Vondstenboek</title>
-<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Vondstenboek%22,%22short_name%22:%22Vondstenboek%22,%22display%22:%22standalone%22,%22start_url%22:%22.%22,%22background_color%22:%22%23EFE7D2%22,%22theme_color%22:%221B2A1E%22}">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap');
 
 :root {
-  --ink: #1B2A1E;
-  --paper: #EFE7D2;
-  --cream: #F8F3E6;
-  --brass: #B8873B;
-  --brass-dark: #8F6B2C;
-  --rust: #9C3B2E;
-  --forest-mid: #3A5745;
-  --text-dark: #241F17;
-  --line: #D9CDAE;
+  color-scheme: light dark;
+  --ink: light-dark(#1B2A1E,#f0e8d4); --paper: light-dark(#EFE7D2,#141d16); --cream: light-dark(#FBF7EC,#1f2b22);
+  --brass: #C6954A; --brass-dark: light-dark(#6b5526,#d3bd8f); --rust: light-dark(#8f3325,#eb9a86);
+  --forest-mid: light-dark(#3A5745,#a9c4b0); --text-dark: light-dark(#241F17,#ece4d0); --line: light-dark(#D3C6A4,#36463a);
 }
 * { box-sizing: border-box; }
 body {
@@ -437,38 +436,99 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .spinner { animation: none; } }
+
+/* ===== Nieuwe vormgeving ===== */
+.kop{background:#1B2A1E;color:#F5EEDC;padding:0;border:0;padding-top:env(safe-area-inset-top)}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.kop .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,48px);align-items:center;padding-block:clamp(16px,3vw,32px)}
+.kop h1{font-size:clamp(32px,6vw,52px);line-height:1.05;color:inherit}
+.kop p{color:#d6cdb2;font-size:14px;margin:6px 0 0}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.knoppen button{min-height:44px}
+.knoppen .btn-icon,.knoppen .licht{color:#F5EEDC;border:1px solid #4a6150;background:transparent}
+.knoppen .dropdown-menu{right:auto;left:0}
+.dropdown-menu button{min-height:44px;font-size:15px;border-radius:0;color:var(--ink)}
+#dag{display:block;width:100%;padding:0;text-align:left;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#33463a}
+#dag img{width:100%;height:100%;object-fit:cover;display:block}
+#dag span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,#101a12ee);color:#fff;font-size:14px;line-height:1.3;font-weight:400}
+#dag b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 18px/1.15 Fraunces,serif}
+.tabs{position:sticky;top:0;z-index:20;background:#1B2A1E;border-top:1px solid #35483a}
+.tabs .w{display:flex;gap:4px}
+.tabs button{min-height:50px;padding:0 14px;font-size:16px;background:none;color:#e8dfc6;border-radius:0;border-bottom:3px solid transparent}
+.tabs button[aria-current=page]{border-color:#C6954A;color:#fff}
+.tabs #addTab{margin-left:auto}
+main{max-width:1240px;padding:20px max(16px,4vw) 60px}
+.zoek{display:grid;grid-template-columns:1fr auto;gap:10px}
+.zoek input,.zoek select{min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink);padding:0 12px;font:16px 'Work Sans',sans-serif;width:100%;min-width:0}
+.groepen{display:flex;gap:8px;overflow-x:auto;padding:14px 2px;scrollbar-width:none}
+.groepen button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:15px}
+.groepen button[aria-pressed=true]{background:#C6954A;color:#1B2A1E;border-color:#C6954A;font-weight:600}
+.groepen i{font-style:normal;opacity:.7}
+#grid{display:flex;gap:12px;align-items:flex-start}#grid>div{flex:1;min-width:0;display:grid;gap:12px}
+.k{display:block;width:100%;padding:0;text-align:left;background:var(--cream);border-radius:10px;overflow:hidden;position:relative;font-weight:400}
+.k img{display:block;width:100%;height:auto;background:var(--line)}
+.k .geen{display:grid;place-items:center;height:130px;padding:0;background:var(--line)}
+.k>span{display:block;padding:10px 12px 12px;font-size:14px;color:var(--brass-dark);line-height:1.35}
+.k b{display:block;font:600 16px/1.2 Fraunces,serif;color:var(--ink);margin-bottom:3px;overflow-wrap:break-word;hyphens:auto}
+.k em{position:absolute;top:8px;right:8px;font-style:normal;font-size:13px;background:#101a12cc;color:#fff;border-radius:10px;padding:1px 8px}
+.dec{margin-bottom:30px}.dec h2{font:600 30px/1.1 Fraunces,serif;margin:0 0 10px}.dec h2 small{font:400 15px 'Work Sans',sans-serif;color:var(--brass-dark);margin-left:8px}
+.rij{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding-bottom:8px;margin-right:calc(-1*max(16px,4vw))}
+.rij .k{flex:none;width:158px}.rij .k img{height:158px;object-fit:cover}
+#detailOverlay{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--paper);color:var(--text-dark)}
+#d-in{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#d-foto{background:#101a12;position:relative;height:56vh}
+#d-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#d-foto .rond{position:absolute;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;background:#F5EEDCe6;color:#1B2A1E;font-size:22px;line-height:1}
+#closeDetail{top:calc(14px + env(safe-area-inset-top));right:14px}#vorige{left:12px;bottom:14px}#volgende{right:12px;bottom:14px}
+#d-strip{position:absolute;bottom:14px;left:70px;right:70px;display:flex;justify-content:center;gap:6px}
+#d-strip button{padding:0;width:44px;height:48px;border-radius:6px;overflow:hidden;border:2px solid transparent}#d-strip button[aria-current=true]{border-color:#C6954A}
+#d-strip img{width:100%;height:100%;object-fit:cover}
+#d-t{padding:22px max(18px,4vw) calc(30px + env(safe-area-inset-bottom))}#d-t h2{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:4px 0 0;overflow-wrap:break-word;color:var(--ink)}
+#d-t .detail-grid{margin:18px 0 22px;gap:14px 16px}.detail-field-label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}.detail-field-value{font-size:16px;overflow-wrap:break-word}
+#d-knoppen{display:flex;flex-wrap:wrap;gap:8px}#d-knoppen button{min-height:46px;font-size:15px}
+.field label{font:400 14px 'Work Sans',sans-serif;text-transform:none;letter-spacing:0}
+.field input,.field textarea,.field select,.batch-card input,#qrScope,#qrLayout{font:16px 'Work Sans',sans-serif;min-height:44px;background:var(--cream);color:var(--text-dark);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+.modal{border-radius:12px}.modal-foot button,.ai-btn{min-height:46px;font-size:15px}.modal-head button{min-width:44px;min-height:44px;justify-content:center}
+.vakken{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vak{aspect-ratio:3/4;border:2px dashed #C6954A;border-radius:10px;background:var(--paper);color:var(--ink);padding:8px;font-size:14px;justify-content:center;text-align:center;font-weight:400}
+.photo-thumb{height:auto;aspect-ratio:3/4;border-radius:10px}.photo-thumb .cover-tag{top:3px;bottom:auto;font:13px 'Work Sans',sans-serif;background:#101a12cc;color:#fff}
+.photo-thumb .remove-btn{width:34px;height:34px}.photo-thumb-move button,.photo-thumb-move span{width:34px;height:34px}
+.ai-uit{background:var(--paper);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.45}
+.ai-uit div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.ai-uit p{margin:8px 0 0}
+.z{font-size:13px;font-weight:600;border-radius:12px;padding:1px 9px;background:#d6e2c4;color:#1f3a1c}.z.waarschijnlijk{background:#f0d9a8;color:#533807}.z.gok{background:#f0c9bd;color:#6a1f13}
+.btn-brass{color:#1B2A1E}.error-box{background:light-dark(#F4E4DE,#40241d)}.btn-outline{background:transparent}
+:focus-visible{outline:3px solid #C6954A;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:600px){.kop .w{grid-template-columns:1fr}#dag{aspect-ratio:16/9}.batch-card-row{flex-direction:column}}
+@media(max-width:420px){.tabs button{padding:0 9px;font-size:15px}}
+@media(min-width:760px){#d-in{grid-template:1fr/1.3fr 1fr;height:100%}#d-foto{height:100%}#d-t{overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center}}
+.terug{display:inline-flex;align-items:center;min-height:44px;color:#e6c78f;text-decoration:none;font-weight:600;font-size:16px}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div>
-      <p class="eyebrow mono">Persoonlijke inventaris</p>
-      <h1 class="serif">Vondstenboek</h1>
-      <p class="mono" id="syncBadge" style="font-size:11px;color:var(--forest-mid);margin:4px 0 0;"></p>
-    </div>
-    <div class="btn-row">
-      <button class="btn-icon" id="settingsBtn" title="AI-instellingen" aria-label="AI-instellingen">⚙</button>
+<header class="kop"><div class="w">
+  <div>
+    <a class="terug" href="../verzameling/">‹ Verzameling</a>
+    <h1 class="serif">Vondstenboek</h1>
+    <p><span id="telling"></span> <span id="syncBadge"></span></p>
+    <div class="knoppen">
       <div class="dropdown-wrap">
-        <button class="btn-brass" id="exportMenuBtn">⬇ Exporteren ▾</button>
+        <button class="licht" id="exportMenuBtn">Exporteren ▾</button>
         <div class="dropdown-menu" id="exportMenu">
-          <button type="button" id="exportPdfBtn">Naar PDF</button>
           <button type="button" id="exportBtn">Naar Excel</button>
+          <button type="button" id="exportPdfBtn">Naar PDF</button>
           <button type="button" id="exportInsuranceBtn">Verzekeringsrapport</button>
           <button type="button" id="qrMenuBtn">QR-stickers (PDF)</button>
         </div>
       </div>
-      <div class="dropdown-wrap">
-        <button class="btn-primary" id="addMenuBtn">+ Toevoegen ▾</button>
-        <div class="dropdown-menu" id="addMenu">
-          <button type="button" id="addBtn">Nieuwe vondst</button>
-          <button type="button" id="batchAddBtn">Batch toevoegen</button>
-        </div>
-      </div>
+      <button class="btn-icon" id="settingsBtn">Instellingen</button>
     </div>
   </div>
-</header>
+  <button id="dag" hidden></button>
+</div></header>
+<nav class="tabs"><div class="w"><button data-tab="kast" aria-current="page">De kast</button><button data-tab="tijd">Door de tijd</button>
+  <div class="dropdown-wrap" id="addTab" style="margin-left:auto"><button id="addMenuBtn">+ Toevoegen</button>
+    <div class="dropdown-menu" id="addMenu"><button type="button" id="addBtn">Nieuwe vondst</button><button type="button" id="batchAddBtn">Batch toevoegen</button></div></div></div></nav>
 
 <main>
   <div id="globalError" class="error-box" style="max-width:600px;margin-bottom:16px;"></div>
@@ -480,26 +540,14 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
     </div>
   </div>
 
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px;">
-    <div class="search-wrap" style="margin-bottom:0;">
-      <span class="search-icon">🔍</span>
-      <input id="searchInput" type="text" placeholder="Zoek op naam, categorie, merk, locatie…">
-    </div>
-    <select id="categorySelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;display:none;">
-    </select>
-    <select id="sortSelect" style="border:1px solid var(--line);background:var(--cream);border-radius:3px;padding:9px 10px;font-size:13px;color:var(--text-dark);font-family:'Work Sans',sans-serif;">
-      <option value="nieuwste">Nieuwste eerst</option>
-      <option value="naam">Naam (A-Z)</option>
-      <option value="waarde">Waarde (hoog-laag)</option>
-    </select>
-  </div>
-
-  <div id="emptyState" class="empty-state" style="display:none;">
-    <p class="title serif" id="emptyTitle">De schappen zijn nog leeg.</p>
-    <p class="hint mono" id="emptyHint">Voeg je eerste vondst toe met een foto.</p>
-  </div>
-
-  <div id="grid" class="grid"></div>
+  <section id="v-kast">
+    <div class="zoek"><input id="searchInput" type="search" placeholder="Zoek op naam, maker, plek" aria-label="Zoeken">
+      <select id="sortSelect" aria-label="Volgorde"><option value="nieuwste">Nieuwste</option><option value="naam">Naam</option><option value="waarde">Waarde</option><option value="oud">Oudste stuk</option></select></div>
+    <div class="groepen" id="groepen"></div>
+    <div id="emptyState" class="empty-state" style="display:none;"><p class="title serif" id="emptyTitle"></p><p class="hint" id="emptyHint"></p></div>
+    <div id="grid"></div>
+  </section>
+  <section id="v-tijd" hidden></section>
 </main>
 
 <div class="overlay" id="overlay">
@@ -512,7 +560,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
       <div class="error-box" id="errorBox"></div>
 
       <div>
-        <label class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--brass-dark);display:block;margin-bottom:6px;">Foto's (max 5)</label>
+        <label style="font-size:14px;color:var(--brass-dark);display:block;margin-bottom:6px;">Foto's (max 5)</label>
         <div id="photoArea"></div>
         <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
         <div id="aiArea"></div>
@@ -520,6 +568,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 
       <div class="field-grid">
         <div class="field full"><label>Naam</label><input id="f_naam"></div>
+        <div class="field"><label>Groep</label><select id="f_groep"></select></div>
         <div class="field"><label>Categorie</label><input id="f_categorie"></div>
         <div class="field"><label>Merk / maker</label><input id="f_merkMaker"></div>
         <div class="field"><label>Periode</label><input id="f_periode"></div>
@@ -540,20 +589,12 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
   </div>
 </div>
 
-<div class="overlay" id="detailOverlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 class="serif" id="detailTitle">Vondst</h2>
-      <button id="closeDetail">✕</button>
-    </div>
-    <div class="modal-body" id="detailBody"></div>
-    <div class="modal-foot">
-      <button class="btn-outline" id="detailCloseBtn">Sluiten</button>
-      <button class="btn-outline" id="detailQrBtn">QR-sticker</button>
-      <button class="btn-primary" id="detailEditBtn">Bewerken</button>
-    </div>
-  </div>
-</div>
+<dialog id="detailOverlay" aria-labelledby="detailTitle"><div id="d-in">
+  <div id="d-foto"><img id="d-img" alt=""><div id="d-strip"></div>
+    <button class="rond" id="closeDetail" aria-label="Sluiten">✕</button><button class="rond" id="vorige" aria-label="Vorige vondst">‹</button><button class="rond" id="volgende" aria-label="Volgende vondst">›</button></div>
+  <div id="d-t"><div><span class="detail-stamp" id="d-nr"></span><h2 class="serif" id="detailTitle"></h2></div><div id="detailBody"></div>
+    <div id="d-knoppen"><button class="btn-primary" id="detailEditBtn">Bewerken</button><button class="btn-outline" id="detailQrBtn">QR-sticker</button><button class="btn-outline danger" id="detailDelBtn">Verwijderen</button><button class="btn-outline" id="detailCloseBtn">Sluiten</button></div></div>
+</div></dialog>
 
 <div class="overlay batch-modal" id="batchOverlay">
   <div class="modal">
@@ -617,7 +658,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 <div class="overlay settings-modal" id="settingsOverlay">
   <div class="modal">
     <div class="modal-head">
-      <h2 class="serif">AI-herkenning</h2>
+      <h2 class="serif">Instellingen</h2>
       <button id="closeSettings">✕</button>
     </div>
     <div class="modal-body">
@@ -646,22 +687,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
         </p>
         <ol class="settings-text" style="padding-left:18px;margin:6px 0;">
           <li>Nieuw project aanmaken (naam maakt niet uit)</li>
-          <li>Linksmenu → Databases & Storage → Firestore → "Create database" → kies een regio dichtbij (bv. europe-west) → start in testmodus</li>
-          <li>Tabblad "Rules" → vervang de inhoud door de open regels hieronder → Publiceren</li>
+          <li>Linksmenu → Databases & Storage → Firestore → "Create database" → kies een regio dichtbij (bv. europe-west)</li>
+          <li>Zet inloggen met e-mail aan en laat in de databaseregels alleen je eigen account toe</li>
           <li>⚙ Project settings → onderaan "Your apps" → webapp toevoegen (`</>`-icoon) → kopieer het hele <span class="mono">firebaseConfig</span>-object</li>
           <li>Plak dat object hieronder en bewaar. Doe dit op elk apparaat met dezelfde config.</li>
         </ol>
-        <pre class="mono" style="background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 10px;font-size:11px;overflow-x:auto;white-space:pre-wrap;">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;
-    }
-  }
-}</pre>
-        <p class="settings-text" style="color:var(--rust);">
-          Let op: deze regels maken de database open voor iedereen die de configuratie kent. Voor een privéverzameling is dat een aanvaardbaar risico zolang je de config niet deelt, maar het is geen echte beveiliging.
-        </p>
+        <p class="settings-text">Je mag hieronder ook het blokje uit "Kopieer instellingen als tekst" van de Bibliotheek plakken. Dan is de Gemini-key meteen ingevuld.</p>
+        <p class="settings-text">Zet de database nooit open voor iedereen. Je bestaande regels hoef je voor deze versie niet te wijzigen.</p>
         <div class="field full">
           <label>Firebase-configuratie</label>
           <textarea id="firebaseConfigInput" rows="6" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", ...}'></textarea>
@@ -736,6 +768,58 @@ async function dbDelete(id) {
   });
 }
 
+// ---------- Groepen, periode en snelle foto's ----------
+const GROEPEN = ['Keramiek','Glas','Strips en Disney','Techniek','Kerst','Meubels','Verlichting','Speelgoed','Aan de muur','Religieus','Overig'];
+const GROEP_REGELS = [
+  ['Kerst', /kerst/], ['Religieus', /religieu|maria|jezus|heilig/],
+  ['Strips en Disney', /strip|disney|wdcc|pooh|sneeuwwitje|kuifje|donald|mickey|suske|asterix|smurf|sikje/],
+  ['Verlichting', /verlichting|lamp/],
+  ['Techniek', /audio|elektron|computer|telefo|telecom|fotogra|automa|elektrisch|huishoudelijke app|klok|videogame/],
+  ['Meubels', /meubel/], ['Glas', /glas/], ['Keramiek', /keramiek|porselein|aardewerk/],
+  ['Aan de muur', /schilderij|kunst\b|wanddec|poster|grafiek/], ['Speelgoed', /speelgoed|designer toy|figu/],
+];
+function autoGroep(it) {
+  const cat = (it.categorie || '').toLowerCase(), alles = cat + ' ' + (it.naam || '').toLowerCase();
+  const zoek = (regels, tekst) => (regels.find(([, r]) => r.test(tekst)) || [])[0];
+  return zoek(GROEP_REGELS.slice(0, 3), alles) || zoek(GROEP_REGELS.slice(3), cat) || zoek(GROEP_REGELS.slice(3), alles) || 'Overig';
+}
+// Een zelfgekozen groep gaat altijd voor de automatische.
+function groepVan(it) { return GROEPEN.includes(it.groep) ? it.groep : autoGroep(it); }
+function decenniumVan(it) {
+  const p = String(it.periode || '');
+  const jaar = p.match(/(1[89]\d\d|20\d\d)/);
+  if (jaar) return Math.floor(Number(jaar[1]) / 10) * 10;
+  const kort = p.match(/(?<!\d)([2-9])0(?!\d)/);
+  return kort ? 1900 + Number(kort[1]) * 10 : null;
+}
+// Foto's staan als lange tekst in de database. Eén keer omzetten houdt het bladeren vlot.
+const fotoCache = new Map();
+function foto(src) {
+  if (fotoCache.has(src)) return fotoCache.get(src);
+  let uit = { url: src, w: 3, h: 4 };
+  const m = /^data:(image\/[\w.+-]+);base64,(.*)$/s.exec(src || '');
+  if (m) {
+    try {
+      const ruw = atob(m[2]), b = new Uint8Array(ruw.length);
+      for (let i = 0; i < ruw.length; i++) b[i] = ruw.charCodeAt(i);
+      uit.url = URL.createObjectURL(new Blob([b], { type: m[1] }));
+      if (b[0] === 0xFF && b[1] === 0xD8) {
+        for (let i = 2; i < b.length - 9 && b[i] === 0xFF;) {
+          const t = b[i + 1];
+          if (t >= 0xC0 && t <= 0xCF && t !== 0xC4 && t !== 0xC8 && t !== 0xCC) { uit.h = b[i + 5] * 256 + b[i + 6]; uit.w = b[i + 7] * 256 + b[i + 8]; break; }
+          i += 2 + b[i + 2] * 256 + b[i + 3];
+        }
+      }
+    } catch (e) { /* dan de oorspronkelijke bron gebruiken */ }
+  }
+  fotoCache.set(src, uit);
+  return uit;
+}
+function ruimFotosOp() {
+  const nodig = new Set(items.flatMap(getItemPhotos));
+  fotoCache.forEach((f, src) => { if (!nodig.has(src)) { if (f.url !== src) URL.revokeObjectURL(f.url); fotoCache.delete(src); } });
+}
+
 // ---------- State ----------
 let items = [];
 let editingId = null;
@@ -770,9 +854,10 @@ let firestoreDb = null;
 let unsubscribeSnapshot = null;
 let persistenceAttempted = false;
 
-const IDENTIFY_PROMPT = `Je bent een expert in antiek, vintage verzamelobjecten, keramiek, speelgoed, hifi-apparatuur, glaswerk en vlooienmarktvondsten. Bekijk de foto goed en geef ALLEEN een JSON-object terug, zonder andere tekst, markdown-opmaak of uitleg eromheen, in exact dit formaat:
-{"naam": "korte titel van het object", "categorie": "vrije omschrijving, bv. keramiek, speelgoed, meubels, audio, glaswerk, religieus object", "merkMaker": "merk of maker indien herkenbaar, anders lege string", "periode": "geschatte periode of decennium indien herkenbaar, anders lege string", "materiaal": "materiaal indien duidelijk zichtbaar, anders lege string", "conditie": "korte inschatting van de staat in enkele woorden", "waardeMin": geheel getal in euro of null, "waardeMax": geheel getal in euro of null, "toelichting": "1 tot 2 zinnen met de redenering achter de inschatting", "vraag": "een korte, concrete vervolgvraag aan de eigenaar als je merk, maker of conditie niet zeker genoeg kunt aflezen van de foto (bv. over een merkstempel, beschadigingen, of een detail dat niet zichtbaar is) — anders een lege string"}
-Wees realistisch en voorzichtig met waardeschattingen; het zijn indicaties, geen taxaties. Stel alleen een vraag als dat de inschatting echt zou verbeteren; bij twijfel liever geen vraag.`;
+const IDENTIFY_PROMPT = `Je bent een expert in antiek, vintage verzamelobjecten, keramiek, speelgoed, hifi-apparatuur, glaswerk en vlooienmarktvondsten. Alle foto's hieronder tonen dezelfde vondst. Gebruik ze samen: het geheel voor vorm en stijl, het merkteken voor maker en model, de details voor de conditie.
+Geef ALLEEN een JSON-object terug, zonder andere tekst of markdown, in exact dit formaat:
+{"naam": "korte titel", "groep": "precies een van: ${['Keramiek','Glas','Strips en Disney','Techniek','Kerst','Meubels','Verlichting','Speelgoed','Aan de muur','Religieus','Overig'].join(', ')}", "categorie": "korte vrije omschrijving, bv. keramiek of glaswerk", "gelezenTekst": "tekst, nummers of stempel die je letterlijk kunt lezen, anders lege string", "merkMaker": "merk of maker, anders lege string", "periode": "bv. jaren 60 of 1960-1975, anders lege string", "materiaal": "materiaal, anders lege string", "conditie": "staat in enkele woorden", "waardeMin": geheel getal in euro of null, "waardeMax": geheel getal in euro of null, "zekerheid": {"merkMaker": "zeker, waarschijnlijk of gok", "periode": "zeker, waarschijnlijk of gok", "conditie": "zeker, waarschijnlijk of gok", "waarde": "waarschijnlijk of gok"}, "toelichting": "1 tot 3 zinnen: waaraan je het herkent en waarom de marge zo ruim of smal is", "hulp": "welke extra foto of controle het meest zou helpen, anders lege string", "vraag": "een korte vraag aan de eigenaar als het antwoord de inschatting echt verbetert, anders lege string"}
+Regels: noem een maker alleen "zeker" als je een merkteken of naam echt kunt lezen. Verzin nooit een merk of modelnummer. Je kunt geen verkoopprijzen opzoeken: geef bij de waarde een eerlijke marge voor tweedehands verkoop, ruimer naarmate je minder zeker bent, en null als je geen redelijke basis hebt. Schade die je niet kunt uitsluiten noem je bij de conditie.`;
 
 function fmtNum(id) { return 'f_' + id; }
 
@@ -841,7 +926,11 @@ function parseFirebaseConfig(raw) {
   if (start === -1 || end === -1) throw new Error('Geen geldig configuratie-object gevonden');
   const objectText = trimmed.slice(start, end + 1);
   // eslint-disable-next-line no-new-func
-  const parsed = new Function('return (' + objectText + ');')();
+  let parsed = new Function('return (' + objectText + ');')();
+  if (parsed && parsed.firebaseConfig) { // blokje uit de Bibliotheek
+    if (parsed.geminiKey) localStorage.setItem(GEMINI_KEY_STORAGE, parsed.geminiKey);
+    parsed = parsed.firebaseConfig;
+  }
   if (!parsed || !parsed.apiKey || !parsed.projectId) throw new Error('Configuratie mist verplichte velden');
   return parsed;
 }
@@ -919,12 +1008,8 @@ async function initSync() {
     return;
   }
   try {
-    if (!firebase.apps.length) {
-      firebase.initializeApp(config);
-    } else {
-      firebase.app().delete().catch(() => {});
-      firebase.initializeApp(config);
-    }
+    if (firebase.apps.length) { location.reload(); return; } // nooit twee verbindingen naast elkaar
+    firebase.initializeApp(config);
     firestoreDb = firebase.firestore(); await zorgVoorLogin();
     if (!persistenceAttempted) {
       persistenceAttempted = true;
@@ -1025,20 +1110,28 @@ function parseAiJson(text) {
   }
 }
 
-async function analyzeWithGemini(dataUrl, apiKey) {
-  const match = dataUrl.match(/^data:(.+);base64,(.*)$/);
-  if (!match) throw new Error('Ongeldige afbeelding');
-  const [, mimeType, base64] = match;
-  const contents = [{
-    role: 'user',
-    parts: [
-      { text: IDENTIFY_PROMPT },
-      { inline_data: { mime_type: mimeType, data: base64 } },
-    ],
-  }];
+async function analyzeWithGemini(fotos, apiKey) {
+  const lijst = Array.isArray(fotos) ? fotos : [fotos];
+  const parts = [{ text: IDENTIFY_PROMPT }];
+  lijst.forEach((src, i) => {
+    const bron = scherpeFoto.get(src) || src;
+    const match = bron.match(/^data:(.+);base64,(.*)$/s);
+    if (!match) throw new Error('Ongeldige afbeelding');
+    parts.push({ text: `Foto ${i + 1}: ${fotoRol.get(src) || 'geen omschrijving'}` }, { inline_data: { mime_type: match[1], data: match[2] } });
+  });
+  const contents = [{ role: 'user', parts }];
   const text = await callGeminiConversation(apiKey, contents);
-  const suggestion = parseAiJson(text);
+  const suggestion = netjes(parseAiJson(text));
   return { suggestion, conversation: [...contents, { role: 'model', parts: [{ text }] }] };
+}
+// Controleert het antwoord van de AI voordat het in het formulier komt.
+function netjes(s) {
+  const getal = (v) => { const n = v === null || v === '' || v === undefined ? NaN : Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : null; };
+  let a = getal(s.waardeMin), b = getal(s.waardeMax);
+  if (a !== null && b !== null && a > b) [a, b] = [b, a];
+  s.waardeMin = a; s.waardeMax = b;
+  if (!GROEPEN.includes(s.groep)) s.groep = '';
+  return s;
 }
 
 async function askGeminiFollowUp(apiKey, conversation, userAnswer) {
@@ -1047,42 +1140,39 @@ async function askGeminiFollowUp(apiKey, conversation, userAnswer) {
     parts: [{ text: userAnswer + '\n\nGeef op basis hiervan opnieuw ALLEEN het JSON-object in exact hetzelfde format als eerder, met je bijgewerkte, definitieve inschatting. Vul "vraag" alleen opnieuw in als er nog een noodzakelijke onduidelijkheid overblijft, anders laat je dat veld leeg.' }],
   }];
   const text = await callGeminiConversation(apiKey, newContents);
-  const suggestion = parseAiJson(text);
+  const suggestion = netjes(parseAiJson(text));
   return { suggestion, conversation: [...newContents, { role: 'model', parts: [{ text }] }] };
 }
+
+const FOTO_VAKKEN = ['Geheel', 'Onderkant of merkteken', 'Schade of detail'];
+const fotoRol = new Map();      // alleen zolang het formulier open is
+const scherpeFoto = new Map();  // scherpere versie, alleen voor de AI
+let volgendeRol = '';
+let aiUitslag = null;
 
 function renderPhotoArea() {
   const thumbs = currentPhotos.map((src, idx) => `
     <div class="photo-thumb">
-      <img src="${src}" alt="Foto ${idx + 1}">
-      ${idx === 0 ? '<span class="cover-tag">omslag</span>' : ''}
+      <img src="${escapeHtml(src)}" alt="Foto ${idx + 1}">
+      <span class="cover-tag">${escapeHtml(idx === 0 ? 'Omslag' : ({ 'Geheel': 'Geheel', 'Onderkant of merkteken': 'Merk', 'Schade of detail': 'Detail' }[fotoRol.get(src)] || 'Foto ' + (idx + 1)))}</span>
       <button class="remove-btn" type="button" data-remove-photo="${idx}" aria-label="Verwijder foto">✕</button>
       <div class="photo-thumb-move">
-        ${idx > 0 ? `<button type="button" data-move-photo="${idx}" data-move-dir="-1" aria-label="Naar voren">◀</button>` : '<span></span>'}
-        ${idx < currentPhotos.length - 1 ? `<button type="button" data-move-photo="${idx}" data-move-dir="1" aria-label="Naar achteren">▶</button>` : '<span></span>'}
+        ${idx > 0 ? `<button type="button" data-move-photo="${idx}" data-move-dir="-1" aria-label="Naar voren">◀</button>` : ''}
+        ${idx < currentPhotos.length - 1 ? `<button type="button" data-move-photo="${idx}" data-move-dir="1" aria-label="Naar achteren">▶</button>` : ''}
       </div>
     </div>`).join('');
-  const addTile = currentPhotos.length < MAX_PHOTOS
-    ? `<button class="photo-thumb-add" id="photoAddBtn" type="button" aria-label="Foto toevoegen">+</button>`
-    : '';
-  photoArea.innerHTML = currentPhotos.length
-    ? `<div class="photo-thumb-grid">${thumbs}${addTile}</div>`
-    : `<button class="photo-drop" id="photoDropBtn" type="button">📷 Foto('s) toevoegen</button>`;
-
-  const addBtn = document.getElementById('photoAddBtn') || document.getElementById('photoDropBtn');
-  if (addBtn) addBtn.onclick = () => fileInput.click();
-
+  const gebruikt = currentPhotos.map((p) => fotoRol.get(p));
+  let vrij = FOTO_VAKKEN.filter((r) => !gebruikt.includes(r) && !(r === 'Geheel' && currentPhotos.length));
+  if (!vrij.length) vrij = ['Nog een foto'];
+  vrij = vrij.slice(0, MAX_PHOTOS - currentPhotos.length);
+  photoArea.innerHTML = `<div class="vakken">${thumbs}${vrij.map((r) => `<button class="vak" type="button" data-rol="${r}">+ ${r}</button>`).join('')}</div>`;
+  photoArea.querySelectorAll('[data-rol]').forEach((btn) => { btn.onclick = () => { volgendeRol = btn.dataset.rol; fileInput.click(); }; });
   photoArea.querySelectorAll('[data-remove-photo]').forEach((btn) => {
-    btn.onclick = () => {
-      currentPhotos.splice(Number(btn.dataset.removePhoto), 1);
-      renderPhotoArea();
-    };
+    btn.onclick = () => { currentPhotos.splice(Number(btn.dataset.removePhoto), 1); renderPhotoArea(); };
   });
   photoArea.querySelectorAll('[data-move-photo]').forEach((btn) => {
     btn.onclick = () => {
-      const idx = Number(btn.dataset.movePhoto);
-      const dir = Number(btn.dataset.moveDir);
-      const target = idx + dir;
+      const idx = Number(btn.dataset.movePhoto), target = idx + Number(btn.dataset.moveDir);
       if (target < 0 || target >= currentPhotos.length) return;
       [currentPhotos[idx], currentPhotos[target]] = [currentPhotos[target], currentPhotos[idx]];
       renderPhotoArea();
@@ -1101,7 +1191,7 @@ function renderAiArea() {
   if (!currentPhotos.length) { aiArea.innerHTML = ''; return; }
   const hasKey = !!getApiKey();
   if (analyzing) {
-    aiArea.innerHTML = `<button class="btn-brass ai-btn" disabled><span class="spinner"></span> AI bekijkt de foto…</button>`;
+    aiArea.innerHTML = `<button class="btn-brass ai-btn" disabled><span class="spinner"></span> AI bekijkt ${currentPhotos.length === 1 ? 'de foto' : currentPhotos.length + ' foto\'s'}…</button>`;
     return;
   }
   if (aiQuotaExceeded) {
@@ -1109,9 +1199,9 @@ function renderAiArea() {
     return;
   }
   if (aiPendingQuestion) {
-    aiArea.innerHTML = `
-      <div class="error-box" style="background:rgba(184,135,59,0.12);border-color:rgba(184,135,59,0.35);color:var(--brass-dark);margin-bottom:8px;">
-        <strong>AI vraagt:</strong> ${aiPendingQuestion}
+    aiArea.innerHTML = uitslagHtml() + `
+      <div class="ai-uit" style="margin-bottom:8px;">
+        <strong>AI vraagt:</strong> ${escapeHtml(aiPendingQuestion)}
       </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
         <input type="text" id="aiAnswerInput" placeholder="Typ hier je antwoord…" style="flex:1;border-radius:3px;padding:8px 10px;border:1px solid var(--line);background:var(--cream);font-size:13px;">
@@ -1126,30 +1216,33 @@ function renderAiArea() {
     document.getElementById('aiSkipQuestionBtn').onclick = () => { aiPendingQuestion = ''; aiConversation = null; renderAiArea(); };
     return;
   }
-  aiArea.innerHTML = `<button class="btn-brass ai-btn" id="analyzeBtn" type="button">✨ Laat AI dit herkennen</button>`;
-  document.getElementById('analyzeBtn').onclick = handleAnalyze;
+  aiArea.innerHTML = uitslagHtml() + `<button class="btn-brass ai-btn" id="analyzeBtn" type="button">${aiUitslag ? 'Opnieuw herkennen' : 'Laat herkennen'}</button>`;
   if (!hasKey) {
-    aiArea.innerHTML += `<p class="ai-hint">Nog geen API-key ingesteld — klik op ⚙ rechtsboven om er een toe te voegen.</p>`;
-  } else if (currentPhotos.length > 1) {
-    aiArea.innerHTML += `<p class="ai-hint">De AI bekijkt alleen de omslagfoto (de eerste).</p>`;
+    aiArea.innerHTML += `<p class="ai-hint">Nog geen API-key ingesteld — voeg er een toe bij Instellingen.</p>`;
+  } else if (currentPhotos.length === 1) {
+    aiArea.innerHTML += `<p class="ai-hint">Een foto van het merkteken helpt de AI het meest.</p>`;
   }
+  document.getElementById('analyzeBtn').onclick = handleAnalyze;
+}
+
+function uitslagHtml() {
+  if (!aiUitslag) return '';
+  const z = aiUitslag.zekerheid || {};
+  const rij = (l, k) => ['zeker', 'waarschijnlijk', 'gok'].includes(z[k]) ? `<div><span>${l}</span><span class="z ${z[k]}">${z[k][0].toUpperCase() + z[k].slice(1)}</span></div>` : '';
+  return `<div class="ai-uit"><b>Hoe zeker is de AI?</b>${rij('Merk of maker', 'merkMaker')}${rij('Periode', 'periode')}${rij('Conditie', 'conditie')}${rij('Waarde', 'waarde')}${aiUitslag.gelezenTekst ? `<p><b>Gelezen:</b> ${escapeHtml(aiUitslag.gelezenTekst)}</p>` : ''}${aiUitslag.hulp ? `<p><b>Wat zou helpen:</b> ${escapeHtml(aiUitslag.hulp)}</p>` : ''}</div>`;
 }
 
 function applyAiSuggestion(s) {
-  document.getElementById('f_naam').value = s.naam || document.getElementById('f_naam').value;
-  document.getElementById('f_categorie').value = s.categorie || '';
-  document.getElementById('f_merkMaker').value = s.merkMaker || '';
-  document.getElementById('f_periode').value = s.periode || '';
-  document.getElementById('f_materiaal').value = s.materiaal || '';
-  document.getElementById('f_conditie').value = s.conditie || '';
-  document.getElementById('f_waardeMin').value = s.waardeMin ?? '';
-  document.getElementById('f_waardeMax').value = s.waardeMax ?? '';
-  document.getElementById('f_toelichting').value = s.toelichting || '';
+  aiUitslag = s;
+  // Wat de AI niet weet, laat het formulier staan zoals het was.
+  ['naam', 'groep', 'categorie', 'merkMaker', 'periode', 'materiaal', 'conditie', 'waardeMin', 'waardeMax', 'toelichting'].forEach((k) => {
+    if (s[k] !== null && s[k] !== undefined && s[k] !== '') document.getElementById('f_' + k).value = s[k];
+  });
 }
 
 async function handleAnalyze() {
   const apiKey = getApiKey();
-  if (!apiKey) { showError('Stel eerst een gratis Gemini API-key in via het ⚙-icoon rechtsboven.'); return; }
+  if (!apiKey) { showError('Stel eerst een gratis Gemini API-key in bij Instellingen.'); return; }
   if (aiQuotaExceeded) { renderAiArea(); return; }
   if (!currentPhotos.length) return;
   clearError();
@@ -1158,7 +1251,7 @@ async function handleAnalyze() {
   aiFollowUpRounds = 0;
   renderAiArea();
   try {
-    const { suggestion, conversation } = await analyzeWithGemini(currentPhotos[0], apiKey);
+    const { suggestion, conversation } = await analyzeWithGemini(currentPhotos, apiKey);
     applyAiSuggestion(suggestion);
     if (suggestion.vraag) {
       aiPendingQuestion = suggestion.vraag;
@@ -1221,6 +1314,10 @@ fileInput.addEventListener('change', async (e) => {
   try {
     for (const file of toProcess) {
       const dataUrl = await resizeImageWithLimit(file, PHOTO_MAX_CHARS);
+      if (currentPhotos.includes(dataUrl)) continue;
+      scherpeFoto.set(dataUrl, await resizeImage(file, 1600, 0.85));
+      if (volgendeRol && volgendeRol !== 'Nog een foto') fotoRol.set(dataUrl, volgendeRol);
+      volgendeRol = '';
       currentPhotos.push(dataUrl);
     }
     renderPhotoArea();
@@ -1238,6 +1335,9 @@ function openForm(item) {
   aiPendingQuestion = '';
   aiConversation = null;
   aiFollowUpRounds = 0;
+  aiUitslag = null; fotoRol.clear(); scherpeFoto.clear();
+  document.getElementById('f_groep').innerHTML = `<option value="">Automatisch${item ? ' (' + autoGroep(item) + ')' : ''}</option>` + GROEPEN.map((g) => `<option>${g}</option>`).join('');
+  document.getElementById('f_groep').value = item && GROEPEN.includes(item.groep) ? item.groep : '';
   modalTitle.textContent = item ? 'Vondst bewerken' : 'Nieuwe vondst';
   fieldIds.forEach((id) => {
     const el = document.getElementById(fmtNum(id));
@@ -1263,47 +1363,41 @@ function detailField(label, value) {
 }
 
 let currentDetailItem = null;
-function openDetail(item) {
+let detailReeks = [];
+function openDetail(item, reeks) {
   currentDetailItem = item;
-  const detailBody = document.getElementById('detailBody');
-  document.getElementById('detailTitle').textContent = item.naam || 'Vondst';
+  detailReeks = reeks && reeks.some((i) => i.id === item.id) ? reeks.slice() : [item];
+  const el = (id) => document.getElementById(id);
+  el('detailTitle').textContent = item.naam || 'Vondst';
+  el('d-nr').textContent = item.inventarisnummer || '';
   const photos = getItemPhotos(item);
-  const photoHtml = photos.length
-    ? `<div class="detail-photo-grid">${photos.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}">`).join('')}</div>`
-    : `<p class="detail-field-value">Geen foto</p>`;
-  let waardeText = '';
-  if (item.waardeMin || item.waardeMax) {
-    waardeText = `€ ${item.waardeMin ?? '?'}${item.waardeMax ? ' – € ' + item.waardeMax : ''}`;
-  }
-  const datumText = item.datumToegevoegd ? new Date(item.datumToegevoegd).toLocaleDateString('nl-NL') : '';
-
-  detailBody.innerHTML = `
-    <span class="detail-stamp">${item.inventarisnummer || ''}</span>
-    ${photoHtml}
-    <div class="detail-grid">
-      ${detailField('Categorie', item.categorie)}
-      ${detailField('Merk / maker', item.merkMaker)}
-      ${detailField('Periode', item.periode)}
-      ${detailField('Materiaal', item.materiaal)}
-      ${detailField('Conditie', item.conditie)}
-      ${detailField('Geschatte waarde', waardeText)}
-      ${detailField('Aankoopprijs', item.aankoopprijs ? '€ ' + item.aankoopprijs : '')}
-      ${detailField('Locatie in huis', item.locatie)}
-      <div class="full">${detailField('Notities', item.notities)}</div>
-      <div class="full">${detailField('AI-toelichting', item.toelichting)}</div>
-      <div class="full">${detailField('Toegevoegd op', datumText)}</div>
-    </div>
-  `;
-  document.getElementById('detailEditBtn').onclick = () => {
-    closeDetail();
-    openForm(item);
+  const kies = (n) => {
+    el('d-img').hidden = !photos.length;
+    if (photos.length) { el('d-img').src = foto(photos[n]).url; el('d-img').alt = item.naam || ''; }
+    el('d-strip').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === n));
   };
-  detailOverlay.classList.add('open');
+  el('d-strip').innerHTML = photos.length > 1 ? photos.map((p, i) => `<button type="button" data-foto="${i}" aria-label="Foto ${i + 1}"><img src="${escapeHtml(foto(p).url)}" alt=""></button>`).join('') : '';
+  el('d-strip').onclick = (e) => { const b = e.target.closest('button'); if (b) kies(Number(b.dataset.foto)); };
+  kies(0);
+  el('vorige').hidden = el('volgende').hidden = detailReeks.length < 2;
+  const waarde = (item.waardeMin || item.waardeMax) ? `€ ${item.waardeMin ?? '?'}${item.waardeMax ? ' – € ' + item.waardeMax : ''}` : '';
+  const datum = item.datumToegevoegd ? new Date(item.datumToegevoegd).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const breed = (l, v) => v ? `<div class="full">${detailField(l, v)}</div>` : '';
+  el('detailBody').innerHTML = `<div class="detail-grid">${detailField('Groep', groepVan(item))}${detailField('Categorie', item.categorie)}${detailField('Merk / maker', item.merkMaker)}${detailField('Periode', item.periode)}${detailField('Materiaal', item.materiaal)}${detailField('Conditie', item.conditie)}${detailField('Geschatte waarde', waarde)}${detailField('Aankoopprijs', item.aankoopprijs ? '€ ' + item.aankoopprijs : '')}${detailField('Locatie in huis', item.locatie)}${detailField('Toegevoegd op', datum)}${breed('Notities', item.notities)}${breed('AI-toelichting', item.toelichting)}</div>`;
+  el('detailEditBtn').onclick = () => { closeDetail(); openForm(item); };
+  el('detailDelBtn').onclick = async () => {
+    if (!confirm('Deze vondst definitief verwijderen?')) return;
+    try { await deleteItem(item.id); closeDetail(); } catch (err) { closeDetail(); showGlobalError('Verwijderen is niet gelukt.'); }
+  };
+  if (!detailOverlay.open) detailOverlay.showModal();
+  detailOverlay.scrollTop = 0;
 }
-
-function closeDetail() {
-  detailOverlay.classList.remove('open');
+function stapDetail(d) {
+  if (detailReeks.length < 2) return;
+  const i = detailReeks.findIndex((x) => x.id === currentDetailItem.id);
+  openDetail(detailReeks[(i + d + detailReeks.length) % detailReeks.length], detailReeks);
 }
+function closeDetail() { if (detailOverlay.open) detailOverlay.close(); }
 
 async function loadItems() {
   if (syncMode) return; // items komen binnen via de onSnapshot-listener
@@ -1359,131 +1453,99 @@ async function importLocalItems() {
   }
 }
 
-let categoryFilter = '';
+let groepFilter = '';
+let huidigeTab = 'kast';
+let zichtbaar = [];
 
-function renderCategorySelect() {
-  const counts = {};
-  items.forEach((it) => {
-    const cat = (it.categorie || '').trim();
-    if (!cat) return;
-    counts[cat] = (counts[cat] || 0) + 1;
-  });
-  const cats = Object.keys(counts).sort((a, b) => a.localeCompare(b));
-  const sel = document.getElementById('categorySelect');
-  if (!cats.length) { sel.style.display = 'none'; sel.innerHTML = ''; categoryFilter = ''; return; }
-  sel.style.display = '';
-  if (!cats.includes(categoryFilter)) categoryFilter = '';
-  sel.innerHTML = `<option value="">Alle categorieën (${items.length})</option>` +
-    cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${counts[c]})</option>`).join('');
-  sel.value = categoryFilter;
+function kaart(it) {
+  const photos = getItemPhotos(it);
+  const f = photos.length ? foto(photos[0]) : null;
+  return `<button class="k" type="button" data-view="${escapeHtml(it.id)}">${f ? `<img loading="lazy" src="${escapeHtml(f.url)}" width="${f.w}" height="${f.h}" alt="">` : '<span class="geen">geen foto</span>'}${photos.length > 1 ? `<em>${photos.length} foto's</em>` : ''}<span><b>${escapeHtml(it.naam)}</b>${escapeHtml([it.periode, it.locatie].filter(Boolean).join(' · '))}</span></button>`;
 }
+function kolommen() { return innerWidth < 620 ? 2 : innerWidth < 960 ? 3 : 4; }
 
 function sortItems(list) {
   const mode = document.getElementById('sortSelect').value;
   const copy = list.slice();
-  if (mode === 'naam') {
-    copy.sort((a, b) => (a.naam || '').localeCompare(b.naam || ''));
-  } else if (mode === 'waarde') {
-    copy.sort((a, b) => {
-      const va = (b.waardeMax ?? b.waardeMin ?? 0);
-      const vb = (a.waardeMax ?? a.waardeMin ?? 0);
-      return va - vb;
-    });
-  } else {
-    copy.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
-  }
+  if (mode === 'naam') copy.sort((a, b) => (a.naam || '').localeCompare(b.naam || '', 'nl'));
+  else if (mode === 'waarde') copy.sort((a, b) => (b.waardeMax ?? b.waardeMin ?? 0) - (a.waardeMax ?? a.waardeMin ?? 0));
+  else if (mode === 'oud') copy.sort((a, b) => (decenniumVan(a) || 9999) - (decenniumVan(b) || 9999));
+  else copy.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
   return copy;
 }
 
-function render() {
-  renderCategorySelect();
-  if (typeof openPendingLink === 'function') openPendingLink();
-  checkBackupReminder();
+function renderGroepen() {
+  const t = {};
+  items.forEach((it) => { const g = groepVan(it); t[g] = (t[g] || 0) + 1; });
+  if (groepFilter && !t[groepFilter]) groepFilter = '';
+  const lijst = Object.entries(t).sort((a, b) => (a[0] === 'Overig') - (b[0] === 'Overig') || b[1] - a[1]);
+  document.getElementById('groepen').innerHTML = items.length ? [['', items.length], ...lijst].map(([g, n]) =>
+    `<button type="button" data-g="${escapeHtml(g)}" aria-pressed="${g === groepFilter}">${escapeHtml(g || 'Alles')} <i>${n}</i></button>`).join('') : '';
+}
+
+function renderKast() {
   const q = searchInput.value.trim().toLowerCase();
-  let filtered = items.filter((it) => {
-    if (categoryFilter && (it.categorie || '').trim() !== categoryFilter) return false;
-    if (!q) return true;
-    return [it.naam, it.categorie, it.merkMaker, it.periode, it.locatie]
-      .filter(Boolean).some((v) => v.toLowerCase().includes(q));
+  zichtbaar = sortItems(items.filter((it) => (!groepFilter || groepVan(it) === groepFilter) &&
+    (!q || [it.inventarisnummer, it.naam, it.categorie, groepVan(it), it.merkMaker, it.periode, it.materiaal, it.locatie, it.notities].filter(Boolean).join(' ').toLowerCase().includes(q))));
+  emptyState.style.display = zichtbaar.length ? 'none' : 'block';
+  emptyTitle.textContent = items.length ? 'Niets gevonden.' : 'De schappen zijn nog leeg.';
+  emptyHint.textContent = items.length ? 'Probeer een andere zoekterm.' : 'Voeg je eerste vondst toe met een foto.';
+  const n = kolommen(), hoog = Array(n).fill(0), kol = Array(n).fill('');
+  zichtbaar.forEach((it) => {
+    const i = hoog.indexOf(Math.min(...hoog)), p = getItemPhotos(it), f = p.length ? foto(p[0]) : { w: 2, h: 1 };
+    kol[i] += kaart(it); hoog[i] += f.h / f.w + 0.4;
   });
-  filtered = sortItems(filtered);
+  grid.innerHTML = kol.map((k) => `<div>${k}</div>`).join('');
+}
 
-  document.getElementById('exportBtn').disabled = items.length === 0;
-  document.getElementById('exportPdfBtn').disabled = items.length === 0;
-  document.getElementById('exportInsuranceBtn').disabled = items.length === 0;
+function renderTijd() {
+  const t = {};
+  items.forEach((it) => (t[decenniumVan(it) || 'z'] ??= []).push(it));
+  document.getElementById('v-tijd').innerHTML = Object.keys(t).sort().map((d) =>
+    `<div class="dec"><h2>${d === 'z' ? 'Periode onbekend' : d >= 1920 && d < 2000 ? 'Jaren ' + (d % 100) : 'Vanaf ' + d}<small>${t[d].length} ${t[d].length === 1 ? 'vondst' : 'vondsten'}</small></h2><div class="rij" data-dec="${d}">${t[d].map(kaart).join('')}</div></div>`).join('');
+}
 
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    emptyState.style.display = 'block';
-    if (items.length === 0) {
-      emptyTitle.textContent = 'De schappen zijn nog leeg.';
-      emptyHint.textContent = 'Voeg je eerste vondst toe met een foto.';
-    } else {
-      emptyTitle.textContent = 'Niets gevonden.';
-      emptyHint.textContent = 'Probeer een andere zoekterm.';
-    }
-    return;
-  }
-  emptyState.style.display = 'none';
+function renderDag() {
+  const el = document.getElementById('dag');
+  const metFoto = items.filter((i) => getItemPhotos(i).length).sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0));
+  el.hidden = !metFoto.length;
+  if (!metFoto.length) return;
+  const nu = new Date();
+  const it = metFoto[(Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) / 864e5 * 37) % metFoto.length];
+  el.innerHTML = `<img src="${escapeHtml(foto(getItemPhotos(it)[0]).url)}" alt=""><span>Vondst van vandaag<b>${escapeHtml(it.naam)}</b></span>`;
+  el.onclick = () => openDetail(it, items);
+}
 
-  grid.innerHTML = filtered.map((it) => {
-    const photos = getItemPhotos(it);
-    const photoHtml = photos.length
-      ? `<img src="${photos[0]}" alt="${escapeHtml(it.naam)}">`
-      : `<div class="photo-placeholder">geen foto</div>`;
-    const countBadge = photos.length > 1 ? `<span class="photo-count-badge">📷 ${photos.length}</span>` : '';
-    const locHtml = it.locatie ? `<p class="loc">${escapeHtml(it.locatie)}</p>` : '';
-    const catHtml = it.categorie ? `<span class="tag">${escapeHtml(it.categorie)}</span>` : '';
-    return `
-      <div class="card" data-view="${it.id}">
-        <div class="photo-wrap">
-          ${photoHtml}
-          <span class="stamp mono">${it.inventarisnummer}</span>
-          ${countBadge}
-        </div>
-        <div class="card-body">
-          <h3 class="serif">${escapeHtml(it.naam)}</h3>
-          ${catHtml}
-          ${locHtml}
-          <div class="card-actions">
-            <button class="btn-outline" data-edit="${it.id}">Bewerken</button>
-            <button class="btn-outline danger" data-delete="${it.id}">Verwijder</button>
-          </div>
-        </div>
-      </div>`;
-  }).join('');
-
-  grid.querySelectorAll('[data-view]').forEach((card) => {
-    card.style.cursor = 'pointer';
-    card.onclick = (e) => {
-      if (e.target.closest('[data-edit]') || e.target.closest('[data-delete]')) return;
-      const item = items.find((i) => i.id === card.dataset.view);
-      if (item) openDetail(item);
-    };
-  });
-
-  grid.querySelectorAll('[data-edit]').forEach((btn) => {
-    btn.onclick = () => {
-      const item = items.find((i) => i.id === btn.dataset.edit);
-      if (item) openForm(item);
-    };
-  });
-  grid.querySelectorAll('[data-delete]').forEach((btn) => {
-    btn.onclick = async () => {
-      if (!confirm('Deze vondst definitief verwijderen?')) return;
-      try {
-        await deleteItem(btn.dataset.delete);
-      } catch (err) {
-        showGlobalError('Verwijderen is niet gelukt.');
-      }
-    };
-  });
+// Opdracht vanuit de verzamelapp: #nieuw opent het invulscherm, #zoek=... zoekt een item op.
+let opdracht = '';
+function leesOpdracht() {
+  if (location.hash !== '#nieuw' && !location.hash.startsWith('#zoek=')) return;
+  opdracht = location.hash;
+  history.replaceState(null, '', location.pathname);
+}
+leesOpdracht();
+addEventListener('hashchange', () => { leesOpdracht(); doeOpdracht(); });
+function doeOpdracht() {
+  if (!opdracht || !syncMode || !items.length) return; // eerst de verzameling laden, dan klopt ook de nummering
+  const o = opdracht; opdracht = '';
+  if (o === '#nieuw') { openForm(null); return; }
+  searchInput.value = decodeURIComponent(o.slice(6));
+  renderKast();
+  if (zichtbaar.length === 1) openDetail(zichtbaar[0], zichtbaar);
+}
+function render() {
+  ruimFotosOp();
+  if (typeof openPendingLink === 'function') openPendingLink();
+  setTimeout(doeOpdracht, 0);
+  checkBackupReminder();
+  document.getElementById('telling').textContent = items.length ? `${items.length} ${items.length === 1 ? 'vondst' : 'vondsten'}` : '';
+  ['exportBtn', 'exportPdfBtn', 'exportInsuranceBtn'].forEach((id) => { document.getElementById(id).disabled = !items.length; });
+  renderDag(); renderGroepen(); renderKast();
+  if (huidigeTab === 'tijd') renderTijd();
 }
 
 function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str || '';
-  return div.innerHTML;
+  return String(str ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 }
 
 async function handleSave() {
@@ -1497,11 +1559,13 @@ async function handleSave() {
   const volgnummer = existing ? existing.volgnummer : (Math.max(0, ...items.map((i) => i.volgnummer || 0)) + 1);
 
   const item = {
+    ...(existing || {}),
     id,
     volgnummer,
     inventarisnummer: existing ? existing.inventarisnummer : formatInventoryNumber(volgnummer),
     photos: currentPhotos.slice(),
     naam,
+    groep: document.getElementById('f_groep').value,
     categorie: document.getElementById('f_categorie').value.trim(),
     merkMaker: document.getElementById('f_merkMaker').value.trim(),
     periode: document.getElementById('f_periode').value.trim(),
@@ -1557,6 +1621,7 @@ async function handleExport() {
       { header: 'Notities', key: 'notities', width: 32 },
       { header: 'AI-toelichting', key: 'toelichting', width: 32 },
       { header: 'Datum toegevoegd', key: 'datum', width: 14 },
+      { header: 'Groep', key: 'groep', width: 16 },
     ];
     sheet.getRow(1).font = { bold: true };
 
@@ -1565,6 +1630,7 @@ async function handleExport() {
       sheet.addRow({
         inventarisnummer: it.inventarisnummer,
         foto: '',
+        groep: groepVan(it),
         naam: it.naam,
         categorie: it.categorie,
         merkMaker: it.merkMaker,
@@ -1678,6 +1744,7 @@ async function handleExportPdf() {
 
       const waardeText = (it.waardeMin || it.waardeMax) ? `€ ${it.waardeMin ?? '?'}${it.waardeMax ? ' – € ' + it.waardeMax : ''}` : '';
       const fields = [
+        ['Groep', groepVan(it)],
         ['Categorie', it.categorie],
         ['Merk / maker', it.merkMaker],
         ['Periode', it.periode],
@@ -1879,12 +1946,26 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.dropdown-wrap')) closeAllMenus();
 });
 
-searchInput.addEventListener('input', render);
-document.getElementById('sortSelect').addEventListener('change', render);
-document.getElementById('categorySelect').addEventListener('change', () => {
-  categoryFilter = document.getElementById('categorySelect').value;
-  render();
-});
+document.getElementById('groepen').onclick = (e) => { const b = e.target.closest('button'); if (b) { groepFilter = b.dataset.g; document.querySelectorAll('#groepen button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderKast(); } };
+searchInput.addEventListener('input', renderKast);
+document.getElementById('sortSelect').addEventListener('change', renderKast);
+grid.onclick = (e) => { const b = e.target.closest('[data-view]'); const it = b && items.find((i) => i.id === b.dataset.view); if (it) openDetail(it, zichtbaar); };
+document.getElementById('v-tijd').onclick = (e) => { const b = e.target.closest('[data-view]'); const it = b && items.find((i) => i.id === b.dataset.view); if (it) openDetail(it, items.filter((i) => decenniumVan(i) === decenniumVan(it))); };
+document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => {
+  huidigeTab = b.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach((x) => x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+  document.getElementById('v-kast').hidden = huidigeTab !== 'kast'; document.getElementById('v-tijd').hidden = huidigeTab !== 'tijd';
+  if (huidigeTab === 'tijd') renderTijd();
+  const kop = document.querySelector('.kop').offsetHeight; if (scrollY > kop) scrollTo(0, kop);
+}; });
+let vorigeKolommen = kolommen();
+addEventListener('resize', () => { if (kolommen() !== vorigeKolommen) { vorigeKolommen = kolommen(); renderKast(); } });
+document.getElementById('vorige').onclick = () => stapDetail(-1);
+document.getElementById('volgende').onclick = () => stapDetail(1);
+detailOverlay.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') stapDetail(-1); if (e.key === 'ArrowRight') stapDetail(1); });
+let veegX = 0, veegY = 0;
+document.getElementById('d-foto').addEventListener('touchstart', (e) => { veegX = e.touches[0].clientX; veegY = e.touches[0].clientY; }, { passive: true });
+document.getElementById('d-foto').addEventListener('touchend', (e) => { const t = e.changedTouches[0], dx = t.clientX - veegX; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - veegY)) stapDetail(dx < 0 ? 1 : -1); });
 overlay.addEventListener('click', (e) => { if (e.target === overlay) closeForm(); });
 
 document.getElementById('closeDetail').onclick = closeDetail;
@@ -1943,7 +2024,7 @@ function renderBatchList() {
           <input type="number" placeholder="Waarde vanaf (€)" value="${b.waardeMin}" data-batch-field="waardeMin" data-batch-idx="${idx}">
           <input type="number" placeholder="Waarde tot (€)" value="${b.waardeMax}" data-batch-field="waardeMax" data-batch-idx="${idx}">
         </div>
-        ${b.error ? `<p class="batch-card-err">${b.error}</p>` : ''}
+        ${b.error ? `<p class="batch-card-err">${escapeHtml(b.error)}</p>` : ''}
       </div>
       <button class="batch-card-remove" type="button" data-batch-remove="${idx}" aria-label="Verwijder">✕</button>
     </div>
@@ -1987,7 +2068,7 @@ batchFileInput.addEventListener('change', async (e) => {
 
 async function analyzeAllBatch() {
   const apiKey = getApiKey();
-  if (!apiKey) { showBatchError('Stel eerst een gratis Gemini API-key in via het ⚙-icoon rechtsboven.'); return; }
+  if (!apiKey) { showBatchError('Stel eerst een gratis Gemini API-key in bij Instellingen.'); return; }
   if (aiQuotaExceeded) { showBatchError('Dagelijkse AI-limiet bereikt — morgen weer beschikbaar. Vul de items voor nu handmatig aan.'); return; }
   clearBatchError();
   const analyzeBtn = document.getElementById('batchAnalyzeAllBtn');
@@ -2003,6 +2084,7 @@ async function analyzeAllBatch() {
       const { suggestion: s } = await analyzeWithGemini(b.photoData, apiKey);
       b.naam = s.naam || '';
       b.categorie = s.categorie || '';
+      b.extra = { groep: s.groep || '', periode: s.periode || '', materiaal: s.materiaal || '', conditie: s.conditie || '', toelichting: s.toelichting || '' };
       b.merkMaker = s.merkMaker || '';
       b.waardeMin = s.waardeMin ?? '';
       b.waardeMax = s.waardeMax ?? '';
@@ -2047,12 +2129,14 @@ async function saveBatchAll() {
         periode: '',
         materiaal: '',
         conditie: '',
+        groep: '',
         waardeMin: b.waardeMin === '' ? null : Number(b.waardeMin),
         waardeMax: b.waardeMax === '' ? null : Number(b.waardeMax),
         aankoopprijs: null,
         locatie: '',
         notities: '',
         toelichting: '',
+        ...(b.extra || {}),
         datumToegevoegd: new Date().toISOString(),
       };
       await saveItem(item);
@@ -2134,7 +2218,11 @@ document.getElementById('saveSettings').onclick = () => {
   }
   try {
     const parsed = parseFirebaseConfig(rawConfig);
+    const zelfde = JSON.stringify(parsed) === localStorage.getItem(FIREBASE_CONFIG_STORAGE);
     localStorage.setItem(FIREBASE_CONFIG_STORAGE, JSON.stringify(parsed));
+    closeSettings();
+    if (zelfde && syncMode) { renderAiArea(); return; } // verbinding loopt al
+    if (zelfde && document.querySelector('.lgEmail')) return; // wacht nog op inloggen
     syncStatus.style.color = 'var(--forest-mid)';
     syncStatus.textContent = 'Instellingen bewaard, synchronisatie wordt gestart…';
     renderAiArea();
@@ -2148,7 +2236,8 @@ settingsOverlay.addEventListener('click', (e) => { if (e.target === settingsOver
 
 // ---------- QR-stickers + directe link naar een vondst ----------
 function appBaseUrl() {
-  return location.origin + location.pathname;
+  // Stickers wijzen altijd naar het vaste adres, ook vanuit de proefmap /nieuw/.
+  return location.origin + location.pathname.replace(/nieuw\/(index\.html)?$/, '');
 }
 function itemLink(item) {
   return appBaseUrl() + '#vondst=' + encodeURIComponent(item.id);
@@ -2184,7 +2273,7 @@ function qrCandidates() {
   if (qrItemsOverride) return qrItemsOverride;
   const sorted = items.slice().sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0));
   if (scope === '__all') return sorted;
-  return sorted.filter((it) => (it.categorie || '').trim() === scope);
+  return sorted.filter((it) => groepVan(it) === scope);
 }
 
 function updateQrInfo() {
@@ -2208,11 +2297,8 @@ function openQrDialog(singleItem) {
     scope.disabled = true;
   } else {
     scope.disabled = false;
-    const cats = [...new Set(items.map((i) => (i.categorie || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'nl'));
     scope.innerHTML = `<option value="__all">Alle vondsten (${items.length})</option>` +
-      cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${items.filter((i) => (i.categorie || '').trim() === c).length})</option>`).join('');
-    const vinyl = cats.find((c) => /vinyl|lp|plaat|platen|elpee|single/i.test(c));
-    if (vinyl) scope.value = vinyl;
+      GROEPEN.map((g) => [g, items.filter((i) => groepVan(i) === g).length]).filter((x) => x[1]).map(([g, n]) => `<option value="${g}">${g} (${n})</option>`).join('');
   }
   updateQrInfo();
   qrOverlay.classList.add('open');
