@@ -502,6 +502,7 @@ main{max-width:1240px;padding:20px max(16px,4vw) 60px}
 @media(max-width:420px){.tabs button{padding:0 9px;font-size:15px}}
 @media(min-width:760px){#d-in{grid-template:1fr/1.3fr 1fr;height:100%}#d-foto{height:100%}#d-t{overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center}}
 .terug{display:inline-flex;align-items:center;min-height:44px;color:#e6c78f;text-decoration:none;font-weight:600;font-size:16px}
+.laadt{background:var(--cream);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:16px}.laadt i{display:block;height:5px;border-radius:3px;margin-top:10px;background:var(--line);overflow:hidden}.laadt i::after{content:"";display:block;width:35%;height:100%;border-radius:3px;background:#C6954A;animation:laadt 1.4s ease-in-out infinite alternate}@keyframes laadt{from{transform:translateX(0)}to{transform:translateX(186%)}}@media(prefers-reduced-motion:reduce){.laadt i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -531,6 +532,7 @@ main{max-width:1240px;padding:20px max(16px,4vw) 60px}
     <div class="dropdown-menu" id="addMenu"><button type="button" id="addBtn">Nieuwe vondst</button><button type="button" id="batchAddBtn">Batch toevoegen</button></div></div></div></nav>
 
 <main>
+  <div class="laadt" id="laadt" role="status" hidden><span id="laadtTekst"></span><i></i></div>
   <div id="globalError" class="error-box" style="max-width:600px;margin-bottom:16px;"></div>
   <div id="backupBanner" class="error-box" style="max-width:600px;margin-bottom:16px;background:rgba(184,135,59,0.12);border-color:rgba(184,135,59,0.35);color:var(--brass-dark);display:none;align-items:center;justify-content:space-between;gap:10px;">
     <span id="backupBannerText"></span>
@@ -953,7 +955,7 @@ function clearGlobalError() {
 }
 
 function updateSyncBadge() {
-  syncBadge.textContent = syncMode ? '● gesynchroniseerd' : '';
+  syncBadge.textContent = syncMode && geladen ? '● gesynchroniseerd' : '';
 }
 
 // ---- Inloggen (alleen Tom mag lezen en schrijven) ----
@@ -1024,21 +1026,16 @@ async function initSync() {
     syncMode = true;
     updateSyncBadge();
     clearGlobalError();
-    unsubscribeSnapshot = firestoreDb.collection('vondsten').onSnapshot(
-      (snapshot) => {
-        clearGlobalError();
-        items = snapshot.docs.map((d) => d.data());
-        items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
-        render();
-      },
-      (err) => {
-        showGlobalError('Synchroniseren lukt niet (' + (err && err.code ? err.code : 'onbekende fout') + '). Controleer de databaseregels bij instellingen.');
-      }
-    );
+    toonLaden();
+    unsubscribeSnapshot = firestoreDb.collection('vondsten').onSnapshot({ includeMetadataChanges: true }, bijSnapshot, (err) => {
+      laadFout = true; toonLaden();
+      showGlobalError('Synchroniseren lukt niet (' + (err && err.code ? err.code : 'onbekende fout') + '). Sluit de app en open hem opnieuw.');
+    });
+    haalNieuwste();
   } catch (e) {
     syncMode = false;
     updateSyncBadge();
-    showGlobalError('Verbinden met Firebase mislukt: ' + (e && e.message ? e.message : String(e)));
+    laadFout = true; showGlobalError('Verbinden met Firebase mislukt: ' + (e && e.message ? e.message : String(e)));
     loadItems();
   }
 }
@@ -1517,6 +1514,36 @@ function renderDag() {
 }
 
 // Opdracht vanuit de verzamelapp: #nieuw opent het invulscherm, #zoek=... zoekt een item op.
+let geladen = false;   // pas waar als alles van de server binnen is
+let laadFout = false;
+let traag = false;
+setTimeout(() => { traag = true; toonLaden(); }, 45000);
+function toonLaden() {
+  const bezig = !!getFirebaseConfig() && !geladen && !laadFout;
+  document.getElementById('laadt').hidden = !bezig;
+  document.getElementById('laadtTekst').textContent = (items.length ? `De nieuwste vondsten staan er al, de rest wordt nog geladen.` : 'Je vondsten worden geladen.') + (opdracht === '#nieuw' ? ' Het invulscherm opent vanzelf.' : traag ? ' Het duurt langer dan normaal. Heb je goed bereik?' : ' De eerste keer op een apparaat kan dit even duren.');
+  document.getElementById('emptyState').hidden = bezig && !items.length;
+  if (bezig) document.getElementById('telling').textContent = '';
+  updateSyncBadge();
+}
+function verwerk(docs, compleet) {
+  geladen = geladen || compleet;
+  items = docs.map((d) => d.data()); items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
+  render();
+}
+// Haalt alvast de 24 nieuwste op, zodat je niet op alle foto's hoeft te wachten.
+function haalNieuwste() {
+  firestoreDb.collection('vondsten').orderBy('volgnummer', 'desc').limit(24).get()
+    .then((r) => { if (!geladen && r.docs.length > items.length) verwerk(r.docs, false); })
+    .catch(() => {});
+}
+function bijSnapshot(snapshot) {
+  clearGlobalError();
+  const compleet = !snapshot.metadata.fromCache || !navigator.onLine;
+  if (!compleet && !geladen && snapshot.docs.length < items.length) return;
+  if (geladen && !snapshot.docChanges().length) return;
+  verwerk(snapshot.docs, compleet);
+}
 let opdracht = '';
 function leesOpdracht() {
   if (location.hash !== '#nieuw' && !location.hash.startsWith('#zoek=')) return;
@@ -1526,7 +1553,7 @@ function leesOpdracht() {
 leesOpdracht();
 addEventListener('hashchange', () => { leesOpdracht(); doeOpdracht(); });
 function doeOpdracht() {
-  if (!opdracht || !syncMode || !items.length) return; // eerst de verzameling laden, dan klopt ook de nummering
+  if (!opdracht || !syncMode || !geladen) { toonLaden(); return; } // eerst de verzameling laden, dan klopt ook de nummering
   const o = opdracht; opdracht = '';
   if (o === '#nieuw') { openForm(null); return; }
   searchInput.value = decodeURIComponent(o.slice(6));
@@ -1536,10 +1563,10 @@ function doeOpdracht() {
 function render() {
   ruimFotosOp();
   if (typeof openPendingLink === 'function') openPendingLink();
-  setTimeout(doeOpdracht, 0);
-  checkBackupReminder();
+  setTimeout(() => { toonLaden(); doeOpdracht(); }, 0);
+  if (!syncMode || geladen) checkBackupReminder();
   document.getElementById('telling').textContent = items.length ? `${items.length} ${items.length === 1 ? 'vondst' : 'vondsten'}` : '';
-  ['exportBtn', 'exportPdfBtn', 'exportInsuranceBtn'].forEach((id) => { document.getElementById(id).disabled = !items.length; });
+  ['exportBtn', 'exportPdfBtn', 'exportInsuranceBtn'].forEach((id) => { document.getElementById(id).disabled = !items.length || (syncMode && !geladen); });
   renderDag(); renderGroepen(); renderKast();
   if (huidigeTab === 'tijd') renderTijd();
 }
@@ -1923,7 +1950,7 @@ document.getElementById('backupBannerDismissBtn').onclick = () => {
 };
 
 // ---------- Events ----------
-document.getElementById('addBtn').onclick = () => { closeAllMenus(); openForm(null); };
+document.getElementById('addBtn').onclick = () => { closeAllMenus(); if (syncMode && !geladen) { opdracht = '#nieuw'; toonLaden(); return; } openForm(null); };
 document.getElementById('closeModal').onclick = closeForm;
 document.getElementById('cancelBtn').onclick = closeForm;
 document.getElementById('saveBtn').onclick = handleSave;
@@ -2107,6 +2134,7 @@ async function analyzeAllBatch() {
 }
 
 async function saveBatchAll() {
+  if (syncMode && !geladen) { alert('Je vondsten worden nog geladen. Probeer het zo nog eens.'); return; }
   clearBatchError();
   const toSave = batchItems.filter((b) => b.naam.trim());
   const skipped = batchItems.length - toSave.length;
