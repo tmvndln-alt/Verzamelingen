@@ -1,5 +1,5 @@
 // Bewaart de app zelf zodat hij ook zonder internet opent (de AI heeft wel internet nodig).
-const NAAM = 'vondsten-v3';
+const NAAM = 'vondsten-v4';
 const BESTANDEN = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(NAAM).then(c => c.addAll(BESTANDEN))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== NAAM).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

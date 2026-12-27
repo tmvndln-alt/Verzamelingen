@@ -500,7 +500,7 @@ async function storageInfo(){
 
 /* ---------- start ---------- */
 (async()=>{
-  try{ await openDB(); }catch(e){ document.body.innerHTML='<p style="padding:20px">Opslaan lukt niet in deze browser. Gebruik Safari (iPhone) of Chrome (Android), niet een privé-venster.</p>'; return; }
+  try{ await openDB(); }catch(e){ document.body.innerHTML='<p style="padding:20px">Opslaan lukt niet in deze browser. Gebruik Safari, niet een privé-venster.</p>'; return; }
   if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
   await render();
 })();
@@ -514,8 +514,7 @@ async function storageInfo(){
 <details open><summary>Stap voor stap: van nul naar je eerste vondst</summary>
 <ol>
 <li><b>Zet de app op je beginscherm.</b>
-  <ul><li><b>iPhone:</b> open de link in <b>Safari</b>. Tik op de deel-knop (vierkantje met pijl) en kies <b>Zet op beginscherm</b>. Zie je een schakelaar voor openen als webapp, zet die dan <b>aan</b>.</li>
-  <li><b>Android:</b> open de link in <b>Chrome</b>. Tik op de drie puntjes en kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</li></ul></li>
+   Open de link in <b>Safari</b>. Tik op de deel-knop (vierkantje met pijl) en kies <b>Zet op beginscherm</b>. Zie je een schakelaar voor openen als webapp, zet die dan <b>aan</b>.</li>
 <li><b>Sluit de browser en open de app via het nieuwe icoontje.</b> Doe vanaf nu alles daar. De app en de browser bewaren hun gegevens namelijk apart.</li>
 <li><b>Maak een Google-sleutel</b> (deel A) en <b>koop een klein tegoed</b> (deel B).</li>
 <li>Ga in de app naar <b>Instellingen</b> en plak de sleutel. Tik op <b>Sleutel bewaren</b> en dan op <b>Sleutel testen</b>. Je moet "De sleutel werkt!" zien.</li>
