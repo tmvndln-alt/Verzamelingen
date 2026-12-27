@@ -6,12 +6,13 @@
 <title>Mijn Vondsten</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#2f5d50">
+<meta name="theme-color" content="#1B2A1E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mute:#6b6b6b;--line:#e0dcd2;--main:#2f5d50;--mainink:#fff;--warn:#b45309;--bad:#b91c1c;--ok:#2f7d4f}
-@media (prefers-color-scheme:dark){:root{--bg:#161a18;--card:#1f2523;--ink:#ece9e2;--mute:#9aa39e;--line:#33403b;--main:#5fa88f;--mainink:#10231c;--warn:#f0a85a;--bad:#f08080;--ok:#7fd0a0}}
+:root{color-scheme:light dark;--bg:#EFE7D2;--card:#FBF7EC;--ink:#1B2A1E;--mute:#5b5a45;--line:#D3C6A4;--main:#1B2A1E;--mainink:#F5EEDC;--link:#6b5526;--warn:#8a5a12;--bad:#8f3325;--ok:#2f5b34;--bos:#1B2A1E;--messing:#C6954A}
+@media (prefers-color-scheme:dark){:root{--bg:#141d16;--card:#1f2b22;--ink:#f0e8d4;--mute:#b9b49c;--line:#36463a;--main:#f0e8d4;--mainink:#1B2A1E;--link:#d3bd8f;--warn:#e6b45f;--bad:#eb9a86;--ok:#9cc79f}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 #main{padding:14px 14px 110px;max-width:760px;margin:0 auto}
@@ -46,18 +47,37 @@ nav button span{font-size:1.4rem;line-height:1}nav button.on{color:var(--main)}
 .help ol,.help ul{padding-left:1.3rem;margin:.3rem 0}.help li{margin:.35rem 0}.help details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .8rem;margin:.6rem 0}.help summary{font-weight:700;cursor:pointer;padding:.3rem 0}
 .val{font-size:1.15rem;font-weight:700}
 .spin{display:inline-block;width:1em;height:1em;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-.15em}@keyframes s{to{transform:rotate(360deg)}}
+/* vormgeving */
+html,body{font-family:'Work Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3,.item .t,.val{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+[hidden]{display:none!important}header.kop{background:var(--bos);color:#F5EEDC;padding:calc(18px + env(safe-area-inset-top)) 16px 18px}header.kop>div{max-width:732px;margin:auto}.kop b{display:block;font:600 32px/1.1 Fraunces,Georgia,serif}.kop span{color:#d6cdb2;font-size:15px}
+#main{padding-top:18px}h1{font-size:1.65rem}
+button,.btn{border-radius:8px;border:1px solid transparent}button.sec,.btn.sec{border:1px solid var(--messing);color:var(--ink)}button.danger{border-width:1px}
+[data-act=save-ai],[data-act=ai],[data-act=queue],[data-act=answer]{background:var(--messing)!important;color:#1B2A1E!important}
+input,textarea,select{border-width:1px;border-radius:8px}label{font-size:.9rem}
+.card{border:0;border-radius:10px;padding:14px 16px}.warn,.bad,.good{border-left:0}.card.warn{box-shadow:inset 0 0 0 1.5px var(--messing)}
+#raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}@media(min-width:620px){#raster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#raster .item{display:block;padding:0;margin:0;overflow:hidden}#raster .item img,#raster .item .ph{width:100%;height:auto;aspect-ratio:1;border-radius:0;display:block}#raster .item>div:last-child{padding:10px 12px 12px}
+.item .t{font-size:1rem;margin:5px 0 3px;overflow-wrap:break-word;hyphens:auto}.nr{color:var(--link);font-size:.9rem}h1 .nr{font-size:1.5rem}
+.chip{border:0;font-size:.8rem;font-weight:600;padding:.15rem .6rem;margin-left:0;font-family:'Work Sans',sans-serif}.chip.wacht{background:#e3dcc8;color:#4a4330}.chip.vragen{background:#f0d9a8;color:#533807}.chip.klaar{background:#d6e2c4;color:#1f3a1c}
+.big{border-radius:10px;background:#101a12}.thumbs img{border:0}.thumbs .x{background:#101a12d9}
+nav{background:var(--bos);border:0}nav button{color:#d6cdb2;border:0;border-top:3px solid transparent;border-radius:0;font-size:.85rem;padding:.6rem .2rem}nav button.on{color:#fff;border-top-color:var(--messing)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#banner{background:var(--messing);color:#1B2A1E;padding-top:calc(.6rem + env(safe-area-inset-top))}#toast{background:#101a12;border-radius:8px}
+.help details{border:0;border-radius:10px;padding:.6rem 1rem}.help summary{font:600 1.1rem/1.3 Fraunces,Georgia,serif}
+:focus-visible{outline:3px solid var(--messing);outline-offset:2px}@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 </style>
 </head>
 <body>
 <div id="banner"></div>
+<header class="kop"><div><b>Mijn Vondsten</b><span id="koptel"></span></div></header>
 <div id="main"></div>
 <div id="toast"></div>
 <div id="zoom"><img alt=""></div>
 <nav id="nav">
-  <button data-go="list"><span>📦</span>Vondsten</button>
-  <button data-go="new"><span>📷</span>Nieuw</button>
-  <button data-go="settings"><span>⚙️</span>Instellingen</button>
-  <button data-go="help"><span>❓</span>Hulp</button>
+  <button data-go="list"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Vondsten</button>
+  <button data-go="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.5L9 5h6l1.500 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13.200" r="3.500"/></svg>Nieuw</button>
+  <button data-go="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg>Instellingen</button>
+  <button data-go="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.1"/></svg>Hulp</button>
 </nav>
 
 <script>
@@ -230,6 +250,7 @@ const chip = s => `<span class="chip ${s}">${{wacht:'wacht op AI',vragen:'vragen
 const waarde = f => (f.waarde_min==null&&f.waarde_max==null) ? '–' : (f.waarde_min===f.waarde_max ? eur(f.waarde_min) : eur(f.waarde_min)+' – '+eur(f.waarde_max));
 
 async function render(){
+  document.querySelector('header.kop').hidden = view!=='list';
   urls.forEach(u=>URL.revokeObjectURL(u)); urls=[];
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.go===view || (view==='detail'&&b.dataset.go==='list')));
   const m = $('#main');
@@ -254,21 +275,20 @@ async function vList(){
   const som = all.reduce((s,f)=>s+((f.waarde_min!=null&&f.waarde_max!=null)?(f.waarde_min+f.waarde_max)/2:0),0);
   const dagen = LS.get('vk_lastbackup') ? Math.floor((Date.now()-(+LS.get('vk_lastbackup')))/864e5) : null;
   const changes = +LS.get('vk_changes')||0;
+  $('#koptel').textContent = all.length ? `${all.length} ${all.length===1?'vondst':'vondsten'}, samen ongeveer ${eur(som)}` : 'Fotografeer, herken en bewaar';
   let nudge='';
   if(all.length && ((dagen===null) || (dagen>=14 && changes>0) || changes>=30))
     nudge = `<div class="card warn"><b>Maak een back-up</b><p class="mute">${dagen===null?'Je hebt nog nooit een back-up gemaakt.':`Laatste back-up: ${dagen} dagen geleden.`} Gaat je telefoon kapot of wist je per ongeluk de browsergegevens, dan zijn je vondsten weg.</p><button data-act="goto-settings">Naar back-up</button></div>`;
-  if(!all.length) return `<h1>Mijn vondsten</h1>${appHint()}<div class="card"><p>Nog niets opgeslagen.</p><p>Tik hieronder op <b>📷 Nieuw</b> om je eerste vondst te fotograferen.</p>${LS.get('vk_key')?'':'<p><b>Eerst nodig:</b> een Google-sleutel voor de AI. Zie <b>❓ Hulp</b>.</p>'}</div>`;
-  return `<h1>Mijn vondsten</h1>
-  <p class="mute">${all.length} vondst(en) · geschatte totaalwaarde ongeveer <b>${eur(som)}</b></p>
-  ${nudge}
-  ${wachtend?`<div class="card good"><b>${wachtend} vondst(en) wachten op de AI</b><div class="row"><button data-act="queue">🤖 Laat AI alles bekijken</button></div></div>`:''}
+  if(!all.length) return `${appHint()}<div class="card"><p>Nog niets opgeslagen.</p><p>Tik hieronder op <b>Nieuw</b> om je eerste vondst te fotograferen.</p>${LS.get('vk_key')?'':'<p><b>Eerst nodig:</b> een Google-sleutel voor de AI. Zie <b>Hulp</b>.</p>'}</div>`;
+  return `${nudge}
+  ${wachtend?`<div class="card good"><b>${wachtend} vondst(en) wachten op de AI</b><div class="row"><button data-act="queue">Laat AI alles bekijken</button></div></div>`:''}
   <div class="row"><input id="q" type="search" placeholder="Zoeken…" value="${esc(search)}"><select id="flt">
     ${['alles','wacht','vragen','klaar'].map(x=>`<option value="${x}" ${x===filter?'selected':''}>${{alles:'Alles',wacht:'Wacht op AI',vragen:'Vragen open',klaar:'Klaar'}[x]}</option>`).join('')}</select></div>
-  ${list.map(f=>`<div class="card item" data-open="${f.id}">
+  <div id="raster">${list.map(f=>`<div class="card item" data-open="${f.id}">
     ${f.photos[0]?`<img src="${url(f.photos[0])}" alt="">`:'<div class="ph"></div>'}
     <div><div><span class="nr">${nrTxt(f.id)}</span> ${chip(f.status)}</div>
     <div class="t">${esc(f.naam||'Nog niet bekeken door AI')}</div>
-    <div class="mute">${f.categorie?esc(f.categorie)+' · ':''}${waarde(f)}</div></div></div>`).join('') || '<p class="mute">Niets gevonden met dit filter.</p>'}`;
+    <div class="mute">${f.categorie?esc(f.categorie)+' · ':''}${waarde(f)}</div></div></div>`).join('') || '<p class="mute">Niets gevonden met dit filter.</p>'}</div>`;
 }
 
 function vNew(){
@@ -276,16 +296,16 @@ function vNew(){
   <p class="mute">Maak 1 tot 4 foto's van hetzelfde voorwerp: voorkant, achterkant, onderkant, een stempel of opschrift.</p>
   <div class="thumbs">${draft.photos.map((b,i)=>`<div class="th"><img src="${url(b)}" alt=""><button class="x" data-del-draft="${i}">✕</button></div>`).join('')}</div>
   <div class="row">
-    <button data-act="cam" ${draft.photos.length>=4?'disabled':''}>📷 Foto maken</button>
-    <button class="sec" data-act="gal" ${draft.photos.length>=4?'disabled':''}>🖼️ Uit galerij</button>
+    <button data-act="cam" ${draft.photos.length>=4?'disabled':''}>Foto maken</button>
+    <button class="sec" data-act="gal" ${draft.photos.length>=4?'disabled':''}>Uit galerij</button>
   </div>
   <input id="fcam" type="file" accept="image/*" capture="environment" hidden>
   <input id="fgal" type="file" accept="image/*" multiple hidden>
   <label for="dnote">Eigen opmerking (mag leeg): waar gevonden, afmeting, wat je al weet</label>
   <textarea id="dnote">${esc(draft.note)}</textarea>
   <div class="row">
-    <button data-act="save-next" ${draft.photos.length?'':'disabled'}>💾 Opslaan, volgende vondst</button>
-    <button class="sec" data-act="save-ai" ${draft.photos.length?'':'disabled'}>🤖 Opslaan en nu laten bekijken</button>
+    <button data-act="save-next" ${draft.photos.length?'':'disabled'}>Opslaan, volgende vondst</button>
+    <button class="sec" data-act="save-ai" ${draft.photos.length?'':'disabled'}>Opslaan en nu laten bekijken</button>
   </div>
   <p class="mute">Tip bij veel vondsten: kies steeds “Opslaan, volgende vondst”. Later laat je de AI ze allemaal in één keer bekijken (op het scherm Vondsten).</p>`;
 }
@@ -300,7 +320,7 @@ async function vDetail(){
   <div class="thumbs">${f.photos.map((b,i)=>`<div class="th"><img src="${url(b)}" data-zoom alt="">${f.photos.length>1?`<button class="x" data-del-photo="${i}">✕</button>`:''}</div>`).join('')}
     ${f.photos.length<4?`<div class="th"><button class="sec" data-act="addphoto" style="width:84px;height:84px">+ foto</button></div>`:''}</div>
   <input id="fadd" type="file" accept="image/*" capture="environment" hidden>
-  <div class="row"><button data-act="ai">${f.status==='wacht'?'🤖 Laat AI kijken':'🤖 Opnieuw laten kijken'}</button></div>
+  <div class="row"><button data-act="ai">${f.status==='wacht'?'Laat AI kijken':'Opnieuw laten kijken'}</button></div>
   ${f.status==='klaar'||f.status==='vragen'?`<div class="card"><div class="mute">Geschatte waarde (tweedehands)</div><div class="val">${waarde(f)}</div>
     <div class="mute">Zekerheid AI: ${esc(f.zekerheid||'?')}</div>${f.waarde_toelichting?`<p class="mute">${esc(f.waarde_toelichting)}</p>`:''}
     <p class="mute">Dit is een schatting van een computer, geen taxatie. Laat iets dat veel waard lijkt altijd door een kenner beoordelen.</p></div>`:''}
@@ -315,21 +335,21 @@ async function vDetail(){
   <div class="row"><div><label>Waarde van (€)</label><input data-f="waarde_min" inputmode="numeric" value="${f.waarde_min??''}"></div><div><label>Waarde tot (€)</label><input data-f="waarde_max" inputmode="numeric" value="${f.waarde_max??''}"></div></div>
   <label>Eigen opmerking</label><textarea data-f="note">${esc(f.note)}</textarea>
   <p class="mute">Wijzigingen worden meteen bewaard. Laat je de AI opnieuw kijken, dan worden de velden hierboven opnieuw ingevuld.</p>
-  <div class="row"><button class="danger" data-act="delete">🗑️ Vondst verwijderen</button></div>`;
+  <div class="row"><button class="danger" data-act="delete">Vondst verwijderen</button></div>`;
 }
 
 function vSettings(){
   const k = LS.get('vk_key')||'', last = LS.get('vk_lastbackup');
   return `<h1>Instellingen</h1>${appHint()}
   <div class="card"><h3>Google-sleutel (voor de AI)</h3>
-  <p class="mute">Deze sleutel blijft alleen op deze telefoon. Hoe je hem krijgt staat bij <b>❓ Hulp</b>, deel A.</p>
+  <p class="mute">Deze sleutel blijft alleen op deze telefoon. Hoe je hem krijgt staat bij <b>Hulp</b>, deel A.</p>
   <label for="key">Sleutel</label><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(k)}" placeholder="plak hier je sleutel">
   <div class="row"><button data-act="savekey">Sleutel bewaren</button><button class="sec" data-act="testkey">Sleutel testen</button></div>
   <label for="model">Model (laat staan als alles werkt)</label><input id="model" value="${esc(LS.get('vk_model')||'gemini-flash-latest')}">
   </div>
   <div class="card"><h3>Back-up</h3>
   <p class="mute">${last?'Laatste back-up: '+new Date(+last).toLocaleDateString('nl-NL'):'Nog geen back-up gemaakt.'} Maak elke week een back-up en bewaar het bestand buiten je telefoon (mail het naar jezelf of zet het in je cloud).</p>
-  <div class="row"><button data-act="export">💾 Back-up maken (met foto's)</button><button class="sec" data-act="csv">📊 Lijst voor Excel</button></div>
+  <div class="row"><button data-act="export">Back-up maken (met foto's)</button><button class="sec" data-act="csv">Lijst voor Excel</button></div>
   <label>Back-up terugzetten (vervangt alles op deze telefoon)</label>
   <input id="imp" type="file" accept=".json,application/json">
   </div>
@@ -447,8 +467,8 @@ document.addEventListener('click', async e => {
   else if(act==='testkey'){
     LS.set('vk_key',$('#key').value.trim()); LS.set('vk_model',$('#model').value.trim()||'gemini-flash-latest');
     setBusy('Sleutel testen…');
-    try{ await gemini([{text:'Antwoord met alleen het woord: ok'}], false); setBusy(null); alert('✅ De sleutel werkt!'); }
-    catch(err){ setBusy(null); alert('❌ '+err.message); }
+    try{ await gemini([{text:'Antwoord met alleen het woord: ok'}], false); setBusy(null); alert('De sleutel werkt!'); }
+    catch(err){ setBusy(null); alert(err.message); }
   }
   else if(act==='export') await exportAll();
   else if(act==='csv') await exportCSV();
@@ -472,7 +492,7 @@ async function storageInfo(){
   const el=$('#stor'); if(!el) return;
   let txt='';
   try{
-    if(navigator.storage?.persist){ const ok = await navigator.storage.persist(); txt += ok?'✅ De telefoon bewaart je gegevens vast. ':'⚠️ De telefoon kan oude gegevens opruimen als hij vol zit. Maak dus back-ups. '; }
+    if(navigator.storage?.persist){ const ok = await navigator.storage.persist(); txt += ok?'De telefoon bewaart je gegevens vast. ':'De telefoon kan oude gegevens opruimen als hij vol zit. Maak dus back-ups. '; }
     if(navigator.storage?.estimate){ const s=await navigator.storage.estimate(); txt += `Gebruikt: ${(s.usage/1048576).toFixed(0)} MB.`; }
   }catch{}
   el.textContent = txt || 'Geen informatie beschikbaar.';
