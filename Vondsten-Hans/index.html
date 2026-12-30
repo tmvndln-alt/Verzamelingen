@@ -65,6 +65,14 @@ nav{background:var(--bos);border:0}nav button{color:#d6cdb2;border:0;border-top:
 #banner{background:var(--messing);color:#1B2A1E;padding-top:calc(.6rem + env(safe-area-inset-top))}#toast{background:#101a12;border-radius:8px}
 .help details{border:0;border-radius:10px;padding:.6rem 1rem}.help summary{font:600 1.1rem/1.3 Fraunces,Georgia,serif}
 :focus-visible{outline:3px solid var(--messing);outline-offset:2px}@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+/* foto's bladeren */
+.gal{position:relative}.baan{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:10px;background:#101a12}.baan::-webkit-scrollbar{display:none}
+.baan img{flex:0 0 100%;width:100%;min-width:0;height:min(58vh,440px);object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+.pijl{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:0;background:#101a12c9;color:#fff;display:grid;place-items:center;z-index:2}.pijl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pijl.l{left:8px}.pijl.r{right:8px}.pijl:disabled{visibility:hidden}
+.teller{position:absolute;right:10px;bottom:10px;background:#101a12c9;color:#fff;font-size:.85rem;font-weight:600;padding:.15rem .6rem;border-radius:99px;pointer-events:none}
+.thumbs .th.nu img{outline:3px solid var(--messing);outline-offset:1px}
+#zoom .gal{width:100%;height:100%}#zoom .baan{height:100%;border-radius:0;background:none}#zoom .baan img{height:100%;max-height:none}#zoom .teller{right:50%;transform:translateX(50%);bottom:calc(16px + env(safe-area-inset-bottom))}
+#zoom .dicht{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:0;background:#101a12c9;color:#fff;z-index:3}
 </style>
 </head>
 <body>
@@ -72,7 +80,7 @@ nav{background:var(--bos);border:0}nav button{color:#d6cdb2;border:0;border-top:
 <header class="kop"><div><b>Mijn Vondsten</b><span id="koptel"></span></div></header>
 <div id="main"></div>
 <div id="toast"></div>
-<div id="zoom"><img alt=""></div>
+<div id="zoom" role="dialog" aria-label="Foto groot"></div>
 <nav id="nav">
   <button data-go="list"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Vondsten</button>
   <button data-go="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.5L9 5h6l1.500 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13.200" r="3.500"/></svg>Nieuw</button>
@@ -86,6 +94,14 @@ nav{background:var(--bos);border:0}nav button{color:#d6cdb2;border:0;border-top:
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur = n => (n == null || n === '' || isNaN(n)) ? '–' : new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const eurC = n => (n == null || n === '' || isNaN(n)) ? '' : new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(+n)?0:2}).format(n);
+const bedragTxt = n => n==null ? '' : String(n).includes('.') ? (+n).toFixed(2).replace('.',',') : String(n);
+// '12,50', '€ 12.50' en '1.250,00' worden een getal; leeg wordt null; onleesbaar wordt undefined
+function leesBedrag(t){
+  t = String(t??'').replace(/[€\s]/g,'').replace(/,-+$/,''); if(!t) return null;
+  if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) t = t.replace(/\./g,'');
+  return /^\d+([.,]\d{1,2})?$/.test(t) ? +t.replace(',','.') : undefined;
+}
 const nrTxt = id => 'Nr. ' + String(id).padStart(4,'0');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LS = {
@@ -199,10 +215,11 @@ Regels:
   return p;
 }
 async function runAI(id){
-  const f = await dbGet(id); if(!f) return;
+  let f = await dbGet(id); if(!f) return;
   const parts = [{text: buildPrompt(f)}];
   for(const b of f.photos) parts.push({inline_data:{mime_type:'image/jpeg', data:(await toDataURL(b)).split(',')[1]}});
   const r = await gemini(parts, true);
+  f = await dbGet(id); if(!f) return;
   const num = v => (v==null||v==='') ? null : (isNaN(+v) ? null : Math.round(+v));
   f.naam = r.naam || f.naam || 'Onbekend voorwerp';
   f.categorie = r.categorie || '';
@@ -244,7 +261,7 @@ async function runQueue(){
 function alertBox(t){ setTimeout(()=>alert(t),50); }
 
 /* ---------- schermen ---------- */
-let view='list', currentId=null, filter='alles', search='', draft={photos:[],note:''}, urls=[];
+let view='list', currentId=null, filter='alles', search='', draft={photos:[],note:'',prijs:''}, urls=[];
 const url = b => { const u=URL.createObjectURL(b); urls.push(u); return u; };
 const chip = s => `<span class="chip ${s}">${{wacht:'wacht op AI',vragen:'vragen open',klaar:'klaar'}[s]||s}</span>`;
 const waarde = f => (f.waarde_min==null&&f.waarde_max==null) ? '–' : (f.waarde_min===f.waarde_max ? eur(f.waarde_min) : eur(f.waarde_min)+' – '+eur(f.waarde_max));
@@ -261,6 +278,7 @@ async function render(){
   else if(view==='settings') m.innerHTML = vSettings();
   else m.innerHTML = vHelp();
   if(view==='list') window.scrollTo(0,scroll);
+  if(view==='detail'){ const g=$('#main .gal'); if(g) naarFoto(g,foto); }
 }
 
 // In de browser bewaarde vondsten staan niet in de app op het beginscherm. Daarom vooraf waarschuwen.
@@ -275,7 +293,7 @@ async function vList(){
   const som = all.reduce((s,f)=>s+((f.waarde_min!=null&&f.waarde_max!=null)?(f.waarde_min+f.waarde_max)/2:0),0);
   const dagen = LS.get('vk_lastbackup') ? Math.floor((Date.now()-(+LS.get('vk_lastbackup')))/864e5) : null;
   const changes = +LS.get('vk_changes')||0;
-  $('#koptel').textContent = all.length ? `${all.length} ${all.length===1?'vondst':'vondsten'}, samen ongeveer ${eur(som)}` : 'Fotografeer, herken en bewaar';
+  $('#koptel').textContent = all.length ? `${all.length} ${all.length===1?'vondst':'vondsten'}, samen ongeveer ${eur(som)}${all.some(f=>f.betaald!=null)?`, betaald ${eurC(Math.round(all.reduce((s,f)=>s+(f.betaald||0),0)*100)/100)}`:''}` : 'Fotografeer, herken en bewaar';
   let nudge='';
   if(all.length && ((dagen===null) || (dagen>=14 && changes>0) || changes>=30))
     nudge = `<div class="card warn"><b>Maak een back-up</b><p class="mute">${dagen===null?'Je hebt nog nooit een back-up gemaakt.':`Laatste back-up: ${dagen} dagen geleden.`} Gaat je telefoon kapot of wist je per ongeluk de browsergegevens, dan zijn je vondsten weg.</p><button data-act="goto-settings">Naar back-up</button></div>`;
@@ -288,7 +306,7 @@ async function vList(){
     ${f.photos[0]?`<img src="${url(f.photos[0])}" alt="">`:'<div class="ph"></div>'}
     <div><div><span class="nr">${nrTxt(f.id)}</span> ${chip(f.status)}</div>
     <div class="t">${esc(f.naam||'Nog niet bekeken door AI')}</div>
-    <div class="mute">${f.categorie?esc(f.categorie)+' · ':''}${waarde(f)}</div></div></div>`).join('') || '<p class="mute">Niets gevonden met dit filter.</p>'}</div>`;
+    <div class="mute">${f.categorie?esc(f.categorie)+' · ':''}${waarde(f)}</div>${f.betaald!=null?`<div class="mute">betaald ${eurC(f.betaald)}</div>`:''}</div></div>`).join('') || '<p class="mute">Niets gevonden met dit filter.</p>'}</div>`;
 }
 
 function vNew(){
@@ -301,6 +319,8 @@ function vNew(){
   </div>
   <input id="fcam" type="file" accept="image/*" capture="environment" hidden>
   <input id="fgal" type="file" accept="image/*" multiple hidden>
+  <label for="dprijs">Betaald (€), mag leeg</label>
+  <input id="dprijs" inputmode="decimal" autocomplete="off" placeholder="bijvoorbeeld 12,50" value="${esc(draft.prijs||'')}">
   <label for="dnote">Eigen opmerking (mag leeg): waar gevonden, afmeting, wat je al weet</label>
   <textarea id="dnote">${esc(draft.note)}</textarea>
   <div class="row">
@@ -310,14 +330,51 @@ function vNew(){
   <p class="mute">Tip bij veel vondsten: kies steeds “Opslaan, volgende vondst”. Later laat je de AI ze allemaal in één keer bekijken (op het scherm Vondsten).</p>`;
 }
 
+// Foto's naast elkaar: vegen, pijltjes, of tikken op een kleine foto
+let foto=0;
+const pijl = (r,uit) => `<button class="pijl ${r<0?'l':'r'}" data-blader="${r}" aria-label="${r<0?'Vorige':'Volgende'} foto" ${uit?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${r<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg></button>`;
+const galerij = (srcs,groot) => `<div class="gal"><div class="baan">${srcs.map((u,i)=>`<img src="${u}" ${groot?'':'data-zoom'} alt="Foto ${i+1} van ${srcs.length}">`).join('')}</div>${srcs.length>1?pijl(-1,foto<=0)+pijl(1,foto>=srcs.length-1)+`<span class="teller">${foto+1} / ${srcs.length}</span>`:''}</div>`;
+function naarFoto(gal,i,vloeiend){
+  const b=gal.querySelector('.baan'), n=b.children.length; i=Math.max(0,Math.min(n-1,i));
+  b.scrollTo({left:i*b.clientWidth,behavior:vloeiend&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});
+  toonStand(gal,i);
+}
+function toonStand(gal,i){
+  foto=i; const n=gal.querySelector('.baan').children.length, t=gal.querySelector('.teller');
+  if(t) t.textContent=`${i+1} / ${n}`;
+  gal.querySelectorAll('.pijl').forEach(p=>{ p.disabled = +p.dataset.blader<0 ? i<=0 : i>=n-1; });
+  document.querySelectorAll('#main .th[data-foto]').forEach(e=>e.classList.toggle('nu', n>1 && +e.dataset.foto===i));
+}
+function openGroot(){
+  const srcs=[...document.querySelectorAll('#main .baan img')].map(i=>i.src), z=$('#zoom');
+  z.innerHTML=galerij(srcs,true)+'<button class="dicht" aria-label="Sluiten">✕</button>'; z.style.display='flex';
+  naarFoto(z.querySelector('.gal'),foto);
+}
+function sluitGroot(){
+  const z=$('#zoom'); if(z.style.display!=='flex') return; z.style.display='none'; z.innerHTML='';
+  const g=$('#main .gal'); if(g) naarFoto(g,foto);
+}
+// na vegen de teller bijwerken; tijdens een pijltjes-beweging wint het doel vanzelf, want daar komt hij uit
+document.addEventListener('scroll', e => {
+  const b=e.target; if(!b.classList?.contains('baan') || !b.clientWidth) return;
+  clearTimeout(b._t); b._t=setTimeout(()=>{ if(b.isConnected && b.clientWidth) toonStand(b.parentElement, Math.round(b.scrollLeft/b.clientWidth)); },90);
+}, true);
+addEventListener('resize',()=>{ const g=$('#zoom .gal')||$('#main .gal'); if(g) naarFoto(g,foto); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') return sluitGroot();
+  if(!/^Arrow(Left|Right)$/.test(e.key) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const g=$('#zoom .gal')||$('#main .gal'); if(g){ e.preventDefault(); naarFoto(g,foto+(e.key==='ArrowLeft'?-1:1),true); }
+});
+
 async function vDetail(){
   const f = await dbGet(currentId);
   if(!f){ view='list'; return vList(); }
+  const srcs = f.photos.map(url); foto = Math.max(0,Math.min(foto,srcs.length-1));
   const open = f.vragen.filter(v=>!v.antwoord), beantw = f.vragen.filter(v=>v.antwoord);
   return `<p><button class="sec" data-go="list" style="min-height:40px">← Terug</button></p>
   <h1><span class="nr">${nrTxt(f.id)}</span> ${chip(f.status)}</h1>
-  ${f.photos[0]?`<img class="big" src="${url(f.photos[0])}" data-zoom alt="">`:''}
-  <div class="thumbs">${f.photos.map((b,i)=>`<div class="th"><img src="${url(b)}" data-zoom alt="">${f.photos.length>1?`<button class="x" data-del-photo="${i}">✕</button>`:''}</div>`).join('')}
+  ${srcs.length?galerij(srcs):''}
+  <div class="thumbs">${f.photos.map((b,i)=>`<div class="th" data-foto="${i}"><img src="${srcs[i]}" alt="Toon foto ${i+1}">${f.photos.length>1?`<button class="x" data-del-photo="${i}">✕</button>`:''}</div>`).join('')}
     ${f.photos.length<4?`<div class="th"><button class="sec" data-act="addphoto" style="width:84px;height:84px">+ foto</button></div>`:''}</div>
   <input id="fadd" type="file" accept="image/*" capture="environment" hidden>
   <div class="row"><button data-act="ai">${f.status==='wacht'?'Laat AI kijken':'Opnieuw laten kijken'}</button></div>
@@ -328,13 +385,14 @@ async function vDetail(){
     ${open.map(v=>`<label>${esc(v.vraag)}</label><input data-q="${f.vragen.indexOf(v)}" value="">`).join('')}
     <div class="row"><button data-act="answer">Antwoorden doorgeven aan AI</button><button class="sec" data-act="skipq">Vragen overslaan</button></div></div>`:''}
   ${beantw.length?`<div class="card"><b>Beantwoorde vragen</b>${beantw.map(v=>`<p class="mute">${esc(v.vraag)}<br><b>${esc(v.antwoord)}</b></p>`).join('')}</div>`:''}
+  <label for="fprijs">Betaald (€)</label><input id="fprijs" data-f="betaald" inputmode="decimal" autocomplete="off" placeholder="bijvoorbeeld 12,50" value="${bedragTxt(f.betaald)}">
   <label>Naam</label><input data-f="naam" value="${esc(f.naam)}">
   <label>Categorie</label><input data-f="categorie" value="${esc(f.categorie)}">
   <label>Omschrijving</label><textarea data-f="omschrijving">${esc(f.omschrijving)}</textarea>
   <div class="row"><div><label>Periode</label><input data-f="periode" value="${esc(f.periode)}"></div><div><label>Materiaal</label><input data-f="materiaal" value="${esc(f.materiaal)}"></div></div>
   <div class="row"><div><label>Waarde van (€)</label><input data-f="waarde_min" inputmode="numeric" value="${f.waarde_min??''}"></div><div><label>Waarde tot (€)</label><input data-f="waarde_max" inputmode="numeric" value="${f.waarde_max??''}"></div></div>
   <label>Eigen opmerking</label><textarea data-f="note">${esc(f.note)}</textarea>
-  <p class="mute">Wijzigingen worden meteen bewaard. Laat je de AI opnieuw kijken, dan worden de velden hierboven opnieuw ingevuld.</p>
+  <p class="mute">Wijzigingen worden meteen bewaard. Laat je de AI opnieuw kijken, dan worden de velden hierboven opnieuw ingevuld. Wat je betaald hebt en je eigen opmerking blijven staan.</p>
   <div class="row"><button class="danger" data-act="delete">Vondst verwijderen</button></div>`;
 }
 
@@ -365,11 +423,13 @@ const files = async (list, target) => {
 async function saveDraft(thenAI){
   if(!draft.photos.length) return;
   draft.note = $('#dnote')?.value ?? draft.note;
+  const betaald = leesBedrag(draft.prijs);
+  if(betaald===undefined){ toast('Vul bij Betaald een bedrag in, bijvoorbeeld 12,50'); $('#dprijs')?.focus(); return; }
   const id = await nextNr();
-  await dbPut({id, created:Date.now(), status:'wacht', photos:draft.photos, note:draft.note.trim(),
+  await dbPut({id, betaald, created:Date.now(), status:'wacht', photos:draft.photos, note:draft.note.trim(),
     naam:'',categorie:'',omschrijving:'',periode:'',materiaal:'',zekerheid:'',waarde_min:null,waarde_max:null,waarde_toelichting:'',vragen:[]});
-  markChanged(); draft={photos:[],note:''};
-  if(thenAI){ currentId=id; view='detail'; await render(); window.scrollTo(0,0); await doAI(id); }
+  markChanged(); draft={photos:[],note:'',prijs:''};
+  if(thenAI){ foto=0; currentId=id; view='detail'; await render(); window.scrollTo(0,0); await doAI(id); }
   else { toast(nrTxt(id)+' opgeslagen'); await render(); }
 }
 async function doAI(id){
@@ -407,10 +467,10 @@ async function exportAll(){
 }
 async function exportCSV(){
   const all=(await dbAll()).sort((a,b)=>a.id-b.id);
-  const cols=[['Nr','id'],['Naam','naam'],['Categorie','categorie'],['Omschrijving','omschrijving'],['Periode','periode'],['Materiaal','materiaal'],['Waarde van','waarde_min'],['Waarde tot','waarde_max'],['Zekerheid','zekerheid'],['Opmerking','note'],['Datum',null]];
+  const cols=[['Nr','id'],['Naam','naam'],['Categorie','categorie'],['Omschrijving','omschrijving'],['Periode','periode'],['Materiaal','materiaal'],['Betaald','betaald'],['Waarde van','waarde_min'],['Waarde tot','waarde_max'],['Zekerheid','zekerheid'],['Opmerking','note'],['Datum',null]];
   const q=v=>'"'+String(v??'').replace(/^([=+\-@])/,"'$1").replace(/"/g,'""').replace(/\r?\n/g,' ')+'"';
   const lines=[cols.map(c=>q(c[0])).join(';')];
-  for(const f of all) lines.push(cols.map(([,k])=>q(k?f[k]:new Date(f.created).toLocaleDateString('nl-NL'))).join(';'));
+  for(const f of all) lines.push(cols.map(([,k])=>q(k==='betaald'?bedragTxt(f.betaald):k?f[k]:new Date(f.created).toLocaleDateString('nl-NL'))).join(';'));
   dl('vondsten-lijst.csv', new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}));
 }
 async function importAll(file){
@@ -440,11 +500,13 @@ async function importAll(file){
 document.addEventListener('click', async e => {
   const t = e.target;
   const go = t.closest('[data-go]'); if(go){ view=go.dataset.go; await render(); window.scrollTo(0,0); if(view==='settings') storageInfo(); return; }
-  const op = t.closest('[data-open]'); if(op){ currentId=+op.dataset.open; view='detail'; await render(); window.scrollTo(0,0); return; }
-  const z = t.closest('[data-zoom]'); if(z){ $('#zoom img').src=z.src; $('#zoom').style.display='flex'; return; }
-  if(t.closest('#zoom')){ $('#zoom').style.display='none'; return; }
+  const op = t.closest('[data-open]'); if(op){ foto=0; currentId=+op.dataset.open; view='detail'; await render(); window.scrollTo(0,0); return; }
+  const z = t.closest('[data-zoom]'); if(z){ openGroot(); return; }
+  const bl = t.closest('[data-blader]'); if(bl){ naarFoto(bl.closest('.gal'),foto+(+bl.dataset.blader),true); return; }
+  if(t.closest('#zoom')){ sluitGroot(); return; }
   const dd = t.closest('[data-del-draft]'); if(dd){ draft.photos.splice(+dd.dataset.delDraft,1); draft.note=$('#dnote').value; await render(); return; }
   const dp = t.closest('[data-del-photo]'); if(dp){ if(!confirm('Deze foto verwijderen?')) return; const f=await dbGet(currentId); f.photos.splice(+dp.dataset.delPhoto,1); await dbPut(f); markChanged(); await render(); return; }
+  const th = t.closest('[data-foto]'); if(th){ naarFoto($('#main .gal'),+th.dataset.foto,true); return; }
   const a = t.closest('[data-act]'); if(!a) return;
   const act = a.dataset.act;
   if(act==='cam') $('#fcam').click();
@@ -476,16 +538,20 @@ document.addEventListener('click', async e => {
 document.addEventListener('change', async e => {
   const t = e.target;
   if(t.id==='fcam'||t.id==='fgal'){ draft.note=$('#dnote').value; setBusy('Foto verwerken…'); await files([...t.files], draft.photos); setBusy(null); await render(); }
-  else if(t.id==='fadd'){ const f=await dbGet(currentId); setBusy('Foto verwerken…'); await files([...t.files], f.photos); await dbPut(f); markChanged(); setBusy(null); await render(); }
+  else if(t.id==='fadd'){ const f=await dbGet(currentId); setBusy('Foto verwerken…'); await files([...t.files], f.photos); foto=f.photos.length-1; await dbPut(f); markChanged(); setBusy(null); await render(); }
   else if(t.id==='flt'){ filter=t.value; await render(); }
   else if(t.id==='imp'){ if(t.files[0]) await importAll(t.files[0]); }
   else if(t.dataset.f){
-    const f=await dbGet(currentId); let v=t.value;
+    let v=t.value;
+    if(t.dataset.f==='betaald'){ v=leesBedrag(v); if(v===undefined){ toast('Dat is geen bedrag. Vul bijvoorbeeld 12,50 in'); t.value=bedragTxt((await dbGet(currentId)).betaald); return; } t.value=bedragTxt(v); }
+    const f=await dbGet(currentId);
     if(t.dataset.f.startsWith('waarde_')) v = v.trim()==='' ? null : (isNaN(+v.replace(',','.'))?null:Math.round(+v.replace(',','.')));
     f[t.dataset.f]=v; await dbPut(f); markChanged(); toast('Bewaard');
   }
 });
 document.addEventListener('input', e => {
+  if(e.target.id==='dprijs') draft.prijs=e.target.value;
+  if(e.target.id==='dnote') draft.note=e.target.value;
   if(e.target.id==='q'){ search=e.target.value; clearTimeout(window._qt); window._qt=setTimeout(async()=>{ await render(); const q=$('#q'); q.focus(); q.setSelectionRange(q.value.length,q.value.length); },250); }
 });
 async function storageInfo(){
@@ -553,6 +619,8 @@ async function storageInfo(){
 <li><b>Veel vondsten achter elkaar:</b> gebruik <b>Opslaan, volgende vondst</b>. Heb je er een stapel gedaan, ga dan naar <b>Vondsten</b> en tik <b>Laat AI alles bekijken</b>. Laat de app open en het scherm aan. Tik op de balk bovenin om te stoppen.</li>
 <li><b>Statussen:</b> <i>wacht op AI</i> (foto’s opgeslagen), <i>vragen open</i> (AI wil iets weten), <i>klaar</i>.</li>
 <li><b>Aanpassen:</b> tik op een vondst. Je kunt alles zelf verbeteren. Het wordt meteen bewaard.</li>
+<li><b>Betaald:</b> vul in wat je voor een vondst hebt betaald. Dat mag meteen bij Nieuw, of later bij de vondst zelf. De AI verandert dit bedrag niet.</li>
+<li><b>Foto’s bekijken:</b> veeg over de foto of tik op de pijltjes. Tik op de foto om hem groot te zien.</li>
 <li><b>Zoeken:</b> bovenaan Vondsten, op naam, soort of nummer.</li>
 <li><b>Excel:</b> Instellingen → Lijst voor Excel geeft een tabel (zonder foto’s).</li>
 </ul></details>
