@@ -503,6 +503,7 @@ main{max-width:1240px;padding:20px max(16px,4vw) 60px}
 @media(min-width:760px){#d-in{grid-template:1fr/1.3fr 1fr;height:100%}#d-foto{height:100%}#d-t{overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center}}
 .terug{display:inline-flex;align-items:center;min-height:44px;color:#e6c78f;text-decoration:none;font-weight:600;font-size:16px}
 .laadt{background:var(--cream);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:16px}.laadt i{display:block;height:5px;border-radius:3px;margin-top:10px;background:var(--line);overflow:hidden}.laadt i::after{content:"";display:block;width:35%;height:100%;border-radius:3px;background:#C6954A;animation:laadt 1.4s ease-in-out infinite alternate}@keyframes laadt{from{transform:translateX(0)}to{transform:translateX(186%)}}@media(prefers-reduced-motion:reduce){.laadt i::after{animation:none}}
+#d-strip .wacht{color:#F5EEDC;background:#101a12c9;border-radius:99px;padding:4px 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -998,6 +999,14 @@ function vraagLogin(fout) {
   });
 }
 
+function startGewoon() {
+  unsubscribeSnapshot = firestoreDb.collection('vondsten').onSnapshot({ includeMetadataChanges: true }, bijSnapshot, (err) => {
+    laadFout = true; toonLaden();
+    showGlobalError('Synchroniseren lukt niet (' + (err && err.code ? err.code : 'onbekende fout') + '). Sluit de app en open hem opnieuw.');
+  });
+  haalNieuwste();
+}
+
 async function initSync() {
   const config = getFirebaseConfig();
   if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
@@ -1027,11 +1036,7 @@ async function initSync() {
     updateSyncBadge();
     clearGlobalError();
     toonLaden();
-    unsubscribeSnapshot = firestoreDb.collection('vondsten').onSnapshot({ includeMetadataChanges: true }, bijSnapshot, (err) => {
-      laadFout = true; toonLaden();
-      showGlobalError('Synchroniseren lukt niet (' + (err && err.code ? err.code : 'onbekende fout') + '). Sluit de app en open hem opnieuw.');
-    });
-    haalNieuwste();
+    startSnel();
   } catch (e) {
     syncMode = false;
     updateSyncBadge();
@@ -1362,6 +1367,9 @@ function detailField(label, value) {
 let currentDetailItem = null;
 let detailReeks = [];
 function openDetail(item, reeks) {
+  const wasLicht = licht.has(item), klein = wasLicht && omslag(item);
+  document.getElementById('d-strip').dataset.laadt = wasLicht ? '1' : '';
+  if (wasLicht) volledig(item).then(() => { if (detailOverlay.open && currentDetailItem === item) openDetail(item, detailReeks); }).catch((e) => { if (detailOverlay.open && currentDetailItem === item) document.getElementById('d-strip').innerHTML = '<span class="wacht">De foto\'s konden niet worden opgehaald.</span>'; });
   currentDetailItem = item;
   detailReeks = reeks && reeks.some((i) => i.id === item.id) ? reeks.slice() : [item];
   const el = (id) => document.getElementById(id);
@@ -1369,11 +1377,12 @@ function openDetail(item, reeks) {
   el('d-nr').textContent = item.inventarisnummer || '';
   const photos = getItemPhotos(item);
   const kies = (n) => {
-    el('d-img').hidden = !photos.length;
+    el('d-img').hidden = !photos.length && !klein;
+    if (!photos.length && klein) { el('d-img').src = klein.url; el('d-img').alt = ''; }
     if (photos.length) { el('d-img').src = foto(photos[n]).url; el('d-img').alt = item.naam || ''; }
     el('d-strip').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === n));
   };
-  el('d-strip').innerHTML = photos.length > 1 ? photos.map((p, i) => `<button type="button" data-foto="${i}" aria-label="Foto ${i + 1}"><img src="${escapeHtml(foto(p).url)}" alt=""></button>`).join('') : '';
+  el('d-strip').innerHTML = photos.length > 1 ? photos.map((p, i) => `<button type="button" data-foto="${i}" aria-label="Foto ${i + 1}"><img src="${escapeHtml(foto(p).url)}" alt=""></button>`).join('') : wasLicht ? '<span class="wacht">Scherpe foto\'s ophalen…</span>' : '';
   el('d-strip').onclick = (e) => { const b = e.target.closest('button'); if (b) kies(Number(b.dataset.foto)); };
   kies(0);
   el('vorige').hidden = el('volgende').hidden = detailReeks.length < 2;
@@ -1381,7 +1390,12 @@ function openDetail(item, reeks) {
   const datum = item.datumToegevoegd ? new Date(item.datumToegevoegd).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const breed = (l, v) => v ? `<div class="full">${detailField(l, v)}</div>` : '';
   el('detailBody').innerHTML = `<div class="detail-grid">${detailField('Groep', groepVan(item))}${detailField('Categorie', item.categorie)}${detailField('Merk / maker', item.merkMaker)}${detailField('Periode', item.periode)}${detailField('Materiaal', item.materiaal)}${detailField('Conditie', item.conditie)}${detailField('Geschatte waarde', waarde)}${detailField('Aankoopprijs', item.aankoopprijs ? '€ ' + item.aankoopprijs : '')}${detailField('Locatie in huis', item.locatie)}${detailField('Toegevoegd op', datum)}${breed('Notities', item.notities)}${breed('AI-toelichting', item.toelichting)}</div>`;
-  el('detailEditBtn').onclick = () => { closeDetail(); openForm(item); };
+  el('detailEditBtn').onclick = async () => {
+    const knop = el('detailEditBtn');
+    try { knop.disabled = true; await volledig(item); } catch (e) { alert('Bewerken kan nu niet, want de foto\'s zijn niet op te halen. Controleer je verbinding.'); return; } finally { knop.disabled = false; }
+    if (currentDetailItem !== item || !detailOverlay.open) return;
+    closeDetail(); openForm(item);
+  };
   el('detailDelBtn').onclick = async () => {
     if (!confirm('Deze vondst definitief verwijderen?')) return;
     try { await deleteItem(item.id); closeDetail(); } catch (err) { closeDetail(); showGlobalError('Verwijderen is niet gelukt.'); }
@@ -1405,7 +1419,9 @@ async function loadItems() {
 
 async function saveItem(item) {
   if (syncMode) {
+    if (licht.has(item) || !getItemPhotos(item).length) throw new Error('de foto\'s ontbreken'); // nooit foto's overschrijven
     await firestoreDb.collection('vondsten').doc(item.id).set(item);
+    opgeslagen(item);
   } else {
     await dbPut(item);
     await loadItems();
@@ -1415,6 +1431,7 @@ async function saveItem(item) {
 async function deleteItem(id) {
   if (syncMode) {
     await firestoreDb.collection('vondsten').doc(id).delete();
+    wijzigingen++; items = items.filter((i) => i.id !== id); bewaarLijst(); render();
   } else {
     await dbDelete(id);
     await loadItems();
@@ -1442,6 +1459,7 @@ async function importLocalItems() {
       count++;
     }
     syncStatus.textContent = `${count} lokale vondst${count === 1 ? '' : 'en'} geïmporteerd naar de synchronisatie.`;
+    if (lichtModus) { wijzigingen++; haalLijst().catch(() => {}); }
   } catch (err) {
     syncStatus.style.color = 'var(--rust)';
     syncStatus.textContent = 'Importeren is niet gelukt. Probeer het opnieuw.';
@@ -1456,8 +1474,8 @@ let zichtbaar = [];
 
 function kaart(it) {
   const photos = getItemPhotos(it);
-  const f = photos.length ? foto(photos[0]) : null;
-  return `<button class="k" type="button" data-view="${escapeHtml(it.id)}">${f ? `<img loading="lazy" src="${escapeHtml(f.url)}" width="${f.w}" height="${f.h}" alt="">` : '<span class="geen">geen foto</span>'}${photos.length > 1 ? `<em>${photos.length} foto's</em>` : ''}<span><b>${escapeHtml(it.naam)}</b>${escapeHtml([it.periode, it.locatie].filter(Boolean).join(' · '))}</span></button>`;
+  const f = omslag(it);
+  return `<button class="k" type="button" data-view="${escapeHtml(it.id)}">${f ? `<img loading="lazy" decoding="async" ${f.klein ? `data-klein="${escapeHtml(f.url)}" ` : ''}src="${escapeHtml(f.url)}" width="${f.w}" height="${f.h}" alt="">` : `<span class="geen">${licht.has(it) ? '' : 'geen foto'}</span>`}${photos.length > 1 ? `<em>${photos.length} foto's</em>` : ''}<span><b>${escapeHtml(it.naam)}</b>${escapeHtml([it.periode, it.locatie].filter(Boolean).join(' · '))}</span></button>`;
 }
 function kolommen() { return innerWidth < 620 ? 2 : innerWidth < 960 ? 3 : 4; }
 
@@ -1489,7 +1507,7 @@ function renderKast() {
   emptyHint.textContent = items.length ? 'Probeer een andere zoekterm.' : 'Voeg je eerste vondst toe met een foto.';
   const n = kolommen(), hoog = Array(n).fill(0), kol = Array(n).fill('');
   zichtbaar.forEach((it) => {
-    const i = hoog.indexOf(Math.min(...hoog)), p = getItemPhotos(it), f = p.length ? foto(p[0]) : { w: 2, h: 1 };
+    const i = hoog.indexOf(Math.min(...hoog)), f = omslag(it) || { w: 2, h: 1 };
     kol[i] += kaart(it); hoog[i] += f.h / f.w + 0.4;
   });
   grid.innerHTML = kol.map((k) => `<div>${k}</div>`).join('');
@@ -1504,12 +1522,12 @@ function renderTijd() {
 
 function renderDag() {
   const el = document.getElementById('dag');
-  const metFoto = items.filter((i) => getItemPhotos(i).length).sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0));
+  const metFoto = items.filter((i) => omslag(i)).sort((a, b) => (a.volgnummer || 0) - (b.volgnummer || 0));
   el.hidden = !metFoto.length;
   if (!metFoto.length) return;
   const nu = new Date();
   const it = metFoto[(Date.UTC(nu.getFullYear(), nu.getMonth(), nu.getDate()) / 864e5 * 37) % metFoto.length];
-  el.innerHTML = `<img src="${escapeHtml(foto(getItemPhotos(it)[0]).url)}" alt=""><span>Vondst van vandaag<b>${escapeHtml(it.naam)}</b></span>`;
+  el.innerHTML = `<img src="${escapeHtml(omslag(it).url)}" alt=""><span>Vondst van vandaag<b>${escapeHtml(it.naam)}</b></span>`;
   el.onclick = () => openDetail(it, items);
 }
 
@@ -1519,9 +1537,10 @@ let laadFout = false;
 let traag = false;
 setTimeout(() => { traag = true; toonLaden(); }, 45000);
 function toonLaden() {
+  if (ophalen) return;
   const bezig = !!getFirebaseConfig() && !geladen && !laadFout;
   document.getElementById('laadt').hidden = !bezig;
-  document.getElementById('laadtTekst').textContent = (items.length ? `De nieuwste vondsten staan er al, de rest wordt nog geladen.` : 'Je vondsten worden geladen.') + (opdracht === '#nieuw' ? ' Het invulscherm opent vanzelf.' : traag ? ' Het duurt langer dan normaal. Heb je goed bereik?' : ' De eerste keer op een apparaat kan dit even duren.');
+  document.getElementById('laadtTekst').textContent = (items.length ? `Je vondsten worden bijgewerkt.` : 'Je vondsten worden geladen.') + (traag ? ' Het duurt langer dan normaal. Heb je goed bereik?' : '');
   document.getElementById('emptyState').hidden = bezig && !items.length;
   if (bezig) document.getElementById('telling').textContent = '';
   updateSyncBadge();
@@ -1531,6 +1550,154 @@ function verwerk(docs, compleet) {
   items = docs.map((d) => d.data()); items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0));
   render();
 }
+// ---------- Snel laden ----------
+// Eerst alleen de tekst van alle vondsten, zonder foto's. De kleine omslagen komen van de verzamelsite.
+// De foto's zelf worden pas opgehaald als je een vondst opent, bewerkt of exporteert.
+const LIJST_KEY = 'vondstenboek_lijst', MATEN_KEY = 'vondstenboek_maten';
+const LIJSTVELDEN = 'id volgnummer inventarisnummer naam groep categorie merkMaker periode materiaal conditie waardeMin waardeMax aankoopprijs locatie notities toelichting datumToegevoegd'.split(' ');
+const licht = new WeakSet();      // items waarvan de foto's nog niet zijn opgehaald
+const versies = new Map();        // id -> laatste wijziging volgens de server
+let wijzigingen = 0;              // telt wat er op dit apparaat bewaard of verwijderd is
+let lichtModus = false, omslagen = null, omslagTijd = '', laatstOpgehaald = 0, lijstBezig = null;
+let maten = {}; try { maten = JSON.parse(localStorage.getItem(MATEN_KEY)) || {}; } catch (e) { maten = {}; }
+function bewaarLokaal(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* dan zonder */ } }
+
+function vanServer(v) {
+  const k = Object.keys(v)[0];
+  if (k === 'nullValue') return null;
+  if (k === 'integerValue' || k === 'doubleValue') return Number(v[k]);
+  if (k === 'stringValue' || k === 'booleanValue') return v[k];
+  if (k === 'arrayValue') return (v[k].values || []).map(vanServer);
+  if (k === 'mapValue') return veldenVan(v[k]);
+  throw new Error('onbekend veldtype ' + k); // dan via de gewone verbinding, zodat er niets verandert
+}
+const veldenVan = (d) => Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, vanServer(v)]));
+async function server(pad, body) {
+  const token = await firebase.auth().currentUser.getIdToken();
+  const stop = new AbortController(), klok = setTimeout(() => stop.abort(), 20000);
+  try {
+    const r = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(getFirebaseConfig().projectId) + '/databases/(default)/documents' + pad,
+      { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + token, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body && JSON.stringify(body), signal: stop.signal, cache: 'no-store' });
+    if (!r.ok) { const e = new Error('server ' + r.status); e.status = r.status; throw e; }
+    return await r.json();
+  } finally { clearTimeout(klok); }
+}
+function sorteer() { items.sort((a, b) => (b.volgnummer || 0) - (a.volgnummer || 0)); }
+function bewaarLijst() { bewaarLokaal(LIJST_KEY, items.map((i) => Object.fromEntries(LIJSTVELDEN.filter((k) => k in i).map((k) => [k, i[k]])))); }
+
+function haalLijst() { return lijstBezig ||= leesLijst().finally(() => { lijstBezig = null; }); }
+async function leesLijst() {
+  const stand = wijzigingen;
+  const rijen = await server(':runQuery', { structuredQuery: { from: [{ collectionId: 'vondsten' }], select: { fields: LIJSTVELDEN.map((fieldPath) => ({ fieldPath })) } } });
+  if (stand !== wijzigingen) return leesLijst(); // er is intussen iets bewaard of verwijderd
+  const oud = new Map(items.map((i) => [i.id, i])), nieuw = [];
+  for (const { document: d } of rijen) {
+    if (!d) continue;
+    const id = decodeURIComponent(d.name.split('/').pop()), had = oud.get(id);
+    if (had && !licht.has(had) && versies.get(id) === d.updateTime) { nieuw.push(had); continue; }
+    const it = { ...veldenVan(d), id };
+    licht.add(it); versies.set(id, d.updateTime); nieuw.push(it);
+  }
+  items = nieuw; sorteer(); geladen = true; laadFout = false; laatstOpgehaald = Date.now();
+  clearGlobalError(); bewaarLijst(); render(); vulOmslagenAan();
+}
+async function haalOmslagen() {
+  try {
+    const d = await (await fetch('../verzameling/data.json', { cache: 'no-cache' })).json(), m = new Map();
+    for (const i of d.collecties.find((c) => c.slug === 'vondsten').items) {
+      const nr = (i.velden.find((v) => v[0] === 'Inventarisnummer') || [])[1];
+      if (nr && i.cover) m.set(nr, '../verzameling/' + i.cover);
+    }
+    omslagTijd = d.bijgewerkt || ''; omslagen = m;
+  } catch (e) { omslagen = new Map(); }
+  if (items.length) render();
+  vulOmslagenAan();
+}
+// Net toegevoegd of gewijzigd en dus nog niet op de verzamelsite: daarvan de echte foto ophalen.
+let vult = false;
+async function vulOmslagenAan() {
+  if (vult || !geladen || !omslagen || !lichtModus) return;
+  vult = true;
+  const tijd = Date.parse(omslagTijd) || Infinity;
+  const mist = items.filter((i) => licht.has(i) && (!omslagen.has(i.inventarisnummer) || Date.parse(versies.get(i.id)) > tijd)).slice(0, 24);
+  let klaar = 0;
+  for (const i of mist) { try { await volledig(i); klaar++; } catch (e) { break; } }
+  vult = false;
+  if (klaar) { renderDag(); renderKast(); if (huidigeTab === 'tijd') renderTijd(); }
+}
+// Haalt de hele vondst op en vult hetzelfde item aan. Zonder foto's mag er nooit iets worden opgeslagen.
+async function volledig(it) {
+  if (!it || !licht.has(it)) return it;
+  let data;
+  try { const d = await server('/vondsten/' + encodeURIComponent(it.id)); data = veldenVan(d); versies.set(it.id, d.updateTime); }
+  catch (e) {
+    if (e.status === 404) throw new Error('Deze vondst bestaat niet meer.');
+    const d = await firestoreDb.collection('vondsten').doc(it.id).get();
+    if (!d.exists) throw new Error('Deze vondst is nu niet op te halen.');
+    data = d.data();
+  }
+  Object.assign(it, data, { id: it.id }); licht.delete(it);
+  return it;
+}
+async function haalAlleFotos(knop) {
+  const rij = items.filter((i) => licht.has(i)), n = rij.length, tekst = knop.textContent; let klaar = 0;
+  if (!n) return;
+  const melding = document.getElementById('laadt'); ophalen = true; melding.hidden = false;
+  const zeg = () => { document.getElementById('laadtTekst').textContent = `Foto's ophalen voor de export: ${klaar} van ${n}. Laat de app open.`; };
+  zeg(); scrollTo(0, 0);
+  try { await Promise.all([1, 2, 3, 4].map(async () => { for (let i; (i = rij.shift());) { await volledig(i); klaar++; zeg(); } })); }
+  finally { ophalen = false; rij.length = 0; toonLaden(); }
+}
+let ophalen = false;
+async function metFotos(id, doe) {
+  const knop = document.getElementById(id);
+  if (ophalen) return;
+  try { if (lichtModus) await haalAlleFotos(knop); } catch (e) { showGlobalError("De foto's konden niet allemaal worden opgehaald. Controleer je verbinding en probeer het opnieuw."); return; }
+  return doe();
+}
+function omslag(it) {
+  const p = getItemPhotos(it);
+  if (p.length) return foto(p[0]);
+  const url = licht.has(it) && omslagen && omslagen.get(it.inventarisnummer);
+  return url ? { url, w: (maten[url] || [3, 4])[0], h: (maten[url] || [3, 4])[1], klein: true } : null;
+}
+addEventListener('load', (e) => {
+  const im = e.target; if (!im || im.tagName !== 'IMG' || !im.dataset.klein || maten[im.dataset.klein]) return;
+  maten[im.dataset.klein] = [im.naturalWidth, im.naturalHeight]; im.width = im.naturalWidth; im.height = im.naturalHeight;
+  clearTimeout(maten._t); const t = setTimeout(() => { const { _t, ...rest } = maten; bewaarLokaal(MATEN_KEY, rest); }, 800); Object.defineProperty(maten, '_t', { value: t, enumerable: false, configurable: true, writable: true });
+}, true);
+// Nieuw nummer: altijd eerst de laatste stand van de server, zodat een nummer nooit dubbel wordt uitgegeven.
+async function wachtOpNummers() {
+  if (!syncMode) return;
+  if (lichtModus) { await haalLijst(); return; }
+  for (let i = 0; !geladen; i++) { if (laadFout || i > 300) throw new Error('de nummering is nog niet binnen. Probeer het zo nog eens'); await new Promise((k) => setTimeout(k, 200)); }
+}
+function opgeslagen(item) {
+  const i = items.findIndex((x) => x.id === item.id);
+  if (i < 0) items.push(item); else items[i] = item;
+  wijzigingen++; versies.delete(item.id); sorteer(); bewaarLijst(); render();
+}
+async function startSnel() {
+  lichtModus = true;
+  if (!items.length) {
+    try { items = JSON.parse(localStorage.getItem(LIJST_KEY)) || []; } catch (e) { items = []; }
+    items.forEach((i) => licht.add(i)); sorteer();
+  }
+  render(); haalOmslagen();
+  for (let poging = 0; poging < 2; poging++) {
+    try { await haalLijst(); return; }
+    catch (e) { if (e.status && e.status !== 429 && e.status < 500) break; await new Promise((k) => setTimeout(k, 1200)); }
+  }
+  if (!navigator.onLine && items.length) { laadFout = true; toonLaden(); showGlobalError('Geen verbinding. Je ziet de laatst bekende lijst; toevoegen kan als je weer verbinding hebt.'); return; }
+  lichtModus = false; items = []; toonLaden(); startGewoon(); // de oude, langzamere manier
+}
+function ververs() {
+  if (!lichtModus || !syncMode || ophalen || document.hidden || Date.now() - laatstOpgehaald < 30000) return;
+  if (document.querySelector('.overlay.open, dialog[open]')) return;
+  haalLijst().catch(() => {}); if (Date.now() - laatstOpgehaald > 36e5) haalOmslagen();
+}
+document.addEventListener('visibilitychange', ververs); addEventListener('online', ververs); addEventListener('pageshow', ververs);
+
 // Haalt alvast de 24 nieuwste op, zodat je niet op alle foto's hoeft te wachten.
 function haalNieuwste() {
   firestoreDb.collection('vondsten').orderBy('volgnummer', 'desc').limit(24).get()
@@ -1553,7 +1720,7 @@ function leesOpdracht() {
 leesOpdracht();
 addEventListener('hashchange', () => { leesOpdracht(); doeOpdracht(); });
 function doeOpdracht() {
-  if (!opdracht || !syncMode || !geladen) { toonLaden(); return; } // eerst de verzameling laden, dan klopt ook de nummering
+  if (!opdracht || !syncMode || (opdracht !== '#nieuw' && !geladen)) { toonLaden(); return; }
   const o = opdracht; opdracht = '';
   if (o === '#nieuw') { openForm(null); return; }
   searchInput.value = decodeURIComponent(o.slice(6));
@@ -1575,14 +1742,21 @@ function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 }
 
+let bewaart = false;
 async function handleSave() {
   clearError();
   if (!currentPhotos.length) { showError('Voeg eerst een foto toe.'); return; }
   const naam = document.getElementById('f_naam').value.trim();
   if (!naam) { showError('Geef het object een naam.'); return; }
 
+  if (bewaart) return;
+  bewaart = true; const bewaarKnop = document.getElementById('saveBtn'), knopTekst = bewaarKnop.textContent;
+  bewaarKnop.disabled = true; bewaarKnop.textContent = 'Bewaren…';
+  try {
+  if (!editingId) await wachtOpNummers();
   const id = editingId || String(Date.now());
-  const existing = editingId ? items.find((i) => i.id === editingId) : null;
+  const existing = editingId ? await volledig(items.find((i) => i.id === editingId)) : null;
+  if (editingId && !existing) throw new Error('dit item is niet meer te vinden');
   const volgnummer = existing ? existing.volgnummer : (Math.max(0, ...items.map((i) => i.volgnummer || 0)) + 1);
 
   const item = {
@@ -1607,12 +1781,11 @@ async function handleSave() {
     datumToegevoegd: existing ? existing.datumToegevoegd : new Date().toISOString(),
   };
 
-  try {
     await saveItem(item);
     closeForm();
   } catch (err) {
     showError('Opslaan is niet gelukt: ' + (err && err.message ? err.message : String(err)));
-  }
+  } finally { bewaart = false; bewaarKnop.disabled = false; bewaarKnop.textContent = knopTekst; }
 }
 
 function triggerDownload(blob, filename) {
@@ -1950,13 +2123,13 @@ document.getElementById('backupBannerDismissBtn').onclick = () => {
 };
 
 // ---------- Events ----------
-document.getElementById('addBtn').onclick = () => { closeAllMenus(); if (syncMode && !geladen) { opdracht = '#nieuw'; toonLaden(); return; } openForm(null); };
+document.getElementById('addBtn').onclick = () => { closeAllMenus(); openForm(null); };
 document.getElementById('closeModal').onclick = closeForm;
 document.getElementById('cancelBtn').onclick = closeForm;
 document.getElementById('saveBtn').onclick = handleSave;
-document.getElementById('exportBtn').onclick = () => { closeAllMenus(); handleExport(); };
-document.getElementById('exportPdfBtn').onclick = () => { closeAllMenus(); handleExportPdf(); };
-document.getElementById('exportInsuranceBtn').onclick = () => { closeAllMenus(); handleExportInsurance(); };
+document.getElementById('exportBtn').onclick = () => { closeAllMenus(); metFotos('exportBtn', handleExport); };
+document.getElementById('exportPdfBtn').onclick = () => { closeAllMenus(); metFotos('exportPdfBtn', handleExportPdf); };
+document.getElementById('exportInsuranceBtn').onclick = () => { closeAllMenus(); metFotos('exportInsuranceBtn', handleExportInsurance); };
 
 function closeAllMenus() {
   document.querySelectorAll('.dropdown-menu.open').forEach((m) => m.classList.remove('open'));
@@ -2134,15 +2307,15 @@ async function analyzeAllBatch() {
 }
 
 async function saveBatchAll() {
-  if (syncMode && !geladen) { alert('Je vondsten worden nog geladen. Probeer het zo nog eens.'); return; }
   clearBatchError();
   const toSave = batchItems.filter((b) => b.naam.trim());
   const skipped = batchItems.length - toSave.length;
   if (!toSave.length) { showBatchError('Geef minimaal één vondst een naam voordat je opslaat.'); return; }
   const saveBtn = document.getElementById('saveBatchBtn');
   saveBtn.disabled = true;
-  let volgnummer = Math.max(0, ...items.map((i) => i.volgnummer || 0));
   try {
+    await wachtOpNummers();
+    let volgnummer = Math.max(0, ...items.map((i) => i.volgnummer || 0));
     for (const b of toSave) {
       volgnummer += 1;
       const id = `${Date.now()}_${volgnummer}`;
@@ -2279,6 +2452,7 @@ function readLinkFromHash() {
 function openPendingLink() {
   if (!pendingLinkId || !items.length) return;
   const item = items.find((i) => i.id === pendingLinkId);
+  if (!item && syncMode && !geladen) return;
   pendingLinkId = null;
   if (item) {
     openDetail(item);
